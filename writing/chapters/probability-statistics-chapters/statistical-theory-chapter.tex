@@ -19,7 +19,7 @@ The fourth part includes topics that don't fit into the above discussion but are
 
 \textit{discussion}
 
-\subsection{The Sample Mean of a Normal Sample}
+\subsection{The Mean of a Normal Sample}
 
 \begin{definition}
     In statistics, we usually refer to repeated samples (usually independent) from the same distribution as \textbf{data}.
@@ -62,6 +62,10 @@ The fourth part includes topics that don't fit into the above discussion but are
 \subsubsection{Unbiasedness}
 
 \begin{definition}
+    The \textbf{bias} of an estimator $\hat \theta$ for $\theta$ is
+    \begin{equation*}
+        \textrm{Bias}[\hat \theta]=\E[\hat \theta]-\theta
+    \end{equation*}
     We say an estimator $\hat \theta$ for $\theta$ is \textbf{unbiased} if
     \begin{equation*}
         \E[\hat \theta]=\theta
@@ -145,6 +149,10 @@ this is a stricter requirement than UMVUE.
 
 \section{Constructing Estimators}
 
+\subsection{Methods of Constructing Estimators}
+
+\subsubsection{Maximum Likelihood Estimation}
+
 \begin{definition}
     Let $f_\theta$ be a distribution function parameterized by $\theta$. 
     The \textbf{likelihood function} is $f_\theta$ viewed as a function of the parameter $\theta$, for fixed data $X=(X_1,\cdots,X_n)$.
@@ -170,24 +178,32 @@ this is a stricter requirement than UMVUE.
 
 \textit{examples from above: normal mean, order statistics}
 
+\subsubsection{Method of Moments}
+
 \begin{definition}
     \textbf{method-of-moments estimator}
 \end{definition}
+
+\subsubsection{Bayesian Estimators}
 
 \begin{definition}
     \textbf{Bayesian posterior mean estimator}
 \end{definition}
 
-\textit{do some comparison of estimators}
+\subsection{Examples of Estimators}
 
-\textit{now do a bunch of examples}
+\subsubsection{Binomial and Poisson Mean}
+
+\subsubsection{Normal Variance}
+
+\subsubsection{Uniform Parameter}
 
 \section{Fisher Information and the Cramèr-Rao Lower Bound}
 
 \textbf{to-do: add interpretation}
 
 \begin{definition}
-    Let $X_1,\cdots, X_n\iid f_\theta$ be fixed data.
+    Let $X_1,\cdots, X_n\iid f_\theta$ be data.
     \begin{enumerate}
         \item The \textbf{score function} $U(\theta)$ is defined to be
         \begin{equation*}
@@ -336,6 +352,175 @@ There is also a third alternative definition that works for well-behaved cases.
 
 \begin{theorem}[MLE is Asymptotically Efficient]
     \textbf{insert}
+\end{theorem}
+
+\section{Sufficiency and UMVUE Estimators}
+
+\begin{definition}
+    Let $X=(X_1,\cdots,X_n)\iid f_\theta$.
+    We say a statistic $T(X)$ is \textbf{sufficient} if the conditional distribution $f_\theta(x\mid T=t)$ does not depend on $\theta$.
+\end{definition}
+
+I personally find this easiest to understand in the discrete case. For any $x$, $t$, $\theta$, and $\theta'$, sufficiency says that
+\begin{equation*}
+    \Prob_\theta(X=x\mid T(X)=t)=\Prob_{\theta'}(X=x\mid T(X)=t)
+\end{equation*}
+When you restrict the sample space to just the cases where $T(X)=t$, then the distribution of $X$ is the same for any possible parameter $\theta$.
+
+\begin{example}
+    Let $X=(X_1,\cdots,X_n)\iid \textrm{Bernoulli}(p)$ and $T=\sum_{i=1}^n X_i$. 
+    Note that $T\sim \textrm{Binomial}(n,p)$.
+    Then for any $x=(x_1,\cdots,x_n)\in \{0,1\}^n$ and $t=\sum_{i=1}^n x_i$,
+    \begin{align*}
+        \Prob_p(X=x\mid T=t)&=\frac{\Prob_p(X=x,T=t)}{\Prob_p(T=t)}\\
+        &=\frac{\Prob_p(X=x)}{\Prob_p(T=t)}\\
+        &=\frac{\prod_{i=1}^n p^{x_i}(1-p)^{1-x_i}}{\binom{n}{t}p^t(1-p)^{n-t}}\\
+        &=\frac{p^t(1-p)^{n-t}}{\binom{n}{t}p^t(1-p)^{n-t}}\\
+        &=\frac{1}{\binom{n}{t}}
+    \end{align*}
+    where the second line comes because we're considering $t=\sum_{i=1}^n x_i$, so $X=x$ automatically implies $T=t$.
+    This result makes sense. 
+    If we have $n$ coin flips on a weighted coin, once we're told how many heads appear, knowing the true weighting of the coin doesn't give me any information about the specific order of heads and tails.
+    This example tells us that the sum of a sample of Bernoulli draws is sufficient for the probability parameter.
+    Note that since the sum and the sample mean $T/n$ are in bijection, the sample mean is also sufficient. 
+    Indeed, any injective function of a sufficient statistic is sufficient: if we can recover that $T=t$ from $g(T)=g(t)$, then $g(T)$ must also be sufficient.
+\end{example}
+
+\begin{example}
+    \textbf{maximum of uniform}
+\end{example}
+
+\begin{example}
+    \textbf{statistic that is NOT sufficient}
+\end{example}
+
+\begin{theorem}[Factorization Theorem]
+    Let $X=(X_1,\cdots,X_n)\iid f_\theta$ and $T(X)$ be a statistic. 
+    Then $T(X)$ is sufficient if and only if the distribution $f_\theta(x)$ can be written as
+    \begin{equation*}
+        f_\theta(x)=g_\theta(T(x))\, h(x)
+    \end{equation*}
+    i.e. a component $g_\theta(T(x))$ that depends on $x$ only through $T(x)$ and a component $h(x)$ that doesn't depend on the parameter.
+    \begin{proof}
+        The discrete case is notationally cleanest, so we'll just prove that case where $f_\theta(x)=\Prob_\theta(X=x)$.
+
+        Suppose $T(X)$ is sufficient. Then
+        \begin{equation*}
+            P_\theta(X=x)=\sum_t P_\theta(X=x\mid T(X)=t)P_\theta(T(X)=t)
+        \end{equation*}
+        by the Law of Total Probability.
+        
+        Note that since $X=x$ can only occur when $T(X)=T(x)$ --- no other value of $t$ works. 
+        That is, $P_\theta(X=x\mid T(X)=t)=0$ for any $t\neq T(x)$. Thus we can reduce to
+        \begin{equation*}
+            P_\theta(X=x)= P_\theta(X=x\mid T(X)=T(x))P_\theta(T(X)=T(x))
+        \end{equation*}
+        By definition of sufficiency, $P_\theta(X=x\mid T(X)=T(x))$ does not depend on $\theta$. 
+        Therefore we can write
+        \begin{equation*}
+            h(x)=P_\theta(X=x\mid T(X)=T(x)),\quad g_\theta(T(x))=P_\theta(T(X)=T(x))
+        \end{equation*}
+        and obtain
+        \begin{equation*}
+            f_\theta(x)=g_\theta(T(x))\, h(x)
+        \end{equation*}
+
+        Conversely, suppose that 
+        \begin{equation*}
+            f_\theta(x)=g_\theta(T(x))\, h(x)
+        \end{equation*}
+        By definition of conditional probability,
+        \begin{equation*}
+            \Prob_\theta(X=x\mid T=t)=\frac{\Prob_\theta(X=x, T=t)}{\Prob_\theta(T=t)}
+        \end{equation*}
+        \textbf{etc etc}
+    \end{proof}
+\end{theorem}
+
+\begin{theorem}[Rao-Blackwell Theorem]
+    Let $T$ be a sufficient statistic for $\theta$, and let $W$ be an estimator for $\theta$.
+    Denote 
+    \begin{equation*}
+        W^*=\E_\theta[W\mid T]
+    \end{equation*}
+    Then the following facts about $W^*$ hold:
+    \begin{enumerate}
+        \item $W^*$ is a valid estimator for $\theta$ in the sense that it does not depend on the unknown $\theta$; it is a pure function of $T$.
+        \item If $W$ is unbiased for $\theta$, then $W^*$ is also unbiased for $\theta$.
+        \item $W^*$ has no worse variance than $W$.
+    \end{enumerate}
+    \begin{proof}
+        For the first point, note that
+        \begin{equation*}
+            W^*(t)=\int w(x) f_\theta(x\mid T=t)\, dx
+        \end{equation*}
+        By sufficiency, $f_\theta(x\mid T=t)$ does not actually depend on $\theta$. 
+        Hence $W^*$ does not depend on $\theta$.
+
+        The second point is simply the Law of Total Expectation:
+        \begin{equation*}
+            \E_\theta[W^*]=\E_\theta[\E_\theta[W\mid T]]=\E_\theta[W]=\theta
+        \end{equation*} 
+        The third point follows from the Law of Total Variance:
+        \begin{align*}
+            \Var_\theta[W]&=\E_\theta[\Var_\theta[W\mid T]]+\Var_\theta[\E_\theta[W\mid T]]\\
+            &\geq \Var_\theta[\E_\theta[W\mid T]]\\
+            &=\Var_\theta[W^*]
+        \end{align*}
+    \end{proof}
+\end{theorem}
+
+\textbf{insert examples}
+
+\begin{definition}
+    A statistic $T(X)$ is \textbf{complete} if, for any function $g$,
+    \begin{equation*}
+        \E_\theta[g(T(X))]=0 \textrm{ for all } \theta\implies \Prob(g(T(X))=0)=1  \textrm{ for all } \theta
+    \end{equation*}
+\end{definition}
+
+\textbf{insert examples. analogy to linear independence?}
+
+\begin{proposition}
+    Suppose that $T(X)$ is a complete statistic. 
+    Then there can only be one unbiased estimator $\hat \theta =g(T(X))$ that is a function of $T(X)$ (in the almost sure equivalence sense).
+    \begin{proof}
+        Suppose that $g_1$ and $g_2$ are functions such that
+        \begin{equation*}
+            \E_\theta[g_1(T(X))]=\E_\theta[g_2(T(X))]=\theta
+        \end{equation*}
+        for all $\theta$, i.e. both $g_1(T(X))$ and $g_2(T(X))$ are unbiased for $\theta$. 
+        Then 
+        \begin{equation*}
+            \E_\theta[(g_1-g_2)(T(X))]=0
+        \end{equation*}
+        so by completeness,
+        \begin{equation*}
+            (g_1-g_2)(T(X))=g_1(T(X))-g_2(T(X))=0
+        \end{equation*}
+        almost surely. 
+    \end{proof}
+\end{proposition}
+
+\begin{theorem}[Lehmann-Scheffé Theorem]
+    Let $T(X)$ be a sufficient and complete statistic. 
+    Let $W$ be any unbiased estimator for $\theta$. 
+    Then the Rao-Blackwellization of $W$
+    \begin{equation*}
+        W^*=\E_\theta[W\mid T]
+    \end{equation*} 
+    is a UMVUE estimator for $\theta$.
+    \begin{proof}
+        We know that $W^*$ is unbiased and a function of $T$.
+        For any other unbiased $V$, let $V^*=\E_\theta[V\mid T]$ be the Rao-Blackwellization of $V$. 
+        Then
+        \begin{equation*}
+            \Var_\theta[V^*]\leq \Var_\theta[V]
+        \end{equation*}
+        for all $\theta$. 
+        Moreover, since both $W^*$ and $V^*$ are unbiased and functions of the complete estimator $T$, they must be equal (up to almost-sure equality).
+        Therefore $W^*$ has uniformly lower variance than $V$.
+    \end{proof}
 \end{theorem}
 
 % \section{Sampling Distributions and Confidence Intervals}
