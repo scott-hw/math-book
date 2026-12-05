@@ -523,6 +523,61 @@ When you restrict the sample space to just the cases where $T(X)=t$, then the di
     \end{proof}
 \end{theorem}
 
+\section{Statistical Inference: Interval Estimation and Hypothesis Testing}
+
+\begin{definition}
+    Let $X=(X_1,\cdots,X_n)\iid f_\theta$. Let $\alpha\in (0,1)$. 
+    A \textbf{confidence set} $\hat C(X)$ at the \textbf{significance level} $1-\alpha$ is a random subset of the parameter space $\Theta$ such that 
+    \begin{equation*}
+        \Prob_\theta(\theta \in \hat C(X))\geq 1-\alpha
+    \end{equation*}
+    for all $\theta\in \Theta$.
+    When a confidence set is an interval on $\R$, as is common, we call it a \textbf{confidence interval}.
+\end{definition}
+\textbf{(need to introduce parameter space notation)}
+
+\begin{proposition}[Confidence interval of the normal mean with known variance]
+    Let $X_1,\cdots,X_n\iid N(\mu,\sigma^2)$ and 
+    \begin{equation*}
+        \bar X=\frac{1}{n}\sum_{i=1}^n X_i
+    \end{equation*} 
+    Then
+    \begin{equation*}
+        \hat C(X)=\left[\bar X-\frac{\sigma}{\sqrt{n}}\cdot \Phi^{-1}\left(1-\frac{\alpha}{2}\right),\enspace \bar X+\frac{\sigma}{\sqrt{n}}\cdot \Phi^{-1}\left(1-\frac{\alpha}{2}\right)\right]
+    \end{equation*}
+    is a level $1-\alpha$ confidence interval for $\mu$.
+    \begin{proof}
+        \textbf{tbd}
+    \end{proof}
+\end{proposition}
+
+\begin{proposition}[Confidence interval of the normal mean with unknown variance]
+    Let $X_1,\cdots,X_n\iid N(\mu,\sigma^2)$ and 
+    \begin{equation*}
+        \bar X=\frac{1}{n}\sum_{i=1}^n X_i,\quad  S^2=\frac{1}{n-1}\sum_{i=1}^n (X_i-\bar X)^2
+    \end{equation*} 
+    Then
+    \begin{equation*}
+        \hat C(X)=\left[\bar X-\frac{S}{\sqrt{n}}\cdot t_{\alpha/2,n-1},\enspace \bar X+\frac{S}{\sqrt{n}}\cdot t_{\alpha/2,n-1}\right]
+    \end{equation*}
+    is a level $1-\alpha$ confidence interval for $\mu$, where $S=\sqrt {S^2}$ and $t_{\alpha/2,n-1}$ is the $1-\alpha/2$ quantile of the $t$ distribution with $n-1$ degrees of freedom.
+    \begin{proof}
+        \textbf{tbd}
+    \end{proof}
+\end{proposition}
+
+\begin{definition}
+    Let $\Theta_0$ and $\Theta_1$ be disjoint subsets of the parameter space $\Theta$
+    and $X=(X_1,\cdots,X_n)\iid f_\theta$. 
+    A (non-randomized) \textbf{hypothesis test} $\varphi$ for the hypotheses
+    \begin{equation*}
+        H_0:\theta \in \Theta_0\quad\textrm{versus}\quad H_1:\theta \in \Theta_1
+    \end{equation*}
+    is an assignment $\varphi(X)\in \{0,1\}$.
+    We call $H_0$ the \textbf{null hypothesis} and $H_1$ the \textbf{alternative hypothesis},
+    and we interpret $\varphi(X)=1$ to mean that we reject $H_0$ in favor of $H_1$ while $\varphi(X)=0$ means we fail to reject $H_0$.
+\end{definition}
+
 % \section{Sampling Distributions and Confidence Intervals}
 % \textit{cover normal mean with unknown variance, t distribution}
 
