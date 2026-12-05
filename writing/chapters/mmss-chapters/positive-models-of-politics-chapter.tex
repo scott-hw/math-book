@@ -471,15 +471,152 @@ The remainder of this section will provide observations about what kinds of equi
     \item policies that seek to reduce costs to acquiring skills can have counterintuitive and discontinuous effects on skills and values because the high type (point of comparison) is also changing
 \end{enumerate}
 
-\section{Political Accountability: Hidden Information}
+\section{Hidden Information and Political Accountability}
 
 \nocite{harrington1993economic}
 \nocite{caneswrone2001leadership}
 
-\section{Political Accountability: Hidden Action}
+\section{Moral Hazard}
 
 \nocite{ferejohn1986incumbent}
 \nocite{duggan2000repeated}
+
+\section{Incumbency and Reputation}
+
+\nocite{ashworth2005reputational}
+
+\section{Lobbying Legislatures}
+
+\nocite{snyder1991buying}
+\nocite{groseclose1996buying}
+\nocite{romer1978political}
+
+\begin{definition}[Bribery Model with Fixed Policy Proposal]\label{definition:bribe-model}
+    Let there be a unicameral legislature, where the distribution of legislators is assumed to be uniform across $\left[-\frac{1}{2},\frac{1}{2}\right]$.
+    There is a lobbyist with ideal point $L$, assumed to be positive.
+    The current policy status quo is $s<L$.
+    An alternative policy $x>s$ is being debated, for now assumed to be fixed. 
+    (Later, the lobbyist will get to choose $x$.)
+    The lobbyist can offer a bribe $b(z_i,v_i)$ to legislator $i$ with ideal point $z_i$ for voting for $v_i$.
+    (Remark: the $v_i$ notation is simply to concisely allow $b(z_i,s)=0$, i.e. no bribe is paid for voting to keep the current policy, and $b(z_i,x)=b(z_i)$ which might be nonzero.)
+
+    The utility function of legislator $i$ who votes for $v_i$ is
+    \begin{equation*}
+        u_i(v_i)=b(z_i,v_i)-\alpha(v_i-z_i)^2
+    \end{equation*}
+    where $\alpha\geq 0$ is the salience of the issue, i.e. the bribe offset from a quadratic loss from voting away from the legislator's ideal point (expressive).
+    The total bribes paid by the lobbiest are
+    \begin{equation*}
+        B=\int_{-\frac{1}{2}}^{\frac{1}{2}} b(z_i,v_i)\,dz_i
+    \end{equation*}
+    and the utility for the lobbyist is
+    \begin{equation*}
+        U(p,B)=-(p-L)^2-B
+    \end{equation*}
+    where $p\in \{s,x\}$ is the outcome.
+
+    The game works as follows:
+    \begin{enumerate}
+        \item The lobbyist announces a bribe function $b(z_i)$.
+        \item Each legislator votes, with the winning policy chosen by majority rule. Indifferent legislators are assumed to vote for $x$ if $b_i(z_i)>0$.
+    \end{enumerate}
+\end{definition}
+
+\begin{proposition}[Price to Pass $x$ With Price Discrimination]
+    Suppose that the lobbyist can price discriminate, i.e. the bribe $b(z_i)$ can depend on the ideal point $z_i$.
+    \begin{enumerate}
+        \item Legislator $i$ with ideal point $z_i$ requires a bribe of at least
+    \begin{align*}
+        b_i&=\max \left\{0,\alpha\left((x-z_i)^2-(s-z_i)^2\right)\right\}\\
+        &=\max \left\{0,\alpha\left(x^2-s^2-2(x-s)z_i\right)\right\}
+    \end{align*}
+    to vote for $x$. 
+        \item The cheapest ``minimal winning coalition'' consists of buying precisely the legislators with ideal points
+        \begin{equation*}
+        0\leq z_i\leq \frac{s+x}{2}
+        \end{equation*}
+        \item If $\frac{s+x}{2}\in [0,2]$, the lobbyist can ensure passage of $x$ by spending
+        \begin{equation*}
+            \frac{\alpha}{4}(x+s)^2(x-s)
+        \end{equation*}
+    \end{enumerate}
+    \begin{proof}
+        \textbf{to-do}
+        second follows from first because it is decreasing (and linear) in $z_i$,
+    \end{proof}
+\end{proposition}
+
+\begin{proposition}[Price to Pass $x$ Without Price Discrimination]
+    Suppose the bribe offer must be the same for every legislator, i.e. $b$ cannot depend on $z_i$. 
+    Then the minimal size of the bribe is precisely the amount necessary to convince the median voter,
+    \begin{equation*}
+        b=\max\left\{0,\alpha\left(x^2-s^2\right)\right\}
+    \end{equation*}
+    with the minimum total cost to pass $x$ equal to
+    \begin{equation*}
+        \frac{\alpha}{2}\left(x^2-s^2\right)
+    \end{equation*}
+\end{proposition}
+
+now we introduce agenda setting
+
+\begin{definition}[Romer-Rosenthal Agenda-Setter Model]
+    Let there be a unicameral legislature, where the distribution of legislators is assumed to be uniform across $\left[-\frac{1}{2},\frac{1}{2}\right]$.
+    Let the current policy be $s$, and suppose there is an agenda-setter (say, a party leader) that can propose an alternative policy $x$.
+    This agenda-setter is assumed to want to make the winning policy be as large as possible (i.e. has an ideal point $L$ which is very positive).
+\end{definition}
+
+\begin{theorem}[Power of Agenda Control]
+    If voting is determined by majority rule, and indifferent voters vote in favor of a policy change, 
+    then the agenda setter in the Romer-Rosenthal Agenda-Setter Model will choose the point $x^*=|s|$.
+    \begin{proof}
+        \textbf{to-do} this is where median voter is indifferent
+    \end{proof}
+\end{theorem}
+
+note the counterintuitiveness, the worse the current policy, the better for the agenda-setter
+
+\begin{definition}[Snyder Model of Agenda Control with Bribes]
+    Amend the model in Definition~\ref{definition:bribe-model}
+    so that the alternative point $x$ is not fixed but instead chosen by the lobbyist, announced concurrently with the bribe function $b(z_i)$.
+    We also assume price discrimination, so
+    the lobbyist chooses the point
+    \begin{align*}
+        x^*&=\argmax_{x\in \left[0,\frac{1}{2}\right]}\left\{-(x-L)^2-B\right\}\\
+        &=\argmax_{x\in \left[0,\frac{1}{2}\right]}\left\{-(x-L)^2-\frac{\alpha}{4}(x+s)^2(x-s)\right\}
+    \end{align*}
+\end{definition}
+
+\begin{theorem}[Solution to the Snyder Model]
+    Let $x'$ denote the solution to the first-order equation
+    \begin{equation*}
+        \frac{d}{dx}\left(-(x-L)^2-\frac{\alpha}{4}(x+s)^2(x-s)\right)=0
+    \end{equation*}
+    
+    For $L\leq \frac{1}{2}$, a point $s_D$ exists such that
+    \begin{enumerate}
+        \item If $s\leq -L$ or $s>L$, then $x^*=L$ and $B=0$.
+        \item If $s\in (-L,s_D)$, then $x^*=x'$ and $B=\frac{\alpha}{4}(x^*+s)^2(x^*-s)$.
+        \item If $s\in [s_D,L]$ then no proposal is made, i.e. $x^*=s$ and $B=0$.
+    \end{enumerate}
+    \begin{proof}
+        \textbf{to-do}
+    \end{proof}
+\end{theorem}
+
+\textit{picture would be cool here to show asymmetry}
+
+\textbf{to-do, optimal policy without price discrimination}
+
+\begin{definition}[Grossclose-Snyder Model of Two Lobbyists]
+    Let there be a status quo policy $s$ and a fixed alternative $x$.
+    Let there be a unicameral legislature where a continuum of legislators with mass 1 is represented by each the reserve price of each legislator
+    \begin{equation*}
+        v_i=u_i(x)-u_i(s)
+    \end{equation*}
+    \textbf{uh weird notation. to-do}
+    Let there be two lobbyists, $A$ and $B$, with budgets 
+\end{definition}
 
 \printbibliography[
     heading=subbibintoc,
