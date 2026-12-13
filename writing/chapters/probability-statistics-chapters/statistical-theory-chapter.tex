@@ -523,7 +523,7 @@ When you restrict the sample space to just the cases where $T(X)=t$, then the di
     \end{proof}
 \end{theorem}
 
-\section{Statistical Inference: Interval Estimation and Hypothesis Testing}
+\section{Statistical Inference: Confidence Intervals and Hypothesis Tests}
 
 \begin{definition}
     Let $X=(X_1,\cdots,X_n)\iid f_\theta$. Let $\alpha\in (0,1)$. 
@@ -566,6 +566,8 @@ When you restrict the sample space to just the cases where $T(X)=t$, then the di
     \end{proof}
 \end{proposition}
 
+\textbf{this section sucks, needs more philosophy}
+
 \begin{definition}
     Let $\Theta_0$ and $\Theta_1$ be disjoint subsets of the parameter space $\Theta$
     and $X=(X_1,\cdots,X_n)\iid f_\theta$. 
@@ -574,9 +576,304 @@ When you restrict the sample space to just the cases where $T(X)=t$, then the di
         H_0:\theta \in \Theta_0\quad\textrm{versus}\quad H_1:\theta \in \Theta_1
     \end{equation*}
     is an assignment $\varphi(X)\in \{0,1\}$.
-    We call $H_0$ the \textbf{null hypothesis} and $H_1$ the \textbf{alternative hypothesis},
-    and we interpret $\varphi(X)=1$ to mean that we reject $H_0$ in favor of $H_1$ while $\varphi(X)=0$ means we fail to reject $H_0$.
+
+    We call $H_0$ the \textbf{null hypothesis} and $H_1$ the \textbf{alternative hypothesis}. 
+    We interpret $\varphi(X)=1$ to mean that we reject $H_0$ in favor of $H_1$ while $\varphi(X)=0$ means we fail to reject $H_0$.
 \end{definition}
+
+\begin{definition}
+    If the null hypothesis is true, i.e. $\theta\in \Theta_0$, and we reject the null hypothesis, it is called a \textbf{Type I error}.
+
+    If the alternative hypothesis is true, i.e. $\theta\in \Theta_1$, and we fail to reject the null hypothesis, it is called a \textbf{Type II error}.
+\end{definition}
+
+\textbf{insert table}
+
+\begin{definition}
+    The \textbf{power} of a test $\varphi$ is the probability of rejecting the test, as a function of the parameter:
+    \begin{equation*}
+        \textrm{Power}(\theta)=\Prob_\theta(\varphi(X)=1)=\E_\theta[\varphi(X)]
+    \end{equation*}
+\end{definition}
+
+\begin{definition}
+    We say a test $\varphi$ has \textbf{significance level} (or \textbf{level}) $\alpha\in(0,1)$ if the largest probability of a Type I error is no more than $\alpha$:
+    \begin{equation*}
+        \sup_{\theta\in\Theta_0} \E_\theta[\varphi(X)]\leq \alpha
+    \end{equation*}
+\end{definition}
+
+\textbf{explain that the inequality is for discrete cases}
+
+\textbf{this example below is not well written, include a picture}
+\begin{example}[Testing a normal mean with known variance]
+    Let $X=(X_1,\cdots,X_n)\iid N(\mu,\sigma^2)$. 
+    We are interested in whether $\mu=\mu_0$: 
+    \begin{equation*}
+        H_0:\mu=\mu_0,\quad H_1:\mu\neq \mu_0
+    \end{equation*}
+    Suppose that $\sigma^2$ is known.
+    Recall that, if the null hypothesis is true,
+    \begin{equation*}
+        Z=\frac{\bar X-\mu_0}{\sigma/\sqrt{n}}\sim N(0,1)
+    \end{equation*}
+    If the null hypothesis is true, then we should expect $Z$ to be in the ``bulk'' of the normal distribution.
+    If the null hypothesis is not true, and the mean $\mu$ is actually some other value, then intuitively $Z$ will be larger or smaller on average.
+    Therefore, we might intuitively think of large observed magnitudes of $Z$ as giving evidence that the null hypothesis is not true. 
+    Thus, define a test to reject for large values of $|Z|$, and fail to reject for small values of $|Z|$:
+    \begin{equation*}
+        \varphi(X)=\begin{cases}
+            1&\textrm{if }|Z|> c\\
+            0&\textrm{if }|Z|\leq c
+        \end{cases}
+    \end{equation*}
+    Given a desired significance level $\alpha\in (0,1)$, what value of $c$ should we choose?
+    The null hypothesis only has one value, so the level of the test is
+    \begin{align*}
+        \Prob(|Z|>c)&=\Phi(Z>c)+P(Z<c)\\
+        &=(1-\Phi(c))+\Phi(-c)\\
+        &=(1-\Phi(c))+(1-\Phi(c))\\
+        &=2(1-\Phi(c))
+    \end{align*}
+    where $\Phi$ denotes the cdf of the normal distribution as usual. 
+    Solving yields
+    \begin{equation*}
+        \alpha\geq 2(1-\Phi(c))\iff c\geq \Phi^{-1}\left(1-\frac{\alpha}{2}\right)
+    \end{equation*}
+    Small values of $c$ increase the likelihood that the test will reject. 
+    Once we set a particular significance level $\alpha$, we generally want a test to be as sensitive as possible, i.e. reject more often.
+    Thus, we set $c$ as small as possible to conform to the level:
+    \begin{equation*}
+        c= \Phi^{-1}\left(1-\frac{\alpha}{2}\right)
+    \end{equation*}
+    To formalize the idea that we want a test to be ``sensitive'', we calculate the power.
+    Suppose that the true parameter value is $\mu_1$. Without loss of generality suppose $\mu_1>\mu_0$.
+
+    Then the true distribution of our calculated $Z$ value is
+    \begin{equation*}
+        Z=\frac{\bar X-\mu_0}{\sigma/\sqrt{n}}=\underbrace{\frac{\bar X-\mu_1}{\sigma/\sqrt{n}}}_{N(0,1)}+\frac{\mu_1-\mu_0}{\sigma/\sqrt{n}}\sim N\left(\frac{\mu_1-\mu_0}{\sigma/\sqrt{n}},\sigma^2\right)
+    \end{equation*}
+    The power is 
+    \textbf{actually redo this example to make it one-sided before doing a power calculation}
+\end{example}
+
+\begin{example}
+    \textbf{binomial example, where exact significance $\alpha$ is impossible}
+\end{example}
+
+\begin{theorem}[Equivalence of hypothesis testing and confidence sets]
+    \textbf{need to introduce rejection region notation}
+\end{theorem}
+
+\textbf{explain why this suggests there is just one theory we call statistical inference}
+
+\begin{example}
+    \textbf{tktktk do an example}
+\end{example}
+
+\begin{definition}
+    \textbf{p-value}
+\end{definition}
+
+\begin{proposition}
+    \textbf{p-value is uniformly distributed (continuous)}
+\end{proposition}
+
+\section{Constructing Tests}
+
+\begin{definition}
+    \textbf{uniformly most powerful tests}
+\end{definition}
+
+\begin{definition}
+    \textbf{likelihood ratio}
+\end{definition}
+
+\begin{theorem}[Neyman-Pearson Lemma]
+    \textbf{tktktk}
+\end{theorem}
+
+\begin{definition}
+    \textbf{monotone likelihood ratio}
+\end{definition}
+
+\begin{theorem}[Karlin-Rubin]
+    \textbf{tktktk}
+\end{theorem}
+
+\begin{example}
+    \textbf{tktktk}
+\end{example}
+
+\begin{definition}
+    \textbf{exponential families}
+\end{definition}
+
+\begin{proposition}
+    exponential families have MLR.
+\end{proposition}
+just say that we'll discuss more on exponential families in another section
+
+\begin{example}
+    \textbf{there is not always a UMP test --- two-sided test}
+\end{example}
+
+\begin{definition}
+    \textbf{generalized likelihood ratio and generalized likelihood ratio test}
+\end{definition}
+
+\begin{theorem}[Wilk's theorem]
+    GLR is asympotically $\chi^2$, so we can use the $\chi^2$ distribution to test
+\end{theorem}
+
+\begin{example}
+    recover two-sided t-test from GLRT
+\end{example}
+
+\begin{example}
+    just go through more tests now
+\end{example}
+
+\section{Testing Differences Between Two Groups}
+
+we now move into the ``examples of applied problems'' section of these notes, mostly done with theory-building
+
+\begin{proposition}
+    baby example, known variance: $X_1,\cdots,X_n\iid N(\mu_X,\sigma^2)$, $Y_1,\cdots,Y_m\iid N(\mu_Y,\sigma^2)$
+\end{proposition}
+
+\begin{proposition}
+    pooled variance: $X_1,\cdots,X_n\iid N(\mu_X,\sigma^2)$, $Y_1,\cdots,Y_m\iid N(\mu_Y,\sigma^2)$, $\sigma^2$ unknown
+\end{proposition}
+
+\begin{proposition}
+    unequal variances, welch's test: $X_1,\cdots,X_n\iid N(\mu_X,\sigma_X^2)$, $Y_1,\cdots,Y_m\iid N(\mu_Y,\sigma_Y^2)$
+    \textit{really only a fake proposition because it's super approximate, do the chi^2 derivation}
+\end{proposition}
+
+comparison of power! power/assumption tradeoff
+
+\begin{proposition}
+    choosing sample size allocations to maximize power
+\end{proposition}
+
+now for nonparametric tests 
+
+\begin{definition}
+    mann-whitney / wilcoxon rank-sum
+\end{definition}
+
+\section{Testing Differences Between Many Groups, Or An Introduction to ANOVA}
+
+\begin{proposition}
+    Let $X_1,\cdots,X_n\iid N(\mu,\sigma^2)$ and call
+    \begin{equation*}
+        A=\sum_{i=1}^n (X_i-\bar X)^2
+    \end{equation*}
+    Then 
+    \begin{enumerate}
+        \item $\E[A]=(n-1)\sigma^2$
+        \item $A/\sigma^2\sim \chi^2_{n-1}$
+    \end{enumerate}
+    \begin{proof}
+        technically second follows from first and proof of second doesn't depend on first, but it's easier pedagogically to do both
+
+        basically first one just decompose by centering on $\mu$
+
+        second one requires some independence arguments and a little rearranging, mgfs
+    \end{proof}
+\end{proposition}
+
+\begin{lemma}
+    \textbf{tktktk} just algebra
+
+    \begin{equation*}
+        \sum_{i,j}(Y_{ij}-\bar Y)^2=\sum_{i=1}^k n_i(\bar Y_i-\bar Y)^2 + \sum_{i,j} (Y_{ij}-\bar Y_i)^2
+    \end{equation*}
+\end{lemma}
+
+call these SST, SSB, SSW.
+
+\begin{proposition} \textbf{tktktk}
+    \begin{enumerate}
+        \item expectations:
+        \begin{equation*}
+            \E[SSW]=(N-k)\sigma^2,\quad \E[SSB] = (k-1)\sigma^2,\quad \E[SST]=(N-1)\sigma^2
+        \end{equation*}
+        \item distribution
+        \begin{equation*}
+            SSW/\sigma^2\sim \chi^2_{N-k}
+        \end{equation*}
+        \item under null, $SSB/\sigma^2\sim \chi^2_{k-1}$ and SSW and SSB are independent
+    \end{enumerate}
+\end{proposition}
+
+\begin{definition}
+    \textbf{tktktk} F distribution
+\end{definition}
+
+\begin{theorem}[ANOVA test]
+    \begin{equation*}
+        \frac{MSB}{MSW}\sim F_{k-1,N-k}
+    \end{equation*}
+\end{theorem}
+
+\begin{remark}
+    two-group ANOVA is same as two-sided pooled T-test
+\end{remark}
+
+nonparametric ANOVA, discuss kruskal-wallis
+
+\section{Multiple Comparisons}
+
+set up multiple testing problem formally
+
+for mean example, $\theta=(\mu_1,\cdots,\mu_k)$:
+$$\mu_1=\cdots=\mu_k$$
+means
+$$\Theta_0=\{\theta\in \Theta\mid \mu_1=\cdots=\mu_k\}$$
+that's the problem addressed by ANOVA
+
+but the multiple testing problem is instead a family of hypotheses
+$$H_{ij}:\theta \in \Theta_{ij},\quad \Theta_{ij}=\{\theta:\mu_i=\mu_j\}$$
+Output decision $\varphi(X)=(\varphi_{ij}(X))_{i<j}\in \{0,1\}^m$ ($m=\binom{k}{2}$ pairwise comparisons)
+
+let $R(X)=\{(i,j):\textrm{rejected i.e. }\varphi_{ij}(X)=1\}$
+
+Let $I_0(\theta)\in \{(i,j)\}$ be true nulls
+
+\begin{definition}
+    family-wise error rate
+    \begin{equation*}
+        FWER_\theta=\Prob_\theta(\textrm{reject at least one true null})=\Prob_\theta(R(X)\cap I_0(\theta)\neq \emptyset)
+    \end{equation*}
+    (analog of power function)
+    controlled at level $\alpha$ if
+    \begin{equation*}
+        \sup_{\theta\in\Theta} FWER\leq \alpha
+    \end{equation*}
+\end{definition}
+Note not $\sup_{\theta\in\Theta_0}$, must prevent against cases where some nulls true and some false
+
+\begin{theorem}[bonferroni correct]
+    use $\alpha/m$
+\end{theorem}
+
+\begin{theorem}[holm's procedure]
+    use $\frac{\alpha}{m-i+1}$ sequentially
+\end{theorem}
+
+\begin{theorem}[tukey's honest significant difference]
+    for means only, use particular test statistic 
+\end{theorem}
+
+\section{Testing in Tables}
+
+\textbf{three models: poisson (everything even n free), multinomial (n conditioned on), independent binomials/row multinomials (row totals fixed), fisher's exact (rows and columns fixed)}
+
+\section{Conformal Inference}
+
+\textbf{tktktk}
 
 % \section{Sampling Distributions and Confidence Intervals}
 % \textit{cover normal mean with unknown variance, t distribution}
