@@ -6,32 +6,241 @@
 
 \textit{Roughly first half is a first course in regression, second half is a second course}
 
+\section{Line of Best Fit and Least Squares Estimation}
+
+Purely algebraic, non-probabilistic introduction
+
+Data $(x_i,y_i)$ plotted on a scatterplot
+
+Want to draw a line $y=ax+b$ that hits the ``center'' of the scattered points
+
+if we fix $a$ and $b$, we get a line, and we get a predicted value $\hat y_i=mx_i+b$ for each point
+
+good choice for $a$ and $b$ would be ones that make the collections of $\hat y_i$ and $y_i$ close
+
+the common choice is to choose
+\begin{equation*}
+    A,B=\argmin_{a,b} \sum_{i=1}\left(y_i-(ax_i+b)\right)^2=\argmin_{a,b} \sum_{i=1}\left(y_i-\hat y_i^{(a,b)}\right)^2
+\end{equation*}
+
+why squared? other choices are fine too. you might even guess that absolute value would be even more natural. 
+\begin{equation*}
+    A,B=\argmin_{a,b} \sum_{i=1}\left|y_i-(ax_i+b)\right|
+\end{equation*}
+
+reasons for square:
+\begin{enumerate}
+    \item differentiable
+    \item punishes further choices more
+\end{enumerate}
+
+on the second point, consider
+\begin{equation*}
+    A,B=\argmin_{a,b} \sum_{i=1}\left(y_i-(ax_i+b)\right)^4
+\end{equation*}
+how does this change how important it is to get as small distances as possible
+
+exercise: if it's not obvious to you, consider why you wouldn't want to just use:
+\begin{equation*}
+    \argmin_{a,b} \sum_{i=1}\left(y_i-(ax_i+b)\right)
+\end{equation*}
+or even 
+\begin{equation*}
+    \argmin_{a,b} \sum_{i=1}\left(y_i-(ax_i+b)\right)^n
+\end{equation*}
+where $n\geq 1$ is odd
+
+now we think about how to get curves
+
+for example, want to fit a curve $\hat y_i=a_1x_i+a_2x_i^2+b$. do the same thing!
+new fitted value is 
+\begin{equation*}
+    A_1,A_2,B=\argmin_{a_1,a_2,b} \sum_{i=1}\left(y_i-(a_1x_i+a_2x_i^2+b)\right)^2
+\end{equation*}
+
+now we consider how to solve these, at least in the most basic case. return to the line.
+take derivative, set to zero, check convexity. get normal equations, closed form solutions.
+
+plot the $a,b$ case (3d paraboloid), suggests other algorithms in high-dimensional space that ``run down'' the curve (gradient descent)
+
 \section{The Simple Linear Model}
-\textit{simple model, least squares estimation}
 
-\section{Inference for the Simple Linear Model}
-\textit{estimating $\sigma^2$, confidence intervals and tests}
+\subsection{Introducing the Model}
 
-\section{Applied Regression: The Regression Table and Diagnostics}
+This section concerns this foundational statistical model:
+\begin{definition}
+    Data $\{(x_i,Y_i)\}_{i=1}^n$, where $x_1,\cdots,x_n$ are fixed values, comes from a \textbf{simple linear model} if
+    \begin{equation*}
+        Y_i=\beta_0+\beta_1 x_i + \varepsilon_i    
+    \end{equation*}
+    and for any $i\neq j$,
+    \begin{equation*}
+        \E[\varepsilon_i]=0,\quad \Var[\varepsilon]=\sigma^2,\quad \Cov[\varepsilon_i,\varepsilon_j]=0
+    \end{equation*}
+    Here $\beta_0, \beta_1\in \R$ and $\sigma^2>0$ are parameters of the model.
+    
+    A common stronger assumption on the error term, encompassing the three statements above, is that
+    \begin{equation*}
+        \varepsilon_i \iid N(0,\sigma^2)
+    \end{equation*}
+    This is the assumption that we will use going forward.
+\end{definition}
+
+\begin{remark}
+    \textbf{what do we mean by simple? by linear?}
+\end{remark}
+
+\begin{proposition}
+    Under the simple linear model,
+    \begin{equation*}
+        \E[Y_i]=\beta_0+\beta_1 x_i,\quad \Var[Y_i]=\sigma^2,\quad \Cov[Y_i,Y_j]=0
+    \end{equation*}
+    for $i\neq j$.
+\end{proposition}
+The above proposition emphasizes that the linear model derives its randomness from the error terms $\varepsilon_i$.
+A linear model thus provides normal data, but where the mean differs between data points according to the fixed linear relationship on $x_i$:
+\begin{equation*}
+    Y_i\overset{\textrm{ind.}}{\sim}N(\beta_0+\beta_1x_i, \sigma^2)
+\end{equation*}
+
+We can visualize this setup. \textbf{tktktk insert visual}
+
+\begin{remark}
+    on the homoskedasticity assumption
+\end{remark}
+
+\begin{aside}
+    on the philosophy of modeling, coming up with a plausible data-generating process
+\end{aside}
+
+\subsection{Estimating the Coefficients}
+
+Having written down the model, we now move onto estimating the parameters $\beta_0$ and $\beta_1$.
+
+\begin{proposition}[Least squares is the MLE of the linear model]
+    The maximum likelihood estimators $\hat \beta_0$ and $\hat\beta_1$ of $\beta_0$ and $\beta_1$ in the simple linear model are obtained via solving the least squares problem:
+    \begin{equation*}
+        \hat \beta_0,\hat \beta_1=\argmin_{\beta_0,\beta_1} \sum_{i=1}^n \left(Y_i-(\beta_0+\beta_1x_i)\right)^2
+    \end{equation*}
+    \begin{proof}
+        \textbf{insert}
+    \end{proof}
+\end{proposition}
+
+This result gives the algebraic work we did in the previous section a nice statistical justification. \textbf{maybe talk about how the least squares problem came first}
+\begin{corollary}
+    The estimators $\hat \beta_0$ and $\hat \beta_1$:
+    \begin{enumerate}
+        \item Satisfy the \textbf{normal equations}:
+        \begin{equation*}
+            \textbf{insert}
+        \end{equation*}
+        \item Have the following closed-form representations:
+        \begin{equation*}
+            \textbf{insert}
+        \end{equation*}
+    \end{enumerate}
+    \begin{proof}
+        \textbf{point to work in the previous section}
+    \end{proof}
+\end{corollary}
+
+\begin{definition} 
+    fitted coefficients, fitted values, residuals
+\end{definition}
+
+\begin{proposition}
+    fitted coefficients are unbiased, variance
+\end{proposition}
+
+\begin{theorem}
+    gauss-markov
+\end{theorem}
+
+\subsection{Estimating $\sigma^2$}
+
+\begin{proposition}
+    estimating $\sigma^2$, unbiasedness
+\end{proposition}
+
+\subsection{Testing and Interpreting the Coefficients}
+
+\begin{remark}
+    interpretation of coefficients, different uses for regression (interpretation, prediction)
+\end{remark}
+
+\begin{proposition}
+    testing slope coefficient, confidence interval
+\end{proposition}
+
+\subsection{Regression for Prediction}
+
+\begin{proposition}
+    variance of mean value at $x_{new}$ as well as new prediction
+\end{proposition}
+
+we will come back to variance of residuals
+
+\section{Elements of Applied Regression}
+
+\subsection{The Regression Table}
+
+give an example regression table and interpretation
+
+\subsection{Diagnostics Using Residuals}
+\begin{enumerate}
+    \item for model fit
+    \item for heteroskedasticity
+\end{enumerate}
+
+\subsection{Polynomial Regression and Regression Transformations}
+\textbf{polynomial regression, log transformations}
 
 \section{Multiple Regression}
-\textit{matrix form, polynomial regression}
+
+\textit{introduce multiple regression}
+
+\textit{write down matrix form}
+
+\textit{derive least squares problem, normal equations, equations for coefficients}
+
+\textit{basic geometry of linear regression, projections}
+
+\textit{unbiasedness, gauss-markov}
+
+\textit{variance of estimates, multicollinearity}
+
+\textit{fisher-waugh-lovell, interpretation of coefficients}
 
 \section{Analysis of Variance}
 
+\textit{pythagorean theorem}
+
 \section{Applied Regression, Revisited}
-\textit{diagnostics, prediction considerations e.g. extrapolation and interpolation, data missingness, robust regression, quantile regression}
 
-\section{The Geometry of Linear Regression}
-\textit{least squares geometry, QR/SVD}
+\subsection{Visual Diagnostics}
 
-\section{Computational Considerations}
+\subsection{Leverage, Influence, and Outliers}
+
+\textit{leave-one-out fit}
+
+\subsection{Prediction}
+\textit{extrapolation and interpolation, idk if I have enough to say to make this a section}
+
+\subsection{Robust Regression}
+
+\subsection{Quantile Regression}
 
 \section{Model Selection}
 \textit{bias-variance decomposition, mallows Cp, effective number of parameters, cross-validation}
 
 \section{Shrinkage Methods}
 \textit{ridge, lasso, bayesian interpretation, principal components regression}
+
+\section{The Geometry of Linear Regression}
+\textit{QR/SVD}
+
+\section{Computational Aspects of Regression}
 
 \printbibliography[
     heading=subbibintoc,

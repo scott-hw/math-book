@@ -746,10 +746,14 @@ we now move into the ``examples of applied problems'' section of these notes, mo
     pooled variance: $X_1,\cdots,X_n\iid N(\mu_X,\sigma^2)$, $Y_1,\cdots,Y_m\iid N(\mu_Y,\sigma^2)$, $\sigma^2$ unknown
 \end{proposition}
 
-\begin{proposition}
-    unequal variances, welch's test: $X_1,\cdots,X_n\iid N(\mu_X,\sigma_X^2)$, $Y_1,\cdots,Y_m\iid N(\mu_Y,\sigma_Y^2)$
-    \textit{really only a fake proposition because it's super approximate, do the chi^2 derivation}
-\end{proposition}
+\begin{definition}
+    pooled variance test
+\end{definition}
+
+\begin{definition}
+    welch's test: $X_1,\cdots,X_n\iid N(\mu_X,\sigma_X^2)$, $Y_1,\cdots,Y_m\iid N(\mu_Y,\sigma_Y^2)$
+    \textit{no accompanying proposition because it's super approximate, do the chi squared derivation}
+\end{definition}
 
 comparison of power! power/assumption tradeoff
 
@@ -763,7 +767,7 @@ now for nonparametric tests
     mann-whitney / wilcoxon rank-sum
 \end{definition}
 
-\section{Testing Differences Between Many Groups, Or An Introduction to ANOVA}
+\section{Analysis of Variance for Testing Multiple Groups}
 
 \begin{proposition}
     Let $X_1,\cdots,X_n\iid N(\mu,\sigma^2)$ and call
