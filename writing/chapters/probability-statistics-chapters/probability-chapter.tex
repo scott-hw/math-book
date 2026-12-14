@@ -5,25 +5,127 @@
 \ifSubfilesClassLoaded{\chapter{Probability}}{}
 
 \section{Counting and Probability}
+
+\textit{sample space, events}
+
+\textit{definition of probability for finite set of equally-likely options}
+
+\textit{counting: multiplication rules}
+
+\textit{counting tuples $(a,b,c)$, with repetition}
+
+\textit{counting tuples $(a,b,c)$, without repetition (permutations)}
+
+\textit{counting sets $\{a,b,c\}$ without repetition (combinations)}
+
+\textit{counting multisets $\{a,a,b\}$ with repetition (stars and bars)}
+
+\textit{lots of examples, how to make representations}
+
 \section{Axiomatic Probability}
+
+definition of probability function / kolmogorov axioms. $P:2^\Omega \rightarrow [0,1]$, $P(\Omega)=1$, countably additive
+
+immediate consequences: union bound, probability of set difference, etc.
+
+example of probability Functions
+
 \section{Independence and Conditional Probability}
+
+definition of independent events $P(A\cap B)=P(A)P(B)$. example. definition of independence of more than 2 events. aside on pairwise independence versus independence
+
+conditional probability definition. multiplication rule.
+
+law of total probability. bayes rule. use the published research being false example.
+
 \section{Discrete Random Variables}
+
+definition of random variable, function $X:\Omega \rightarrow 1$. discrete and continuous. example.
+
+probability mass function. cumulative mass function. properties of cdf.
+
 \section{Common Discrete Distributions}
+
+examples. bernoulli, binomial. geometric, negative binomial. poisson. hypergeometric.
+
 \section{Multiple Random Variables and Functions of Random Variables}
+
+joint distributions. independent random variables.
+
+marginal distributions. conditional distributions. law of total probability and bayes rule for random variables.
+
+converting between marginals and conditionals.
+
+sums of random variables, functions of random variables.
+
+binomial, negative binomial, poisson as sums.
+
+functions of independent random variables are independent.
+
 \section{Expectation}
+
+definition of expectation. linearity of expectation. expectation is monotonic.
+
+expectation of common distributions.
+
+law of the unconscious statistician.
+
+conditional expectation, the law of total expectation. expectation of independent random variables.
+
 \section{Variance and Covariance}
+
+definition of variance. alternative definition. nonnegativity.
+
+variance of scalar multiples and shifts. standard deviation.
+
+variance of common distributions.
+
+covariance, alternative definition. properties. variance of a sum. independent random variables are uncorrelated.
+
+correlation. cauchy-schwartz. bound on correlation.
+
 \begin{theorem}[Cauchy-Schwartz, Probability Version]\label{thm:cauchy-schwartz-prob}
     \textbf{to-do}
 \end{theorem}
-\section{Continuous Random Variables}
-\section{Common Continuous Distributions}
-\section{Sampling Distributions, Limit Behavior, and the Law of Large Numbers}
-\textit{convergence in probability, LLN, continuous mapping theorem for convergence in probability}
 
-\section{Moment Generating Functions}
-\section{The Central Limit Theorem}
+law of total variance.
+
+\section{Continuous Random Variables}
+
+probability density function, cumulative density function. properties.
+
+examples: uniform, exponential, normal. every normal distribution as a transformation of a standard normal random variable.
+
+expectation and variance, linearity, lotus, etc. examples.
+
+joint distributions, marginals, conditionals, independence, law of total probability, bayes rule.
+
+sums and functions, transformations.
+
+conditional expectation and variance.
+
 \section{Order Statistics}
-\section{Multivariate Normal and Distributions Arising from the Normal Distribution}
+
+definition, results
+
+\section{Limit Behavior}
+
+sample mean. convergence in probability. probability bounds. law of large numbers. continuous mapping theorem.
+
+convergence in distribution.
+CLT, proof without mgf?
+
+\section{Random Vectors}
+
+expectation, covariance. rules.
+
+multinomial distribution. multinomial and poisson.
+
+\section{Multivariate Normal and the Chi-Squared Distribution}
+
+multivariate normal. zero covariance implies independence. multivariate CLT.
+
+norm of chi squared, projections.
 
 \printbibliography[
     heading=subbibintoc,
