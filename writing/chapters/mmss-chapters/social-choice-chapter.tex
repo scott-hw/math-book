@@ -210,6 +210,15 @@ We would like to express conditions on $C$, without reference to the relation $R
     \end{enumerate}
     Moreover, condition $\alpha$ on its own guarantees the acyclicity of $R_C$.\footnote{The terms ``condition $\alpha$'' and ``condition $\gamma$'' are taken from Austin-Smith and Banks.}
     \begin{proof}
+        First, we show that condition $\alpha$ guarantees the acyclicity of $R_C$. 
+        Suppose $C$ satisfies condition $\alpha$, and let $R=R_C$. Suppose that $x_1 P x_2 P\cdots Px_n$. Let $T=\{x_1,\cdots, x_n\}$, and let $S_i=\{x_i,x_{i+1}\}$ for $i=1,\cdots,n-1$. Since $x_iPx_{i+1}$, we have $C(S_i)=\{x_i\}$ for each $i$. Now we apply condition $\alpha$ to $S_i\subseteq T$. If $x_{i+1}\in C(T)$, then 
+        \begin{equation*}
+            x_{i+1}\in C(T)\cap S,\quad x_{i+1}\not \in C(S_i)
+        \end{equation*}
+        which contradicts condition $\alpha$. 
+        Thus, $x_{i+1}\not \in C(T)$. 
+        This tells us that the only element that can be in $C(T)$ is $x_1$. Therefore, $\{x_1\}= C(T)=M(R,T)$, which shoes that $x_1 R x_n$, guaranteeing acyclicity.\footnote{Think: Why does this not guarantee that $x_1Px_n$, and hence that $R_C$ is quasi-transitive? When you're done thinking, here's an example to illustrate the answer. $x \in \{x,y,z\}$ and $z\not \in \{x,y,z\}$ does not necessarily guarantee that $xPz$ because it may be that $xIz$ but $yPz$ (and $xPy$). The extra element $y$ limits what we can say, compared to if we were just looking at the set $\{x,z\}$.}
+
         \textbf{tktktk}
     \end{proof}
 \end{proposition}
