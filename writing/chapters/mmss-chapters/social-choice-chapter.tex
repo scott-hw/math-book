@@ -4,8 +4,224 @@
 % Show the heading here only when compiling this file on its own.
 \ifSubfilesClassLoaded{\chapter{Social Choice Theory}}{}
 
+There are many situations in life where a group must make a decision.
+You and your friends pick a restaurant for dinner. 
+A legislature chooses whether to pass a law.
+Citizens elect a president. 
+
+Social choice theory is the mathematical study of \textbf{collective choice} --- how individual preferences get aggregated into a collective preference or decision. 
+What are the properties of different voting systems or decision-making rules?
+How can we mathematically define what makes a system democratic or not?
+When \textit{individuals} all have rational preferences, can they always be combined into a rational \textit{collective} preference? 
+
+A negative answer to the third question, provided in the PhD thesis of economist Kenneth Arrow in 1950 (Theorem~\ref{theorem:arrow}), is the foundational result in the field. In some sense, it also presents a negative answer to the entire project of social choice theory: if you're looking for a ``grand solution to politics'' --- a rule for voting that will perfectly distill the opinions of a population into a single rational decision --- you will not find one. While social choice theory persists in some forms today, its academic lineage has largely passed to the game-theoretic study of political institutions as they are, rather than as they should be. The following chapter is dedicated to this study.
+
+Nevertheless, social choice theory is a worthy preamble to the formal study of politics, both because it motivates the positive (rather than normative) view taken in political formal theory and because its ideas are quite interesting in their own right.
+
+\vspace{3mm}
+
+I (Scott) learned social choice theory in the first four-or-so weeks of a course on political economy in 2026, taught to all first-year PhD students at the Stanford Graduate School of Business on the political economy track. (I was a statistics master's student taking the course for fun.) It was a formal political theory course, meaning it was entirely mathematical, and it was taught by Professor Steve Callander according to what I understand as the Caltech approach to formal theory.\footnote{
+    That assessment is based on the fact that Professor Callander did his PhD at Caltech, that a coworker of mine who did their PhD in the same Caltech program described the course as ``very Caltech'' when I described it to them, and the fact that a decent number of the names that appear in the course material are Caltech-affiliated, including Jeffrey Banks (who co-wrote the social choice theory book we used) and Richard McKelvey (of the chaos theorem). I'm not in the field, though, so I may be wrong.
+} 
+This chapter on social choice and the following chapter on formal models of politics both stick closely to the presentation of material in that course. The social choice material and notation is taken from \textit{Positive Political Theory I} by David Austen-Smith and Jeffrey Banks \cite{austensmith1999positive}.
+
+The outline of the material is as follows. 
+First, we discuss individual preferences and what it means for an individual to be rational, much like how one would in classical economics.
+Second, we consider the aggregation of individual preferences into collective preferences.
+Third, we cover Arrow's Impossibility Theorem, outlining the key issues it presents. 
+Fourth, we discuss attempts to get around Arrow's Impossibility Theorem and where they might be satisfying and unsatisfying.
+One important direction here is the restriction to single-peaked preferences, because it allows us to (fifth) introduce continuous preferences via spatial models. 
+We conclude by bridging the material into the game-theoretic material in the next chapter.
+
 \section{Individual Preference and Choice}
+
+We begin with a discussion of individual preferences, choice, and rationality.
+
+\subsection{Preferences}
+
+Throughout this chapter, we use $X$ to denote a set of choices. 
+For example,
+\begin{equation*}
+    X=\{\textrm{John Adams},\, \textrm{Thomas Jefferson}\}
+\end{equation*} 
+might represent the choices American voters faced at the ballot box in 1796 (or 1800).
+We will start by considering finite sets of choices; later, we will expand to continuous sets of choices, such as where $X$ represents a tax rate.
+
+\begin{definition}
+    A \textbf{preference relation} $R$ is a complete relation on $X$.
+    For choices $x,y\in X$, we interpret $xRy$ to mean that $x$ is weakly preferred to $y$, i.e. $x$ is at least as preferred as $y$.
+\end{definition}
+
+Recall that completeness means $xRy$ or $yRx$ for every $x,y\in X$; all options are comparable to each other.
+It follows that every preference relation is also \textbf{reflexive}: $xRx$ for every $x\in X$ --- every choice is at least as preferred as itself.
+
+\begin{notation}[Symmetric and Asymmetric Components of Preference]
+    Denote $xRy$ and $\neg yRx$ together by $xPy$.\footnote{A reminder that $\neg$ denotes ``not''.} Denote $xRy$ and $yRx$ together by $xIz$.
+\end{notation}
+
+$I$ is a \textbf{symmetric} relation in that $xIy\iff yIx$, while $P$ is an \textbf{asymmetric} relation in that $xPy\implies \neg yPx$. $xPy$ can be interpreted as $x$ being strictly preferred to $y$, while $xIy$ signifies indifference between $x$ and $y$. Completeness guarantees that, for $x,y\in X$, exactly one of the following holds: $xPy$, $yPx$, or $xIy$.
+
+The interpretations above in terms of strict and weak preferences are very intuitive for us, but we should be careful not to use intuition alone. We have not yet imposed any kinds of transitivity assumptions --- it is perfectly valid at this stage to have the cycle
+\begin{equation*}
+    xPy,\enspace yPz,\enspace zPx
+\end{equation*}
+This would be a kind of ``irrational'' set of preferences. The question is how to properly define ``rationality''. Imposing transitivity as an axiomatic component of rationality is one approach, but we instead take an alternative approach to derive the necessary assumptions from a desired end goal.
+
+To skip ahead a bit, what we want is the ability to choose a ``best'' element (or to choose from among a collection of equally good best elements). Therefore, we need a choice $x$ to exist that is not beaten by any other choice $y$.
+
+\begin{definition}
+    Let $S\subseteq X$ and $R$ be a preference relation. The \textbf{maximal set} $M(R,S)$ is defined as
+    \begin{equation*}
+        M(R,S)=\{x\in X: xRy\textrm{ for all }y\in X\}
+    \end{equation*}
+\end{definition}
+
+Let $\hat P(X)$ denote the collection of nonempty subsets of $X$:
+\begin{equation*}
+    \hat P(X)=2^X \setminus \{\emptyset\}
+\end{equation*}
+
+\begin{definition}
+    A preference relation is \textbf{rational} if, for any subset $S\in \hat P(X)$,
+    \begin{equation*}
+        M(R,S)\neq \emptyset
+    \end{equation*}
+\end{definition}
+Thus rationality is defined by the ability to always pick a ``best'' element from any subset of choices.
+
+With some thinking, you can convince yourself that transitivity is sufficient for rationality. (If you can't see why, follow the ``conversely'' half of the proof of Theorem~\ref{theorem:rationality-acyclicity}.) In doing so, you may notice that a weaker condition actually suffices. 
+
+\begin{definition}
+    A preference relation $R$ is:
+    \begin{enumerate}
+        \item \textbf{Transitive} if $xRy$ and $yRz$ imply $xRz$ for $x,y\in X$,
+        \item \textbf{Quasi-transitive} if $xPy$ and $yPz$ imply $xPz$ for $x,y\in X$,
+        \item \textbf{Acyclic} if $x_1Px_2P\cdots Px_n$ implies $x_1R x_n$ for $x_1,\cdots,x_n\in X$.
+    \end{enumerate}
+\end{definition}
+
+It is easy enough to show that transitivity implies quasi-transitivity implies acyclicity. 
+You can come up with counterexamples on a three-element set $X=\{x,y,z\}$ to show that the reverse implications do not hold. (Recall that a preference relation is a subset of $X\times X$, so you can fully construct a preference relation on $X=\{x,y,z\}$ by deciding which of the nine possible weak preferences are included.) 
+
+Acyclity earns its name by directly preventing the kind of ``irrational'' cycle we listed above. It turns out that acyclicity is exactly the minimal condition we need.
+\begin{theorem}\label{theorem:rationality-acyclicity}
+    A preference relation $R$ (on a finite set $X$) is rational if and only if it is acyclic.
+    \begin{proof}
+        Suppose $R$ is rational. Let $x_1,\cdots,x_n\in X$ and suppose $x_1Px_2P\cdots Px_n$.
+        Let $S=\{x_1,\cdots,x_n\}$. By rationality, $M(R,S)\neq \emptyset$, so at least one element must be in $M(R,S)$. Which one can it be? For $i=2,\cdots, n$, we have $x_{i-1}Px_{i}$, which means it is not true that $x_i R x_{i-1}$. Thus, none of $x_2,\cdots, x_n$ can be in the maximal set. Therefore $x_1$ must be in $M(R,S)$, implying that $x_1R x_n$. This shows that $R$ is acyclic.
+
+        Conversely, suppose that $R$ is acyclic. Let $S\subseteq X$. Recall that $X$ is finite, and hence $S$ is too. Pick some element $x_1\in S$. We consider whether $x_1$ is in the maximal set. If $x_1\in M(R,S)$, we are done. Otherwise, there is some $x_2\in X\setminus \{x_1\}$ such that $x_2P x_1$. Now we repeat the above argument; if $x_2\in M(R,S)$, we are done, while otherwise we can choose an $x_3$ such that $x_3Px_2Px_1$. By iterating through a finite set, we either obtain an intermediate element $x_i\in M(R,S)$ or we complete the entire set $x_nPx_{n-1}P\cdots Px_1$. If the latter case, we obtain that $x_n R x_i$ for any $i$ by acyclicity, guaranteeing that $x_n\in M(R,S)$. Therefore, $M(R,S)\neq \emptyset$, so $R$ is rational. 
+    \end{proof}
+\end{theorem}
+
+While transitivity is often taken to define rationality, this result suggests that some notion of rationality can be obtained by a slightly weaker statement. 
+Later, we will see that this thought provides some hope of escaping the trap of Arrow's Theorem, which makes the strong assumption of transitivity. 
+However, we will see that weakening the assumption to quasi-transitivity or acyclicity only gives very limited relief. 
+
+\begin{remark}
+    The definition of acyclicity is very unintuitive. If I strictly prefer hot dogs to hamburgers, and I strictly prefer hamburgers to pizza, then it seems strange for me to be indifferent between hot dogs and pizza. It seems more natural that I would also strictly prefer hot dogs to pizza --- as is guaranteed by quasi-transitivity,  but not acyclicity. 
+    
+    However strange it might seem on paper, though, it does not seem out of the realm of possibility that a person could have those preferences in real life, humans being complicated creatures. 
+    We therefore might as well make statements as general as possible, imposing the minimal notion of rationality that we can get away with, rather than imposing a strict assumption like transitivity. 
+    As much as possible, we want to avoid that our results rest on strong assumptions about human behavior. 
+    This is why, after introducing Arrow's Theorem later (which assumes transitivity), we will subsequently spend some effort considering what happens when we weaken the transitivity assumption.
+\end{remark}
+
+\subsection{Choice}
+
+We move from preference relations, which involve pairwise rankings over the entire collection of items, to choices, which just involve picking out the best items. 
+
+From the perspective of Arrow's Theorem and other later results, the previous section on preferences is much more important than this section on choice. 
+However, it's worth formalizing the idea of choice because it underlies our definition of rational preferences. 
+Additionally, we can rarely observe full preferences in practice so it's worth understanding what choices (which we \textit{can} observe) can tell us about whether a person is behaving rationally. (This is relevant in the empirical study of rationality, for example.)
+
+\begin{definition}
+    A function $C:\hat P(X)\rightarrow \hat P(X)$ satisfying
+    \begin{equation*}
+        C(S)\subseteq S
+    \end{equation*}
+    for all $S\in \hat P(X)$ is called a \textbf{choice function}.
+\end{definition}
+Choice functions thus allow for choosing not just one element in a subset but potentially multiple. The idea is that a single choice should be picked from the ``best'' elements, and when there are multiple options for the ``best'' element due to indifference, any one of them will do.
+
+\begin{definition}
+    A choice function $C$ is \textbf{rationalizable} if there exists a preference relation $R$ such that
+    \begin{equation*}
+        C(S)=M(R,S)
+    \end{equation*}
+    for every $S\in \hat P(X)$. In this case, we say that $R$ \textbf{rationalizes} $C$.
+\end{definition}
+
+Astute readers will observe that the rationalizing preference relation $R$ must be unique because it is completely reconstructable from $C$, as the next proposition shows.
+\begin{notation}
+    Given a choice function $C$, let the preference relation $R_C$ be defined by
+    \begin{equation*}
+        x R_C y \iff x\in C(\{x,y\})
+    \end{equation*}
+\end{notation}
+That is, $x$ is weakly preferred to $y$ if and only if $x$ is choosable from the set $\{x,y\}$.
+
+\begin{proposition}
+    If $R$ rationalizes $C$, then $R=R_C$.
+    \begin{proof}
+        Suppose $R$ rationalizes $C$. Then 
+        \begin{equation*}
+            xRy \iff x\in M(R,\{x,y\}) \iff x\in C(\{x,y\}) \iff xR_Cy
+        \end{equation*}
+        so the two relations are equal.
+    \end{proof}
+\end{proposition}
+
+Now we consider when $C$ is rationalizable. Since $C(S)$ can never be empty by definition, the preference relation $R$ that rationalizes $C$ (when it exists) must satisfy $M(R,S)\neq \emptyset$ for each $S$ --- hence must always be rational, and therefore acyclic. 
+This can help us construct a non-rationalizable choice function.
+
+\begin{example}[A Non-Rationalizable Choice Function]
+    Let $X=\{x,y,z\}$ and $C$ satisfy
+    \begin{align*}
+        C(\{x,y\})&=\{x\}\\
+        C(\{y,z\})&=\{y\}\\
+        C(\{x,z\})&=\{z\}
+    \end{align*}
+    Denote $R=R_C$. Then $xPyPzPx$ --- a cycle! So $R$ is not rational because it is not acyclic. 
+
+    Why does this preclude rationalizability of $C$? Remember, the definition of rationalizability technically does not explicitly state that $R$ must be rational --- so where is the contradiction? The answer lies in what $C(\{x,y,z\})=C(X)$ can be.
+
+    Observe that, if $C$ were rationalizable, then
+    \begin{equation*}
+        x\in C(X)\iff x\in M(R,X)\iff xRy\textrm{ and }xRz
+    \end{equation*}
+    However, we already know that $zPx$, so this cannot be possible. Therefore, $x\not \in C(X)$. The same argument applies to show $y,z\not \in C(X)$. Thus $C(X)=\emptyset$. But this is not allowed by the definition of a choice function. 
+    So no choice function satisfying the three pairwise equations above can be rationalizable.
+\end{example}
+
+We would like to express conditions on $C$, without reference to the relation $R_C$, that are necessary and sufficient for rationalizability. The previous example suggests that considering unions or intersections of the choices might be fruitful.
+
+\begin{proposition}
+    A choice function $C$ is rationalizable if and only if it satisfies the following two conditions:
+    \begin{enumerate}
+        \item (\textbf{Condition $\alpha$}) For $S,T\in \hat P(X)$,
+        \begin{equation*}
+            S\subseteq T \implies C(T)\cap S\subseteq C(S)
+        \end{equation*}
+        \item (\textbf{Condition $\gamma$}) For $S,T\in \hat P(X)$,
+        \begin{equation*}
+            C(S)\cap C(T)\subseteq C(S\cup T)
+        \end{equation*}
+    \end{enumerate}
+    Moreover, condition $\alpha$ on its own guarantees the acyclicity of $R_C$.\footnote{The terms ``condition $\alpha$'' and ``condition $\gamma$'' are taken from Austin-Smith and Banks.}
+    \begin{proof}
+        \textbf{tktktk}
+    \end{proof}
+\end{proposition}
+
+\textbf{interpret}
+
 \section{Collective Preference and Arrow's Impossibility Theorem}
+
+\begin{theorem}[Arrow's Impossibility Theorem]\label{theorem:arrow}
+    tktkt
+\end{theorem}
+
 \section{Nakamura's Theorem}
 \section{Restricting Preferences}
 \textit{single-peaked and order-restricted preferences, median voter theorem}
