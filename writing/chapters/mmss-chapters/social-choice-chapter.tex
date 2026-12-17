@@ -56,7 +56,7 @@ Recall that completeness means $xRy$ or $yRx$ for every $x,y\in X$; all options 
 It follows that every preference relation is also \textbf{reflexive}: $xRx$ for every $x\in X$ --- every choice is at least as preferred as itself.
 
 \begin{notation}[Symmetric and Asymmetric Components of Preference]
-    Denote $xRy$ and $\neg yRx$ together by $xPy$.\footnote{A reminder that $\neg$ denotes ``not''.} Denote $xRy$ and $yRx$ together by $xIz$.
+    Denote $xRy$ and $\neg yRx$ together by $xPy$.\footnote{A reminder that $\neg$ denotes ``not''.} Denote $xRy$ and $yRx$ together by $xIy$.\footnote{Where it looks nicer on the page, typically in examples, we also use $x\succ y$ to mean $xPy$.}
 \end{notation}
 
 $I$ is a \textbf{symmetric} relation in that $xIy\iff yIx$, while $P$ is an \textbf{asymmetric} relation in that $xPy\implies \neg yPx$. $xPy$ can be interpreted as $x$ being strictly preferred to $y$, while $xIy$ signifies indifference between $x$ and $y$. Completeness guarantees that, for $x,y\in X$, exactly one of the following holds: $xPy$, $yPx$, or $xIy$.
@@ -72,7 +72,7 @@ To skip ahead a bit, what we want is the ability to choose a ``best'' element (o
 \begin{definition}
     Let $S\subseteq X$ and $R$ be a preference relation. The \textbf{maximal set} $M(R,S)$ is defined as
     \begin{equation*}
-        M(R,S)=\{x\in X: xRy\textrm{ for all }y\in X\}
+        M(R,S)=\{x\in S: xRy\textrm{ for all }y\in S\}
     \end{equation*}
 \end{definition}
 
@@ -103,14 +103,14 @@ With some thinking, you can convince yourself that transitivity is sufficient fo
 It is easy enough to show that transitivity implies quasi-transitivity implies acyclicity. 
 You can come up with counterexamples on a three-element set $X=\{x,y,z\}$ to show that the reverse implications do not hold. (Recall that a preference relation is a subset of $X\times X$, so you can fully construct a preference relation on $X=\{x,y,z\}$ by deciding which of the nine possible weak preferences are included.) 
 
-Acyclity earns its name by directly preventing the kind of ``irrational'' cycle we listed above. It turns out that acyclicity is exactly the minimal condition we need.
+Acyclicity earns its name by directly preventing the kind of ``irrational'' cycle we listed above. It turns out that acyclicity is exactly the minimal condition we need.
 \begin{theorem}\label{theorem:rationality-acyclicity}
     A preference relation $R$ (on a finite set $X$) is rational if and only if it is acyclic.
     \begin{proof}
         Suppose $R$ is rational. Let $x_1,\cdots,x_n\in X$ and suppose $x_1Px_2P\cdots Px_n$.
         Let $S=\{x_1,\cdots,x_n\}$. By rationality, $M(R,S)\neq \emptyset$, so at least one element must be in $M(R,S)$. Which one can it be? For $i=2,\cdots, n$, we have $x_{i-1}Px_{i}$, which means it is not true that $x_i R x_{i-1}$. Thus, none of $x_2,\cdots, x_n$ can be in the maximal set. Therefore $x_1$ must be in $M(R,S)$, implying that $x_1R x_n$. This shows that $R$ is acyclic.
 
-        Conversely, suppose that $R$ is acyclic. Let $S\subseteq X$. Recall that $X$ is finite, and hence $S$ is too. Pick some element $x_1\in S$. We consider whether $x_1$ is in the maximal set. If $x_1\in M(R,S)$, we are done. Otherwise, there is some $x_2\in X\setminus \{x_1\}$ such that $x_2P x_1$. Now we repeat the above argument; if $x_2\in M(R,S)$, we are done, while otherwise we can choose an $x_3$ such that $x_3Px_2Px_1$. By iterating through a finite set, we either obtain an intermediate element $x_i\in M(R,S)$ or we complete the entire set $x_nPx_{n-1}P\cdots Px_1$. If the latter case, we obtain that $x_n R x_i$ for any $i$ by acyclicity, guaranteeing that $x_n\in M(R,S)$. Therefore, $M(R,S)\neq \emptyset$, so $R$ is rational. 
+        Conversely, suppose that $R$ is acyclic. Let $S\subseteq X$. Recall that $X$ is finite, and hence $S$ is too. Pick some element $x_1\in S$. We consider whether $x_1$ is in the maximal set. If $x_1\in M(R,S)$, we are done. Otherwise, there is some $x_2\in S\setminus \{x_1\}$ such that $x_2P x_1$. Now we repeat the above argument; if $x_2\in M(R,S)$, we are done, while otherwise we can choose an $x_3$ such that $x_3Px_2Px_1$. By iterating through a finite set, we either obtain an intermediate element $x_i\in M(R,S)$ or we complete the entire set $x_nPx_{n-1}P\cdots Px_1$. If the latter case, we obtain that $x_n R x_i$ for any $i$ by acyclicity, guaranteeing that $x_n\in M(R,S)$. Therefore, $M(R,S)\neq \emptyset$, so $R$ is rational. 
     \end{proof}
 \end{theorem}
 
@@ -196,7 +196,7 @@ This can help us construct a non-rationalizable choice function.
 
 We would like to express conditions on $C$, without reference to the relation $R_C$, that are necessary and sufficient for rationalizability. The previous example suggests that considering unions or intersections of the choices might be fruitful.
 
-\begin{proposition}
+\begin{proposition}\label{proposition:rationalizable-choice-function}
     A choice function $C$ is rationalizable if and only if it satisfies the following two conditions:
     \begin{enumerate}
         \item (\textbf{Condition $\alpha$}) For $S,T\in \hat P(X)$,
@@ -208,19 +208,11 @@ We would like to express conditions on $C$, without reference to the relation $R
             C(S)\cap C(T)\subseteq C(S\cup T)
         \end{equation*}
     \end{enumerate}
-    Moreover, condition $\alpha$ on its own guarantees the acyclicity of $R_C$.\footnote{The terms ``condition $\alpha$'' and ``condition $\gamma$'' are taken from Austin-Smith and Banks.}
+    Moreover, condition $\alpha$ on its own guarantees the acyclicity of $R_C$.\footnote{The terms ``condition $\alpha$'' and ``condition $\gamma$'' are taken from Austen-Smith and Banks.}
     \begin{proof}
-        First, we show that condition $\alpha$ guarantees the acyclicity of $R_C$. 
-        Suppose $C$ satisfies condition $\alpha$, and let $R=R_C$. Suppose that $x_1 P x_2 P\cdots Px_n$. Let $T=\{x_1,\cdots, x_n\}$, and let $S_i=\{x_i,x_{i+1}\}$ for $i=1,\cdots,n-1$. Since $x_iPx_{i+1}$, we have $C(S_i)=\{x_i\}$ for each $i$. Now we apply condition $\alpha$ to $S_i\subseteq T$. If $x_{i+1}\in C(T)$, then 
-        \begin{equation*}
-            x_{i+1}\in C(T)\cap S,\quad x_{i+1}\not \in C(S_i)
-        \end{equation*}
-        which contradicts condition $\alpha$. 
-        Thus, $x_{i+1}\not \in C(T)$. 
-        This tells us that the only element that can be in $C(T)$ is $x_1$. Therefore, $\{x_1\}= C(T)=M(R,T)$, which shoes that $x_1 R x_n$, guaranteeing acyclicity.\footnote{Think: Why does this not guarantee that $x_1Px_n$, and hence that $R_C$ is quasi-transitive? When you're done thinking, here's an example to illustrate the answer. $x \in \{x,y,z\}$ and $z\not \in \{x,y,z\}$ does not necessarily guarantee that $xPz$ because it may be that $xIz$ but $yPz$ (and $xPy$). The extra element $y$ limits what we can say, compared to if we were just looking at the set $\{x,z\}$.}
+        Throughout this proof, denote $R=R_C$.
 
-        Now for the main result. 
-        First suppose that conditions $\alpha$ and $\gamma$ hold, and let $R=R_C$. 
+        First suppose that conditions $\alpha$ and $\gamma$ hold. 
         We want to show that, for any $T\in \hat P(X)$, 
         \begin{equation*}
             C(T)=M(R,T)
@@ -240,31 +232,289 @@ We would like to express conditions on $C$, without reference to the relation $R
         We claim that $x\in C(T_i)$ for each $i$. 
         For the base case, note that $x\in C(T_1)=C(\{x,y_1\})$ since $xRy_1$.
         Now suppose for the inductive hypothesis that $x\in C(T_i)$. 
-        Then since $x\in C(\{x,y_{i+1})$ and $T_{i+1}=T_i\cup \{x,y_{i+1}\}$, we have
+        Then since $x\in C(\{x,y_{i+1}\})$ and $T_{i+1}=T_i\cup \{x,y_{i+1}\}$, we have
         \begin{equation*}
             x\in C(\{x,y_{i+1}\})\cap C(T_i)\implies x\in C(T_{i+1})
         \end{equation*}
         by condition $\gamma$. Therefore, $x\in C(T_{n-1})=C(T)$, which shows that $M(R,T)\subseteq C(T)$. This shows that $C(T)=M(R,T)$.
 
-        Converseley, suppose that 
+        Conversely, suppose that $C$ is rationalizable.
+        First, suppose $S,T\in \hat P(X)$ satisfy $S\subseteq T$, and let $x\in C(T)\cap S$ (if such an $x$ exists; otherwise the statement is trivial).
+        Thus $xRy$ for any $y\in T$ since $C(T)=M(R,T)$, and since $S\subseteq T$, we also have $xRy$ for any $y\in S$.
+        So $x\in M(R,S)=C(S)$. Thus condition $\alpha$ must hold.
+        Now suppose $S,T\in \hat P(X)$ and let $x\in C(S)\cap C(T)$ (again, if such an $x$ exists).
+        Then $xRy$ for any $y\in S$ and also for any $y\in T$, so it holds for any $y\in S\cup T$, from which condition $\gamma$ follows.
+
+        Finally, we show that condition $\alpha$ guarantees the acyclicity of $R_C$.
+        In the course of the proof that conditions $\alpha$ and $\gamma$ imply rationalizability, we showed that
+        \begin{enumerate}
+            \item Condition $\alpha$ implies $C(T)\subseteq M(R,T)$.
+            \item Condition $\gamma$ implies $M(R,T)\subseteq C(T)$.
+        \end{enumerate}
+        Therefore $\alpha$ alone guarantees $C(T)\subseteq M(R,T)$.
+        Since $C(T)\neq \emptyset$, we must also have $M(R,T)\neq \emptyset$ for any $T$. 
+        Hence by Theorem~\ref{theorem:rationality-acyclicity}, $R$ is acyclic.\footnote{It is also not hard to prove this result on its own, just from the definitions, as an exercise.}
     \end{proof}
 \end{proposition}
 
 \begin{remark}
     The previous proposition highlighted that acyclicity of $R_C$ is not sufficient for $C$ to be rationalizable.
-    Acyclicity is a property of pairwise relations; $C$ can be acyclic, but for a set $S$ with more than three choices, the value of $C(S)$ is not bound by the pairwise values unless further conditions are added.
-    That is, without further assumptions one could have (for example)
+    Acyclicity is a property of pairwise relations; $R_C$ can be acyclic, but for a set $S$ with three or more choices, the value of $C(S)$ is not bound by the pairwise values unless further conditions are added.
+    That is, without further assumptions one could have (for example):
     \begin{equation*}
         C(\{x,y\})=\{x\},\enspace C(\{x,z\})=\{x\},\enspace C(\{y,z\})=\{y\},\enspace C(\{x,y,z\})=\{z\}
     \end{equation*}
+    Given the three pairwise relations, the definition of $C(\{x,y,z\})$ is consistent with condition $\alpha$. 
+    This is because $C(\{x,y,z\})\cap S=\emptyset$ when $S$ is any two-element set, so condition $\alpha$ holds trivially.
+    
+    Another way to interpret this result is that $\alpha$ expresses a condition on what happens when subsets get smaller, while $\gamma$ expresses a condition on when sets get bigger.
+    Condition $\alpha$ can be understood as: ``If something is chosen in a big set, then it must also be chosen in every smaller set that it's contained in.''
+    Condition $\gamma$ can be understood as: ``If something is chosen in two sets, it is also chosen in their union.''
+    Both are needed for a choice function to be rationalizable.
 \end{remark}
 
-\textbf{interpret}
+\begin{example}[Application of Proposition~\ref{proposition:rationalizable-choice-function}]
+    To what extent can we view the foreign policy of the United States as arising from the choices of a single rational actor?\footnote{This example is adapted from Austen-Smith and Banks.}
+    Might the interplay between a President and Congress lead to mathematically irrational choices?
+    Consider the following hypothetical situation.
+    In negotiations with another country, there are the following four options:
+    \begin{align*}
+        \{\textrm{Stay in a treaty }(s), \quad
+        &\textrm{Targeted sanctions }(t),\\
+        \textrm{Broad sanctions }(b),\quad
+        &\textrm{No treaty + no other action }(n)\}
+    \end{align*}
+    The President has a veto, and can enforce the status quo, which is to stay in a treaty ($s$).
+    Suppose the President and Congress have the following preferences:
+    \begin{align*}
+        \textrm{President}&: t\succ s\succ b\succ n\\
+        \textrm{Congress}&: b\succ t\succ s\succ n
+    \end{align*}
+    (Recall $\succ$ denotes a strict preference here for visual clarity.)
+    That is, the President prefers targeted sanctions, but would rather keep the treaty than move to aggressive sanctions.
+    Meanwhile, Congress just wants the most aggressive option it can get. 
+    The worst option for both of them is to end up outside a treaty (i.e. withdraw) with no other action ($n$).
+
+    Since the President has a veto, they can ensure that options they prefer less than the status quo $s$ never happen. 
+    The veto gives them leverage to force one of the two outcomes $\{t,s\}$.
+    Congress, which sends the President a bill for their signature or veto, thus chooses $t$ because they prefer it to $s$.
+    Therefore,
+    \begin{equation*}
+        C(\{s,t,b,n\})=\{t\}
+    \end{equation*}
+    However, suppose that the other country withdrew from the treaty, thus removing the option $s$ and hence removing the President's leverage. 
+    The President's veto only gives them option $n$, no action and no treaty. 
+    As this is their least preferred option, Congress knows that it can choose its favorite choice $b$ and the President will sign it.
+    Thus,
+    \begin{equation*}
+        C(\{t,b,n\})=\{b\}
+    \end{equation*}
+    This is a violation of condition $\alpha$, since
+    \begin{equation*}
+        C(\{s,t,b,n\})\cap \{t,b,n\}=\{t\}\not\subseteq \{b\}=C(\{t,b,n\})
+    \end{equation*}
+    So the interplay between President and Congress can lead to a choice function that is not rationalizable.
+\end{example}
+
+What if we desire something stronger than acyclicity?
+We can derive similar results to Proposition~\ref{proposition:rationalizable-choice-function}, but where we require the binary relation $R_C$ to be quasi-transitive or transitive.
+These results are omitted here, but can be found in Austen-Smith and Banks.
 
 \section{Collective Preference and Arrow's Impossibility Theorem}
 
+Now that we understand what it means for an individual to be rational, we move to considering collective preferences and collective choice.
+
+\subsection{Preference Aggregation}
+
+Throughout this section, let $N=\{1,\cdots,n\}$ be a set of people, each of whom has a preference relation $R_i$ over the (finite) set of choices $X$.
+
+\begin{notation}
+    Let $\mathcal{R}$ denote the set of preference relations on $X$. 
+    Let $\mathcal{T}$ denote the set of \textit{transitive} preference relations on $X$.
+\end{notation}
+
+\begin{definition}
+    A \textbf{preference profile} $\rho=(R_1,\cdots,R_n)\in \mathcal{R}^n$ is a tuple of preference relations representing the preferences of all $n$ people.
+\end{definition}
+
+\begin{definition}
+    A \textbf{preference aggregation rule} $f:\mathcal{R}^n\rightarrow \mathcal{R}$ is a map that turns a preference profile $\rho$ into a single collective preference relation $f(\rho)$.
+\end{definition}
+
+Preference aggregation rules do not have to be sensible. 
+For illustration, suppose there are $k=|X|$ possible choices. 
+Since a preference relation can independently have three possible relations for each pair of items ($xPy$, $yPx$, or $xIy$) there are $3^{\binom{k}{2}}$ possible preference relations:
+\begin{equation*}
+    |\mathcal{R}|=3^{\binom{k}{2}}
+\end{equation*}
+Thus, there are 
+\begin{equation*}
+    |\mathcal{R}^n|=\left(3^{\binom{k}{2}}\right)^n=3^{n\binom{k}{2}}
+\end{equation*}
+possible preference profiles given $n$ people and $k$ choices, and there are
+\begin{equation*}
+    |\mathcal{R}|^{|\mathcal{R}^n|}=3^{\binom{k}{2}\cdot 3^{n\binom{k}{2}}}
+\end{equation*}
+possible preference aggregation rules. 
+That number can be large --- for $k=3$ choices and $n=2$ people, there are $27^{729}$ possible preference aggregation rules.
+The large number encompasses many nonsensical preference aggregation rules.
+For example, one rule assigns indifference between every choice, no matter what preferences people hold.
+
+\begin{notation}
+    We typically use the notation $R$ (and $P$ and $I$) to denote the collective preference $f(\rho)$, since it is understood that individual preferences are denoted with subscripts $R_i$.
+\end{notation}
+
+The historical development of social choice theory --- before the name ``social choice'' --- centered around the study of particular preference aggregation rules.
+We'll now cover some important examples.
+
+\begin{definition}
+    Let $n$ be odd for simplicity. \textbf{Majority rule} is a preference aggregation rule defined by
+    \begin{equation*}
+        xRy \iff \bigl|\{i\in N: xR_i y\}\bigr|>\frac{n}{2}
+    \end{equation*}
+    i.e. there is a weak collective preference for $x$ over $y$ if and only if more than half of people share that weak preference.
+\end{definition}
+
+Observe that majority rule here is not defined in terms of choices but in terms of pairwise relations.
+
+Majority rule is a pervasive and intuitive preference aggregation rule. 
+However, in possibly the first written result in social choice theory, the marquis Nicolas de Condorcet showed in the late 18th century that majority rule can run into issues when there are three or more choices.
+
+\begin{example}[Condorcet Cycle]\label{example:condorcet-cycle}
+    Let there be three voters and three choices, $X=\{a,b,c\}$.
+    Suppose the voters have the following preference relations:
+    \begin{align*}
+        1&:a\succ_1 b\succ_1 c\\
+        2&:c\succ_2 a\succ_2 b\\
+        3&:b\succ_3 c\succ_3 a
+    \end{align*}
+    The threshold for majority rule is 2. 
+    Observe that voters 1 and 2 prefer $a$ over $b$, so majority rule yields $a\succ b$.
+    We can continue that logic to show that
+    \begin{equation*}
+        a\succ b\succ c\succ a
+    \end{equation*}
+    This is a \textbf{Condorcet cycle}, and it means the collective preference is not rational.
+\end{example}
+
+On the other hand, when there are exactly two choices, then majority rule is in some sense the best preference aggregation rule; see May's Theorem (Theorem~\ref{theorem:mays-theorem}).
+
+If we're concerned about cycles because they mean the collective preference cannot be rational, then it is tempting to try to create a rule that assigns a numerical value to each choice. 
+Such a preference aggregation rule will never yield a cycle, since numbers are transitively ordered. 
+Here's one example.
+
+\begin{definition}
+    Assume for simplicity that all people have only strict preferences (no indifference).
+    For each person's preference relation $R_i$, order the choices from $1$ (most preferred) to $k=|X|$ (least preferred).
+    Let $r_i(x)$ be the rank of item $x$ for person $i$.
+    \textbf{Borda rule} is defined by
+    \begin{equation*}
+        xPy \iff \sum_{i\in N} r_i(x) < \sum_{i\in N} r_i(y)
+    \end{equation*}
+    i.e. the average rank for $x$ is better than the average rank for $y$.
+\end{definition}
+
+However, while the Borda rule avoids cycles, it also runs into another problem.
+
+\begin{example}[Borda Rule Is Not Independent of Irrelevant Alternatives]\label{example:borda-rule-not-iia}
+    Suppose three people hold the following preferences on the four choices $X=\{a,b,c,d\}$:
+    \begin{align*}
+        1&:a\succ_1 b\succ_1 c\succ_1 d\\
+        2&:a\succ_2 b\succ_2 c\succ_2 d\\
+        3&:b\succ_3 c\succ_3 d\succ_3 a
+    \end{align*}
+    Focus on choices $a$ and $b$. We have
+    \begin{equation*}
+        \sum_{i=1}^3 r_i(a)=1+1+4=6> 5= 2+2+1=\sum_{i=1}^3 r_i(b)
+    \end{equation*}
+    Therefore, $b$ is collectively preferred over $a$ according to the Borda rule.
+
+    However, observe what happens if you removed choices $c$ and $d$ from consideration:
+    \begin{align*}
+        1&:a\succ_1 b\\
+        2&:a\succ_2 b\\
+        3&:b\succ_3 a
+    \end{align*}
+    leading to $a$ being preferred over $b$ under Borda rule.
+    Choices $c$ and $d$ are ``irrelevant alternatives'' that shape the collective preference relation between $a$ and $b$ just by their inclusion, without changing people's pairwise preferences on the restricted set $\{a,b\}$.
+\end{example}
+
+What we'll see in Arrow's Impossibility Theorem (Theorem~\ref{theorem:arrow}) is that \textit{every} sensible preference aggregation rule has either the cycle problem (Example~\ref{example:condorcet-cycle}) or the irrelevant alternative problem (Example~\ref{example:borda-rule-not-iia}).
+Before going there, we'll introduce a few more preference aggregation rules, to help provide you with some nice mental models.
+
+\begin{definition}
+    The \textbf{constant rule} (or \textbf{imposed rule}) has $R=R_0$ for some fixed ordering $R_0$ (regardless of $\rho$).
+\end{definition}
+
+\begin{definition}
+    The \textbf{Pareto extension rule} is defined by
+    \begin{equation*}
+        xPy\iff \left(xR_iy \enspace \forall i\in N\quad\textrm{and}\quad \exists j\in N \textrm{ s.t. } xP_jy \right)
+    \end{equation*}
+\end{definition}
+That is, everyone weakly prefers $x$ to $y$ and at least one person strongly does.
+The Pareto extension rule leads to a lot of collective indifference, since any individual indifference precludes a strict collective preference. (Later we will say that it is not very \textit{resolute}.)
+
+\begin{definition}
+    A \textbf{dictatorship} is a preference aggregation rule where, for some fixed $d\in N$, $R=R_d$ for any $\rho$.
+\end{definition}
+
+\begin{definition}
+    For a fixed ordering $i=1,2,\cdots,n$, a \textbf{lexicographic dictatorship} (or \textbf{serial dictatorship}) is defined by following the first voter's strict preferences, then breaking voter 1's ties with voter 2, then voter 3, and so on:
+    \begin{equation*}
+        xRy\iff \forall j\in N:\enspace \bigl(xI_i y\enspace \forall i<j\bigr)\implies xR_j y
+    \end{equation*}
+\end{definition}
+(I like to think of this one as an indecisive friend group passing the baton on who has to choose a restaurant until somebody chooses --- as long as there's a fixed order in which the baton is always passed.)
+
+\begin{definition}[Two Extensions of Majority Rule]
+    A \textbf{weighted majority rule} assigns each voter a weight $w_i\geq 0$, with $W=\sum_{i\in N}w_i>0$, and
+    \begin{equation*}
+        xRy\iff \sum_{i\in N}w_i\I\{xR_i y\} > \frac{W}{2}
+    \end{equation*}
+    We assume $\sum_{i\in S}w_i\neq \frac{W}{2}$ for all $S\subseteq N$.
+
+    A \textbf{$q$-rule} is defined by, for fixed integer $\frac{n}{2}< q\leq n$,
+    \begin{equation*}
+        xRy\iff \bigl|\{i\in N:xR_i y\}\bigr| > n-q
+    \end{equation*}
+\end{definition}
+
+The $q$-rule lowers the threshold for weak collective preference as $q$ grows, thereby raising the threshold for strict preferences (since every strict preference requires one weak preference to not occur).
+The case $q=(n+1)/2$ recovers majority rule.
+Choice $x$ is strictly preferred to $y$ if and only if 
+\begin{equation*}
+    \bigl|\{i\in N:xP_i y\}\bigr| \geq q
+\end{equation*}
+
+\begin{aside}[On Ranked Choice Voting]
+    I wanted to devote some discussion to ranked-choice voting, since it appears to be increasingly popular nowadays.
+    This discussion is not super relevant to the flow of the material, but you may find it interesting.
+    \begin{definition}
+        Assume that all people have strict preferences.
+        \textbf{tktktk}
+    \end{definition}
+
+\end{aside}
+
+\subsection{Arrow's Impossibility Theorem}
+
 \begin{theorem}[Arrow's Impossibility Theorem]\label{theorem:arrow}
-    tktkt
+    
+\end{theorem}
+
+\begin{theorem}[Gibbard–Satterthwaite]
+    
+\end{theorem}
+
+\begin{proof}[Proof of both of above]
+    
+\end{proof}
+
+\subsection{May's Theorem}
+
+\begin{theorem}[May's Theorem]\label{theorem:mays-theorem}
+    
 \end{theorem}
 
 \section{Nakamura's Theorem}
