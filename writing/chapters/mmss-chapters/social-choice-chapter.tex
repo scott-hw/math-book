@@ -219,9 +219,45 @@ We would like to express conditions on $C$, without reference to the relation $R
         Thus, $x_{i+1}\not \in C(T)$. 
         This tells us that the only element that can be in $C(T)$ is $x_1$. Therefore, $\{x_1\}= C(T)=M(R,T)$, which shoes that $x_1 R x_n$, guaranteeing acyclicity.\footnote{Think: Why does this not guarantee that $x_1Px_n$, and hence that $R_C$ is quasi-transitive? When you're done thinking, here's an example to illustrate the answer. $x \in \{x,y,z\}$ and $z\not \in \{x,y,z\}$ does not necessarily guarantee that $xPz$ because it may be that $xIz$ but $yPz$ (and $xPy$). The extra element $y$ limits what we can say, compared to if we were just looking at the set $\{x,z\}$.}
 
-        \textbf{tktktk}
+        Now for the main result. 
+        First suppose that conditions $\alpha$ and $\gamma$ hold, and let $R=R_C$. 
+        We want to show that, for any $T\in \hat P(X)$, 
+        \begin{equation*}
+            C(T)=M(R,T)
+        \end{equation*}
+        To show $C(T)\subseteq M(R,T)$, let $x\in C(T)$. 
+        We must show that $xR y$ for any $y\in T$; equivalently, we must show that $x\in C(\{x,y\})$.
+        Set $S=\{x,y\}$. By condition $\alpha$, we have
+        \begin{equation*}
+            x\in C(T)\cap S\implies x\in C(S)\implies xRy
+        \end{equation*}
+        which proves that $C(T)\subseteq M(R,T)$. 
+
+        To show $M(R,T)\subseteq C(T)$, let $x\in M(R,T)$.
+        So $xRy$ for any $y\in T$, or equivalently $x\in C(\{x,y\})$.
+        The idea is to induct over the pairs $\{\{x,y\}\}_{y\in T\setminus\{x\}}$ while applying condition $\gamma$ to show that $x$ must always be included as the set grows.
+        Enumerate $T=\{x,y_1,\cdots,y_{n-1}\}$. Denote $T_i=\{x,y_1,\cdots,y_i\}$. 
+        We claim that $x\in C(T_i)$ for each $i$. 
+        For the base case, note that $x\in C(T_1)=C(\{x,y_1\})$ since $xRy_1$.
+        Now suppose for the inductive hypothesis that $x\in C(T_i)$. 
+        Then since $x\in C(\{x,y_{i+1})$ and $T_{i+1}=T_i\cup \{x,y_{i+1}\}$, we have
+        \begin{equation*}
+            x\in C(\{x,y_{i+1}\})\cap C(T_i)\implies x\in C(T_{i+1})
+        \end{equation*}
+        by condition $\gamma$. Therefore, $x\in C(T_{n-1})=C(T)$, which shows that $M(R,T)\subseteq C(T)$. This shows that $C(T)=M(R,T)$.
+
+        Converseley, suppose that 
     \end{proof}
 \end{proposition}
+
+\begin{remark}
+    The previous proposition highlighted that acyclicity of $R_C$ is not sufficient for $C$ to be rationalizable.
+    Acyclicity is a property of pairwise relations; $C$ can be acyclic, but for a set $S$ with more than three choices, the value of $C(S)$ is not bound by the pairwise values unless further conditions are added.
+    That is, without further assumptions one could have (for example)
+    \begin{equation*}
+        C(\{x,y\})=\{x\},\enspace C(\{x,z\})=\{x\},\enspace C(\{y,z\})=\{y\},\enspace C(\{x,y,z\})=\{z\}
+    \end{equation*}
+\end{remark}
 
 \textbf{interpret}
 
