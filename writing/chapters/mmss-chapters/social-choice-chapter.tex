@@ -94,8 +94,8 @@ With some thinking, you can convince yourself that transitivity is sufficient fo
 \begin{definition}
     A preference relation $R$ is:
     \begin{enumerate}
-        \item \textbf{Transitive} if $xRy$ and $yRz$ imply $xRz$ for $x,y\in X$,
-        \item \textbf{Quasi-transitive} if $xPy$ and $yPz$ imply $xPz$ for $x,y\in X$,
+        \item \textbf{Transitive} if $xRy$ and $yRz$ imply $xRz$ for $x,y,z\in X$,
+        \item \textbf{Quasi-transitive} if $xPy$ and $yPz$ imply $xPz$ for $x,y,z\in X$,
         \item \textbf{Acyclic} if $x_1Px_2P\cdots Px_n$ implies $x_1R x_n$ for $x_1,\cdots,x_n\in X$.
     \end{enumerate}
 \end{definition}
@@ -407,7 +407,7 @@ Here's one example.
     Assume for simplicity that all people have only strict preferences (no indifference).
     For each person's preference relation $R_i$, order the choices from $1$ (most preferred) to $k=|X|$ (least preferred).
     Let $r_i(x)$ be the rank of item $x$ for person $i$.
-    \textbf{Borda rule} is defined by
+    \textbf{Borda rule} (or \textbf{Borda count}) is defined by
     \begin{equation*}
         xPy \iff \sum_{i\in N} r_i(x) < \sum_{i\in N} r_i(y)
     \end{equation*}
@@ -435,14 +435,14 @@ However, while the Borda rule avoids cycles, it also runs into another problem.
         2&:a\succ_2 b\\
         3&:b\succ_3 a
     \end{align*}
-    leading to $a$ being preferred over $b$ under Borda rule.
+    leading to $a$ being preferred over $b$!
     Choices $c$ and $d$ are ``irrelevant alternatives'' that shape the collective preference relation between $a$ and $b$ just by their inclusion, without changing people's pairwise preferences on the restricted set $\{a,b\}$.
 \end{example}
 
 What we'll see in Arrow's Impossibility Theorem (Theorem~\ref{theorem:arrow}) is that \textit{every} sensible preference aggregation rule has either the cycle problem (Example~\ref{example:condorcet-cycle}) or the irrelevant alternative problem (Example~\ref{example:borda-rule-not-iia}).
 Before going there, we'll introduce a few more preference aggregation rules, to help provide you with some nice mental models.
 
-\begin{definition}
+\begin{definition}\label{definition:constant-rule}
     The \textbf{constant rule} (or \textbf{imposed rule}) has $R=R_0$ for some fixed ordering $R_0$ (regardless of $\rho$).
 \end{definition}
 
@@ -455,11 +455,11 @@ Before going there, we'll introduce a few more preference aggregation rules, to 
 That is, everyone weakly prefers $x$ to $y$ and at least one person strongly does.
 The Pareto extension rule leads to a lot of collective indifference, since any individual indifference precludes a strict collective preference. (Later we will say that it is not very \textit{resolute}.)
 
-\begin{definition}
+\begin{definition}\label{definition:dictatorship}
     A \textbf{dictatorship} is a preference aggregation rule where, for some fixed $d\in N$, $R=R_d$ for any $\rho$.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition:serial-dictatorship}
     For a fixed ordering $i=1,2,\cdots,n$, a \textbf{lexicographic dictatorship} (or \textbf{serial dictatorship}) is defined by following the first voter's strict preferences, then breaking voter 1's ties with voter 2, then voter 3, and so on:
     \begin{equation*}
         xRy\iff \forall j\in N:\enspace \bigl(xI_i y\enspace \forall i<j\bigr)\implies xR_j y
@@ -499,15 +499,69 @@ Choice $x$ is strictly preferred to $y$ if and only if
 
 \subsection{Arrow's Impossibility Theorem}
 
+Successors to Condorcet spent centuries looking --- unsuccessfully --- for the perfect solution to collective choice.
+We have already seen the kinds of problems that a preference aggregation rule can run into, namely cycles and sensitivity to irrelevant alternatives.
+In 1951, economist Kenneth Arrow took a different approach: stating properties that we would \textit{like} to have in a preference aggregation rule and showing that no rule can have all of those properties.
+We start by defining those properties.
+
+\begin{definition}\label{definition:properties-of-aggregation-rules}
+    A preference aggregation rule $f$ is:
+    \begin{enumerate}
+        \item \textbf{Transitive} (\textbf{quasitransitive}, \textbf{acyclic}) if, for every preference profile $\rho\in \mathcal{R}^n$, $f(\rho)$ is transitive (quasi-transitive, acyclic).
+        \item \textbf{Independent of irrelevant alternatives (IIA)} if, for any $x,y\in X$ and $\rho,\rho'\in \mathcal{R}^n$,
+        \begin{equation*}
+            \rho\mid_{\{x,y\}}=\rho'\mid_{\{x,y\}}\implies f(\rho)\mid_{\{x,y\}}=f(\rho')\mid_{\{x,y\}}
+        \end{equation*}
+        where $\rho\mid_{\{x,y\}}$ is the restriction of the preference profile $\rho$ to the items $x$ and $y$, and $f(\rho)\mid_{\{x,y\}}$ is the restriction of the preference relation $f(\rho)$ to the items $x$ and $y$.
+        \item \textbf{Nondictatorial} if there does not exist an $i\in N$ such that for any $x,y\in X$,
+        \begin{equation*}
+            xP_iy\implies xPy
+        \end{equation*}
+        Otherwise it is \textbf{dictatorial}. When such an $i\in N$ exists, they are a \textbf{dictator}.
+        \item \textbf{Weakly Paretian} if, for any $x,y\in X$,
+        \begin{equation*}
+            xP_iy\enspace \forall i\in N\implies xPy
+        \end{equation*}
+    \end{enumerate}
+\end{definition}
+
+Transitivity, quasitransitivity, and acyclicity are conditions that rule out cycles (Example~\ref{example:condorcet-cycle}) --- a preference aggregation rule $f$ that satisfies any of these conditions will never have a cycle, no matter what preference profile $\rho$ is held by the people.
+
+The IIA condition rules out the issue from the Borda count example (Example~\ref{example:borda-rule-not-iia}). 
+It says that whenever two preference profiles agree on the pairwise relationship between $x$ and $y$, the resultant collective preferences must also agree.
+If we revisit Example~\ref{example:borda-rule-not-iia}, consider the following alternative preference profile:
+\begin{align*}
+    1&:a\succ_1 b\succ_1 c\succ_1 d\\
+    2&:a\succ_2 b\succ_2 c\succ_2 d\\
+    3&:b\succ_3 a\succ_3 c\succ_3 d
+\end{align*}
+This example agrees with the preference profile in Example~\ref{example:borda-rule-not-iia} when restricted to $\{a,b\}$; it only involves moving items $c$ and $d$ to the bottom of person 3's ranking.
+However, under Borda rule, the collective preference now yields $a\succ b$ --- different from the original example.
+This shows that Borda rule is not IIA.
+
+The nondictatorial condition says that no one person can unilaterally create a strict preference $xPy$ through their individual preference $xP_iy$. 
+It does not say anything about what happens when the dictator is indifferent, so both the dictatorship rule (Definition~\ref{definition:dictatorship}) and lexicographic dictatorship rule (Definition~\ref{definition:serial-dictatorship}) fail the nondictatorial condition.
+
+The Weakly Paretian condition establishes a minimal responsiveness to the population's wishes.
+It says that if \textit{everyone} agrees that $x$ is strictly preferred to $y$, then the collective preference must have $x$ over $y$. 
+The constant rule (Definition~\ref{definition:constant-rule}) fails this condition.
+
+We now introduce the key theorem that says the four conditions in Definition~\ref{definition:properties-of-aggregation-rules} can never be satisfied simultaneously.
+
 \begin{theorem}[Arrow's Impossibility Theorem]\label{theorem:arrow}
+    Suppose $|X|\geq 3$. If a preference aggregation rule $f$ is transitive, IIA, and weakly Paretian, then it is dictatorial.
+\end{theorem}
+
+Note that the condition $|X|\geq 3$ comes into play because there can never be a cycle between two alternatives, so transitivity is moot when $|X|=2$.
+
+You can read the proof below. 
+We defer presenting it because a single proof can simultaneously prove Arrow's Theorem as well as a closely related theorem, which we introduce now.\footnote{This simultaneous presentation and proof of Arrow's theorem and the Gibbard-Satterthwaite theorem comes from \cite{reny2001arrow}.}
+
+\begin{theorem}[Gibbard–Satterthwaite]\label{theorem:gibbard-satterthwaite}
     
 \end{theorem}
 
-\begin{theorem}[Gibbard–Satterthwaite]
-    
-\end{theorem}
-
-\begin{proof}[Proof of both of above]
+\begin{proof}[Proof of Theorem~\ref{theorem:arrow} and Theorem~\ref{theorem:gibbard-satterthwaite}]
     
 \end{proof}
 
