@@ -23,7 +23,7 @@ Nevertheless, social choice theory is a worthy preamble to the formal study of p
 I (Scott) learned social choice theory in the first four-or-so weeks of a course on political economy in 2026, taught to all first-year PhD students at the Stanford Graduate School of Business on the political economy track. (I was a statistics master's student taking the course for fun.) It was a formal political theory course, meaning it was entirely mathematical, and it was taught by Professor Steve Callander according to what I understand as the Caltech approach to formal theory.\footnote{
     That assessment is based on the fact that Professor Callander did his PhD at Caltech, that a coworker of mine who did their PhD in the same Caltech program described the course as ``very Caltech'' when I described it to them, and the fact that a decent number of the names that appear in the course material are Caltech-affiliated, including Jeffrey Banks (who co-wrote the social choice theory book we used) and Richard McKelvey (of the chaos theorem). I'm not in the field, though, so I may be wrong.
 } 
-This chapter on social choice and the following chapter on formal models of politics both stick closely to the presentation of material in that course. The social choice material and notation is taken from \textit{Positive Political Theory I} by David Austen-Smith and Jeffrey Banks \cite{austensmith1999positive}.
+This chapter on social choice and the following chapter on formal models of politics both stick closely to the presentation of material in that course. Much of the social choice material and notation is taken from \textit{Positive Political Theory I} by David Austen-Smith and Jeffrey Banks \cite{austensmith1999positive}.
 
 The outline of the material is as follows. 
 First, we discuss individual preferences and what it means for an individual to be rational, much like how one would in classical economics.
@@ -56,7 +56,7 @@ Recall that completeness means $xRy$ or $yRx$ for every $x,y\in X$; all options 
 It follows that every preference relation is also \textbf{reflexive}: $xRx$ for every $x\in X$ --- every choice is at least as preferred as itself.
 
 \begin{notation}[Symmetric and Asymmetric Components of Preference]
-    Denote $xRy$ and $\neg yRx$ together by $xPy$.\footnote{A reminder that $\neg$ denotes ``not''.} Denote $xRy$ and $yRx$ together by $xIy$.\footnote{Where it looks nicer on the page, typically in examples, we also use $x\succ y$ to mean $xPy$.}
+    Denote $xRy$ and $\neg yRx$ together by $xPy$.\footnote{A reminder that $\neg$ denotes ``not''.} Denote $xRy$ and $yRx$ together by $xIy$.\footnote{Where it looks nicer on the page, we also use $x\succ y$ to mean $xPy$ and $x\succeq y$ to mean $xRy$.}
 \end{notation}
 
 $I$ is a \textbf{symmetric} relation in that $xIy\iff yIx$, while $P$ is an \textbf{asymmetric} relation in that $xPy\implies \neg yPx$. $xPy$ can be interpreted as $x$ being strictly preferred to $y$, while $xIy$ signifies indifference between $x$ and $y$. Completeness guarantees that, for $x,y\in X$, exactly one of the following holds: $xPy$, $yPx$, or $xIy$.
@@ -135,7 +135,7 @@ From the perspective of Arrow's Theorem and other later results, the previous se
 However, it's worth formalizing the idea of choice because it underlies our definition of rational preferences. 
 Additionally, we can rarely observe full preferences in practice so it's worth understanding what choices (which we \textit{can} observe) can tell us about whether a person is behaving rationally. (This is relevant in the empirical study of rationality, for example.)
 
-\begin{definition}
+\begin{definition}\label{definition:choice-function}
     A function $C:\hat P(X)\rightarrow \hat P(X)$ satisfying
     \begin{equation*}
         C(S)\subseteq S
@@ -327,23 +327,33 @@ Now that we understand what it means for an individual to be rational, we move t
 \subsection{Preference Aggregation}
 
 Throughout this section, let $N=\{1,\cdots,n\}$ be a set of people, each of whom has a preference relation $R_i$ over the (finite) set of choices $X$.
+In our results, we will generally assume that each individual has transitive (hence rational) preferences, and we will try to understand when the collective preference relation that emerges is rational.
 
-\begin{notation}
+\begin{notation}\label{notation:preference-relations}
     Let $\mathcal{R}$ denote the set of preference relations on $X$. 
     Let $\mathcal{T}$ denote the set of \textit{transitive} preference relations on $X$.
+    Let $\mathcal{L}$ denote the set of \textit{transitive, strict} preference relations on $X$ (i.e. with no indifference between distinct $x$ and $y$), which we call \textbf{strict orderings}.
 \end{notation}
+Note that $\mathcal{L}\subseteq \mathcal{T}\subseteq \mathcal{R}$.
 
 \begin{definition}
     A \textbf{preference profile} $\rho=(R_1,\cdots,R_n)\in \mathcal{R}^n$ is a tuple of preference relations representing the preferences of all $n$ people.
+
+    We call a preference profile \textbf{transitive} (resp. \textbf{strict}) when all of its components are transitive preference relations (resp. strict orderings), i.e. $\rho\in \mathcal{T}^n$ (resp. $\rho\in \mathcal{L}^n$).
 \end{definition}
 
-\begin{definition}
-    A \textbf{preference aggregation rule} $f:\mathcal{R}^n\rightarrow \mathcal{R}$ is a map that turns a preference profile $\rho$ into a single collective preference relation $f(\rho)$.
+\begin{definition}\label{definition:preference-aggregation-rule}
+    Let $\mathcal{D}\subseteq \mathcal{R}^n$ be a set of preference profiles.
+    A \textbf{preference aggregation rule} is a map $f:\mathcal{D}\rightarrow \mathcal{R}$ that turns each preference profile $\rho\in \mathcal{D}$ into a single collective preference relation $f(\rho)$.
 \end{definition}
 
-Preference aggregation rules do not have to be sensible. 
-For illustration, suppose there are $k=|X|$ possible choices. 
-Since a preference relation can independently have three possible relations for each pair of items ($xPy$, $yPx$, or $xIy$) there are $3^{\binom{k}{2}}$ possible preference relations:
+The domains $\mathcal{D}$ we will use most often are $\mathcal{R}^n$ (all preference profiles), $\mathcal{T}^n$ (transitive preference profiles), and $\mathcal{L}^n$ (profiles of strict orderings).
+Note that the collective preference $f(\rho)$ is only required to lie in $\mathcal{R}$, i.e. \textit{a priori} there are no transitivity or strictness requirements.
+Indeed, whether $f(\rho)$ is always transitive will be the central concern of Arrow's Theorem.
+
+Preference aggregation rules do not have to be sensible.
+For illustration, we'll count how many preference aggregation rules $f:\mathcal{R}^n\rightarrow\mathcal{R}$ there are, supposing there are $k=|X|$ possible choices.
+Since a preference relation can independently have three possible relations for each pair of items ($xPy$, $yPx$, or $xIy$), there are $3^{\binom{k}{2}}$ possible preference relations:
 \begin{equation*}
     |\mathcal{R}|=3^{\binom{k}{2}}
 \end{equation*}
@@ -366,6 +376,7 @@ For example, one rule assigns indifference between every choice, no matter what 
 
 The historical development of social choice theory --- before the name ``social choice'' --- centered around the study of particular preference aggregation rules.
 We'll now cover some important examples.
+Unless stated otherwise, each rule below is defined on the domain $\mathcal{D}=\mathcal{R}^n$.
 
 \begin{definition}
     Let $n$ be odd for simplicity. \textbf{Majority rule} is a preference aggregation rule defined by
@@ -394,7 +405,7 @@ However, in possibly the first written result in social choice theory, the marqu
     \begin{equation*}
         a\succ b\succ c\succ a
     \end{equation*}
-    This is a \textbf{Condorcet cycle}, and it means the collective preference is not rational.
+    This is a \textbf{Condorcet cycle}, and it means the collective preference is not rational, even when the individual preference relations are transitive.
 \end{example}
 
 On the other hand, when there are exactly two choices, then majority rule is in some sense the best preference aggregation rule; see May's Theorem (Theorem~\ref{theorem:mays-theorem}).
@@ -404,14 +415,14 @@ Such a preference aggregation rule will never yield a cycle, since numbers are t
 Here's one example.
 
 \begin{definition}
-    Assume for simplicity that all people have only strict preferences (no indifference).
-    For each person's preference relation $R_i$, order the choices from $1$ (most preferred) to $k=|X|$ (least preferred).
+    Let $\rho=(R_1,\cdots,R_n)\in \mathcal{L}^n$ be a strict preference profile.
+    For each person's strict ordering $R_i$, order the choices from $1$ (most preferred) to $k=|X|$ (least preferred).
     Let $r_i(x)$ be the rank of item $x$ for person $i$.
-    \textbf{Borda rule} (or \textbf{Borda count}) is defined by
+    \textbf{Borda rule} (or \textbf{Borda count}) is the preference aggregation rule on the domain $\mathcal{L}^n$ defined by
     \begin{equation*}
-        xPy \iff \sum_{i\in N} r_i(x) < \sum_{i\in N} r_i(y)
+        xRy \iff \sum_{i\in N} r_i(x) \leq \sum_{i\in N} r_i(y)
     \end{equation*}
-    i.e. the average rank for $x$ is better than the average rank for $y$.
+    i.e. the average rank for $x$ is better than or equal to the average rank for $y$.
 \end{definition}
 
 However, while the Borda rule avoids cycles, it also runs into another problem.
@@ -443,7 +454,7 @@ What we'll see in Arrow's Impossibility Theorem (Theorem~\ref{theorem:arrow}) is
 Before going there, we'll introduce a few more preference aggregation rules, to help provide you with some nice mental models.
 
 \begin{definition}\label{definition:constant-rule}
-    The \textbf{constant rule} (or \textbf{imposed rule}) has $R=R_0$ for some fixed ordering $R_0$ (regardless of $\rho$).
+    The \textbf{constant rule} has $R=R_0$ for some fixed ordering $R_0$ (regardless of $\rho$).
 \end{definition}
 
 \begin{definition}
@@ -504,28 +515,29 @@ We have already seen the kinds of problems that a preference aggregation rule ca
 In 1951, economist Kenneth Arrow took a different approach: stating properties that we would \textit{like} to have in a preference aggregation rule and showing that no rule can have all of those properties.
 We start by defining those properties.
 
+
 \begin{definition}\label{definition:properties-of-aggregation-rules}
-    A preference aggregation rule $f$ is:
+    A preference aggregation rule $f:\mathcal{D}\rightarrow \mathcal{R}$ is:
     \begin{enumerate}
-        \item \textbf{Transitive} (\textbf{quasitransitive}, \textbf{acyclic}) if, for every preference profile $\rho\in \mathcal{R}^n$, $f(\rho)$ is transitive (quasi-transitive, acyclic).
-        \item \textbf{Independent of irrelevant alternatives (IIA)} if, for any $x,y\in X$ and $\rho,\rho'\in \mathcal{R}^n$,
+        \item \textbf{Transitive} (resp. \textbf{quasitransitive}, \textbf{acyclic}) if, for every preference profile $\rho\in \mathcal{D}$, $f(\rho)$ is transitive (resp. quasi-transitive, acyclic).
+        \item \textbf{Independent of irrelevant alternatives (IIA)} if, for any $x,y\in X$ and $\rho,\rho'\in \mathcal{D}$,
         \begin{equation*}
             \rho\mid_{\{x,y\}}=\rho'\mid_{\{x,y\}}\implies f(\rho)\mid_{\{x,y\}}=f(\rho')\mid_{\{x,y\}}
         \end{equation*}
         where $\rho\mid_{\{x,y\}}$ is the restriction of the preference profile $\rho$ to the items $x$ and $y$, and $f(\rho)\mid_{\{x,y\}}$ is the restriction of the preference relation $f(\rho)$ to the items $x$ and $y$.
-        \item \textbf{Nondictatorial} if there does not exist an $i\in N$ such that for any $x,y\in X$,
+        \item \textbf{Nondictatorial} if there does not exist an $i\in N$ such that for any $\rho\in \mathcal{D}$ and any $x,y\in X$,
         \begin{equation*}
             xP_iy\implies xPy
         \end{equation*}
         Otherwise it is \textbf{dictatorial}. When such an $i\in N$ exists, they are a \textbf{dictator}.
-        \item \textbf{Weakly Paretian} if, for any $x,y\in X$,
+        \item \textbf{Weakly Paretian} if, for any $\rho\in \mathcal{D}$ and any $x,y\in X$,
         \begin{equation*}
             xP_iy\enspace \forall i\in N\implies xPy
         \end{equation*}
     \end{enumerate}
 \end{definition}
 
-Transitivity, quasitransitivity, and acyclicity are conditions that rule out cycles (Example~\ref{example:condorcet-cycle}) --- a preference aggregation rule $f$ that satisfies any of these conditions will never have a cycle, no matter what preference profile $\rho$ is held by the people.
+Transitivity, quasitransitivity, and acyclicity are conditions that rule out cycles (Example~\ref{example:condorcet-cycle}) --- a preference aggregation rule $f$ that satisfies any of these conditions will never have a cycle, no matter what preference profile $\rho\in \mathcal{D}$ is held by the people.
 
 The IIA condition rules out the issue from the Borda count example (Example~\ref{example:borda-rule-not-iia}). 
 It says that whenever two preference profiles agree on the pairwise relationship between $x$ and $y$, the resultant collective preferences must also agree.
@@ -549,21 +561,166 @@ The constant rule (Definition~\ref{definition:constant-rule}) fails this conditi
 We now introduce the key theorem that says the four conditions in Definition~\ref{definition:properties-of-aggregation-rules} can never be satisfied simultaneously.
 
 \begin{theorem}[Arrow's Impossibility Theorem]\label{theorem:arrow}
-    Suppose $|X|\geq 3$. If a preference aggregation rule $f$ is transitive, IIA, and weakly Paretian, then it is dictatorial.
+    Suppose $|X|\geq 3$. If a preference aggregation rule $f:\mathcal{T}^n\rightarrow \mathcal{R}$ is transitive, IIA, and weakly Paretian, then it is dictatorial.
 \end{theorem}
 
 Note that the condition $|X|\geq 3$ comes into play because there can never be a cycle between two alternatives, so transitivity is moot when $|X|=2$.
+Also observe that Arrow's Theorem specifically concerns the domain of all transitive preference profiles $\mathcal{T}^n$.
 
-You can read the proof below. 
-We defer presenting it because a single proof can simultaneously prove Arrow's Theorem as well as a closely related theorem, which we introduce now.\footnote{This simultaneous presentation and proof of Arrow's theorem and the Gibbard-Satterthwaite theorem comes from \cite{reny2001arrow}.}
+You can read the proof below (see under Theorem~\ref{theorem:muller-satterthwaite}). 
+We defer presenting it because a single proof can simultaneously prove Arrow's Theorem as well as a closely related theorem, which we introduce now.\footnote{This simultaneous presentation of Arrow's theorem and the Gibbard-Satterthwaite theorem comes from \cite{reny2001arrow}.} 
+This extra material can be skipped on a first read; just go straight to the proof.
 
-\begin{theorem}[Gibbard–Satterthwaite]\label{theorem:gibbard-satterthwaite}
-    
+\subsubsection{Voting Schemes and Gibbard-Satterthwaite}
+
+We're concerned with the selection of a single choice from a set of options. 
+The term ``social choice function'' is usually used here, but unfortunately, we have already used the term ``choice function'' (Definition~\ref{definition:choice-function}) to map sets of choices into \textit{subsets}.\footnote{Literature that uses ``social choice function'' also uses the term ``social welfare function'' instead of preference aggregation rule.}
+To avoid confusion, I use the term \textit{voting scheme} instead.
+
+\begin{definition}
+    Let $\mathcal{D}\subseteq \mathcal{R}^n$ be a set of preference profiles.
+    A \textbf{voting scheme} is a function $g:\mathcal{D}\rightarrow X$.
+\end{definition}
+
+Thus $g(\rho)$ represents a single choice for $\rho\in \mathcal{D}$. 
+Throughout this section, we are concerned with strict preference profiles $\mathcal{D}=\mathcal{L}^n$.
+
+\begin{definition}
+    A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{weakly Paretian} (or satisfies \textbf{unanimity}) if for any $\rho\in \mathcal{L}^n$ and any $x\in X$,
+        \begin{equation*}
+            xP_iy\enspace \forall i\in N,\,y\in X\setminus\{x\}\implies g(\rho)=x
+        \end{equation*}
+\end{definition}
+
+\begin{definition}
+    A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{monotonic} if, for any $\rho=(R_1,\cdots,R_n),\rho'=(R_1',\cdots,R_n')\in \mathcal{L}^n$ where $g(\rho)=x$,
+    \begin{equation*}
+        \forall i\in N,y\in X ,\enspace x R_i' y \textrm{ whenever } xR_iy\implies g(\rho')=x
+    \end{equation*}
+\end{definition}
+
+\begin{definition}
+    A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{dictatorial} if there is some $i\in N$ such that, for all $x\in X$, $\rho\in \mathcal{L}^n$,
+    \begin{equation*}
+        xP_iy\enspace \forall y\in X\setminus\{x\} \iff g(\rho)=x
+    \end{equation*}
+\end{definition}
+
+The Weakly Paretian condition should be familiar from the preference aggregation rule analog.
+Monotonicity says that when the choice is $x$ given profile $\rho$, in any other profile $\rho'$ where nobody ranks any $y$ above $x$ unless they did so under $\rho$, then $x$ is still chosen under $\rho'$.
+The dictatorial condition says that the choice is precisely the top-ranked choice of a dictator.
+
+\begin{theorem}[Muller-Satterthwaite]\label{theorem:muller-satterthwaite}
+    Suppose $|X|\geq 3$. If a voting scheme $g:\mathcal{L}^n\rightarrow X$ is weakly Paretian and monotonic, then it is dictatorial.
 \end{theorem}
 
-\begin{proof}[Proof of Theorem~\ref{theorem:arrow} and Theorem~\ref{theorem:gibbard-satterthwaite}]
-    
+\begin{proof}[Proof of Theorem~\ref{theorem:arrow} and Theorem~\ref{theorem:muller-satterthwaite}]
+    We provide a proof under the assumption that everyone has strict preferences. 
+    This assumption is required for Muller-Satterthwaite, but not for Arrow's Theorem.
+    Some discussion at the end is provided for how to amend the result to allow for indifference in the Arrow's Theorem case.
+    To emphasize what's happening in the proof, the main text is a proof of Arrow's Theorem, while the corresponding statements for Muller-Satterthwaite are provided in parentheses.
+
+    Let $f:\mathcal{L}^n\rightarrow \mathcal{R}$ be transitive, IIA, and weakly Paretian. (Let $g:\mathcal{L}^n\rightarrow X$ be weakly Paretian and monotonic.)
+    We construct a dictator as follows. 
+
+    \textbf{Step 1.}
+    Fix a numbering $i=1,\cdots ,n$ of the people. 
+    Choose any distinct $x,y\in X$.
+    For $X\setminus\{x,y\}$, fix a strict ordering that will not change during this step; we will insert $x$ and $y$ at various places along the ordering.
+    For $k=0,1,\cdots,n$, let $\rho_k\in\mathcal{L}^n$ be the preference profile in which every person $i\leq k$ ranks $y$ first and $x$ second, and every person $i>k$ ranks $x$ first and $y$ last, with the remaining alternatives in the fixed order.
+    So in $\rho_0$, $x$ is most preferred and $y$ least preferred by everyone, while in $\rho_n$, $yP_ixP_iz$ for every $z\in X\setminus\{x,y\}$ and $i\in N$.
+    Here's a depiction of $\rho_k$:
+    \begin{equation*}
+        \rho_k:\quad\begin{array}{ccc|ccc}
+            R_1    & \cdots & R_k    & R_{k+1} & \cdots & R_n    \\ \hline
+            y      & \cdots & y      & x       & \cdots & x      \\
+            x      & \cdots & x      & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & y       & \cdots & y
+        \end{array}
+    \end{equation*}
+    In $\rho_0$, since $x$ is at the top for every person, $xPz$ for every $z\in X\setminus\{x\}$ by the weakly Paretian condition.
+    (In $\rho_0$, since $x$ is at the top for every person, $g(\rho_0)=x$ by the weakly Paretian condition.)
+    By the same argument, in $\rho_n$, $yPz$ for every $z\in X\setminus\{y\}$. (By the same argument, $g(\rho_n)=y$.)
+
+    In each $\rho_k$, we must have $xPz$ for every $z\in X\setminus\{x,y\}$ by IIA, since the relationship between $x$ and $z$ for each voter is the same as in $\rho_0$.
+    Let $r$ be the first index such that $yRx$ at $\rho_r$. 
+    Such an $r$ exists because $yPx$ at $\rho_n$, and $r \geq 1$ because $xPy$ at $\rho_0$.
+    This can be depicted as:
+    \begin{align*}
+        \rho_{r-1}:&\quad\begin{array}{ccc|ccc}
+            R_1    & \cdots & R_{r-1}    & R_{r} & \cdots & R_n    \\ \hline
+            y      & \cdots & y      & x       & \cdots & x      \\
+            x      & \cdots & x      & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & y       & \cdots & y
+        \end{array} \implies xPz\,(\forall z\neq x)\\
+        \rho_r:&\quad\begin{array}{ccc|ccc}
+            R_1    & \cdots & R_{r}    & R_{r+1} & \cdots & R_n    \\ \hline
+            y      & \cdots & y      & x       & \cdots & x      \\
+            x      & \cdots & x      & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot  & y       & \cdots & y
+        \end{array} \implies yRx, \enspace yPz\,(\forall z\neq x,y)
+    \end{align*}
+    The conclusion that $xPz$ for all $z\neq x$ under $\rho_{r-1}$ is because we still have $xPy$ by construction of $r$, and by IIA the other choices $z$ are still strictly less preferred.
+    The conclusion that $yPz$ for all $z\neq x,y$ under $\rho_r$ is because $xPz$ for all such $z$ by IIA, and since $yRx$ by construction, transitivity yields $yPz$.
+
+    \textbf{Step 2.} Now we define $\tilde\rho_{r-1}$ and $\tilde\rho_r$ from $\rho_{r-1}$ and $\rho_r$, respectively.
+    For every person \textit{except} $r$, drop $x$ below all $z\in X\setminus\{x,y\}$ while preserving the relationship between $x$ and $y$; that is, $x$ moves to the bottom for each person $i<r$ and to second-to-last (just above $y$) for each person $i>r$.
+    Additionally, in $\tilde \rho_{r-1}$, move $y$ up to just below $x$ for person $r$.
+    (Person $r$'s ranking remains unchanged in $\tilde\rho_r$.)
+    Thus $\tilde\rho_{r-1}$ and $\tilde\rho_r$ differ only in person $r$'s ranking of $x$ versus $y$.
+    \begin{equation*}
+        \tilde\rho_{r-1}:\quad\begin{array}{ccc|c|ccc}
+            R_1    & \cdots & R_{r-1} & R_r   & R_{r+1} & \cdots & R_n    \\ \hline
+            y      & \cdots & y       & x     & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot   & y     & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot   & \cdot & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot   & \cdot & x       & \cdots & x      \\
+            x      & \cdots & x       & \cdot & y       & \cdots & y
+        \end{array} \implies xPz\,(\forall z\neq x)
+    \end{equation*}
+    \begin{equation*}
+        \tilde\rho_r:\quad\begin{array}{ccc|c|ccc}
+            R_1    & \cdots & R_{r-1} & R_r   & R_{r+1} & \cdots & R_n    \\ \hline
+            y      & \cdots & y       & y     & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot   & x     & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot   & \cdot & \cdot   &        & \cdot  \\
+            \cdot  &        & \cdot   & \cdot & x       & \cdots & x      \\
+            x      & \cdots & x       & \cdot & y       & \cdots & y
+        \end{array} \implies yRx,\enspace yPz\,(\forall z\neq x,y)
+    \end{equation*}
+    On $\tilde \rho_r$, the conclusion $yRx$ and $yPz$ for $z\in X\setminus\{x,y\}$ still holds because the relationship between $y$ and any other choice has not changed, so IIA guarantees the collective preference is unchanged.
+    Since $\tilde \rho_{r-1}$ is identical to $\tilde \rho_r$ except betwen $x$ and $y$, we must also obtain $xPz$ for all $z\in X\setminus\{x,y\}$ by IIA.
+    Meanwhile, comparing $\tilde \rho_{r-1}$ to $\rho_{r-1}$ shows that the individual relationships between $x$ and $y$ are the same, so we must share the collective relationship $xPy$. 
+    By transitivity, we thus have $xPz$ for all $z\in X\setminus\{x\}$.
+
+    \textbf{Step 3.}
 \end{proof}
+
+\vspace{10mm}
+
+\textbf{tktktk} voting schemes are interpreted as functions of the \textit{reported} preferences $\rho$, rather than necessarily the \textit{truly held} preferences. 
+That is, this idea allows for voters to \textit{strategically} manipulate their reported preferences to potentially obtain more preferable outcomes.
+
+\begin{definition}
+    A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{strategy-proof} if, for any $\rho\in \mathcal{L}^n$, $i\in N$, $R_i'\in \mathcal{L}$,
+    \begin{equation*}
+        g(\rho) \, \succeq_i \, g(R_i',\rho_{(-i)})
+    \end{equation*}
+    where $(R_i',\rho_{(-i)})$ represents the preference profile created by modifying voter $i$'s preference relation and keeping everyone else's preference relations fixed.
+\end{definition}
+
+That is, no voter can create an outcome $g(R_i',\rho_{(-i)})$ that they prefer more than the current outcome $g(\rho)$ by changing their reported preferences to $R_i'$. 
+$\rho$ represents the ``true'' preferences while $R_i',\rho_{(-i)}$ represents the reported preferences.
+
+\begin{theorem}[Gibbard-Satterthwaite]
+    
+\end{theorem}
 
 \subsection{May's Theorem}
 
