@@ -651,7 +651,8 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
     Let $r$ be the first index such that $yRx$ at $\rho^{(1)}_r$. 
     Such an $r$ exists because $yPx$ at $\rho^{(1)}_n$, and $r \geq 1$ because $xPy$ at $\rho^{(1)}_0$.
 
-    (\textbf{tktktk})
+    (Let $r$ be the first index such that $g(\rho^{(1)}_{r})\neq x$. 
+    Such an $r$ exists because it holds for $n$, and $r\geq 1$ because it does not hold for $\rho_0^{(1)}$.)\footnote{The $r$ in the proof of Arrow's Theorem need not be the same as the Muller-Satterthwaite $r$.}
     
     This can be depicted as:
     \begin{align*}
@@ -675,7 +676,13 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
     The conclusion that $xPz$ for all $z\in X\setminus\{x\}$ under $\rho^{(1)}_{r-1}$ is because (1) by IIA, we still have $xPz$ for $z\in X\setminus\{x,y\}$ and (2) we still have $xPy$ by construction of $r$.
     The conclusion that $yPz$ for all $z\in X\setminus\{x,y\}$ under $\rho^{(1)}_r$ is because $xPz$ for all such $z$ by IIA, and since $yRx$ by construction, transitivity yields $yPz$.
 
-    (\textbf{tktktk})
+    (The conclusion that $g(\rho^{(1)}_{r-1})=x$ holds by construction.
+    The conclusion that $g(\rho^{(1)}_{r-1})=y$ holds because we can show that $g(\rho^{(1)}_k)\in \{x,y\}$ for all $k$.
+    The argument is inductive; suppose that $g(\rho^{(1)}_k)=x$, as is the case for $k=0$, and suppose toward contradiction that $g(\rho^{(1)}_{k+1})=z\not \in \{x,y\}$.
+    The profiles $\rho^{(1)}_k$ and $\rho^{(1)}_{k+1}$ are identical except for voter $k$, who in the first case had $xP_k \cdots  P_k y$ and now has $yP_{k+1} xP_{k+1} \cdots$ where $\cdots$ denotes the fixed ordering of all the other elements.
+    Consider moving backwards from $\rho^{(1)}_{k+1}$ to $\rho^{(1)}_k$ --- for each person, $z$ still beats everything it beat before, and now it also beats $y$. 
+    Thus, monotonicity must guarantee $g(\rho^{(1)}_{k})=z$ as well, a contradiction.
+    Having shown $g(\rho^{(1)}_r)\in \{x,y\}$, we know that it must equal $y$ by construction of $r$.)
 
     \textbf{Step 2 (construct $\rho^{(2)}_{r-1}$).} Now we define $\rho^{(2)}_{r-1}$ and $\rho^{(2)}_r$ from $\rho^{(1)}_{r-1}$ and $\rho^{(1)}_r$, respectively.
     For every person \textit{except} $r$, drop $x$ below all $z\in X\setminus\{x,y\}$ while preserving the relationship between $x$ and $y$; that is, $x$ moves to the bottom for each person $i<r$ and to second-to-last, just above $y$, for each person $i>r$.
@@ -702,10 +709,13 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
             x      & \cdots & x       & \cdot & y       & \cdots & y
         \end{array} \implies \begin{array}{l} yRx,\enspace yPz\,(\forall z\neq x,y)\\ \bigl(g(\rho^{(2)}_r)=y\bigr) \end{array}
     \end{equation*}
+    
     On $\rho^{(2)}_r$, the conclusion $yRx$ and $yPz$ for $z\in X\setminus\{x,y\}$ still holds because each person's ranking between $y$ and any other choice has not changed, so IIA guarantees the collective preference is unchanged.
     Since $\rho^{(2)}_{r-1}$ is identical to $\rho^{(2)}_r$ except between $x$ and $y$, we must also obtain $yPz$ for all $z\in X\setminus\{x,y\}$ by IIA.
     Meanwhile, comparing $\rho^{(2)}_{r-1}$ to $\rho^{(1)}_{r-1}$ shows that the individual relationships between $x$ and $y$ are the same, so we must share the collective relationship $xPy$. 
     By transitivity, we thus have $xPz$ for all $z\in X\setminus\{x\}$.
+
+    (\textbf{tktktk})
 
     \textbf{Step 3 (construct $\rho^{(3)}$).} Fix any $z\in X\setminus\{x,y\}$. 
     Define $\rho^{(3)}$ to be any preference profile of the following form:
@@ -720,8 +730,11 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
             x      & \cdots & x       & \cdot & y       & \cdots & y
         \end{array} \implies \begin{array}{l} xPw\,(\forall w\neq x)\\ \bigl(g(\rho^{(3)})=x\bigr) \end{array}
     \end{equation*}
+    
     The conclusion that $xPw$ under $\rho^{(3)}$ for $w\in X\setminus\{x\}$ arises by comparison to $\rho^{(2)}_{r-1}$.
     For any such $w$ (including $y$ and $z$), the pairwise relationship between $x$ and $w$ has not changed for any individual, so IIA applies.
+
+    (\textbf{tktktk})
 
     \textbf{Step 4 (construct $\rho^{(4)}$).} Amend $\rho^{(3)}$ by, for people $i>r$, swapping their preferences between $x$ and $y$ so that $yP_i x$. 
     Otherwise make no changes.
@@ -736,6 +749,7 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
             x      & \cdots & x       & \cdot & x       & \cdots & x
         \end{array} \implies \begin{array}{l} xPw\,(\forall w\neq x)\\ \bigl(g(\rho^{(4)})=x\bigr) \end{array}
     \end{equation*}
+    
     The conclusion that $xPw$ for any $w\in X\setminus\{x\}$ persists from $\rho^{(3)}$.
     For $w\in X\setminus\{x,y\}$, the individual relationships between $x$ and $w$ did not change, so IIA guarantees $xPw$.
     Meanwhile, for $y$, we note:
@@ -743,9 +757,10 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
         \item $zPy$ since every voter ranks $z$ above $y$ (weakly Paretian), and
         \item $xPz$ as previously noted.
     \end{enumerate}
-    Thus $xPy$ by transitivity.
-
+    Thus $xPy$ by transitivity. 
     We've constructed quite an astounding preference profile --- every individual except $r$ ranks $x$ at the bottom, but the collective preference has $x$ at the top!
+
+    (\textbf{tktktk})
 
     \textbf{Step 5 (voter $r$ is a dictator for $x$).}
     We now use $\rho^{(4)}$ to show that the following claim holds:
@@ -762,11 +777,15 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
     Thus, by transitivity, $xPw$ in $\rho'$. 
     Since $\rho$ and $\rho'$ are identical on $\{x,w\}$, we must have $xPw$ on $\rho$ as well.
 
+    (\textbf{tktktk})
+
     \textbf{Step 6 (voter $r$ is a dictator)}. We have shown that for every $x$, there exists a dictator $r_x$ for $x$, since the pivotal voter we constructed could depend on the choice of $x$.
     These dictators must all be the same person. 
     Otherwise, there would be a contradiction if $xP_{r_x} y$ and $yP_{r_y} x$ --- the collective preference cannot be both $xPy$ and $yPx$.
     Therefore, there is a dictator. 
     This completes the proof of Arrow's Theorem when we restrict to $\mathcal{L}^n$.
+
+    (\textbf{tktktk})
 
     \textbf{Step 7 (extend to indifference for Arrow's).}
     Now we prove the theorem holds for $f:\mathcal{T}^n\rightarrow \mathcal{R}$.
