@@ -4,13 +4,137 @@
 % Show the heading here only when compiling this file on its own.
 \ifSubfilesClassLoaded{\chapter{Cryptography}}{}
 
+Cryptography is the study of secure communication in the presence of adversaries. More accurately, it is the study of \textit{defining} secure communication in the presence of adversaries. The notions of ``private'' and ``random'' are obvious intuitively, but not so much computationally. The difficulty in cryptography is rarely the math, but finding the model to apply the math, and much of the work in cryptography is to show models are equivalent. 
+
+The goal of this chapter is to cast a wide net and outline some of the foundational concerns of cryptography, and giving general guidelines on how to rigorously define and handle notions of security.
+
+
 \section{Assumptions and Reductions}
+
+Cryptography's primary goals are to answer questions related to privacy and authenticity. For example, securing one's money in a bank or signing an important document—actions we generally want to trust that us and \textit{only} us can take. Before computers, many of these private frameworks were straightforward to put in practice: a physical lock to a vault that only you had the key to, or a handwritten signature that would be hard to forge exactly. These work great, provided one trusted the underlying system. What if the lock was faulty and easy to pick? What if someone could cut out and repaste the physical signature onto another document? Whether we like it or not, our promises of security are taken at some part of face value; we have to trust that it is ``hard'' for someone to maliciously gain access the sytem containing our private information. In a digital age, cryptography wishes to transfer this framework online by answering the two natural questions: 1) What are the frameworks to build our systems on? 2) What are the minimal assumptions needed to guarantee security? 
+
+The first question is not apparently obvious since we do not have access to physical methods we can intuitively exploit, like lock-and-key mechanisms. The obvious approach is to work in the language computers best understand: mathematics. Computers are designed to \textit{compute} operations on bits, so formulating these protocols to be a series of mathematical operations seems reasonable.
+
+One naive answer to the second question is just to hide the protocol: if the inner workings of the scheme (e.g. the lock mechanism) is hidden, then there is no hope of anyone breaking the system. How can anyone break into a bank if they do not know what type of locks  (keypad? key? fingerprint?) they use? This is \textit{security by obscurity}. This is not a nice formal guarantee, though, and becomes redundant as soon as the scheme leaks. Using the answer to the first question, we can get a nicer complementary solution. In the 1970s, Whitfield Diffie and Martin Helman had the clever realization to base protocols off \textit{hard} math problems: if someone could break a protocol, then they necessarily must have solved a corresponding math problem. If that problem is sufficiently hard, then necessarily breaking the protocol must be too. The crux then is what ``sufficiently hard'' means.
+\begin{example}[Factoring]
+    Suppose $N=pq$ is the product of two primes. Finding $p,q$ given $N$ is believed to be hard, and forms the basis of many encryption systems.
+\end{example}
+\begin{example}[Discrete logarithm]
+    Let $G = \langle g \rangle$ be a cyclic group of order $p$, and let $g^x = h$. Finding $x$ given $g,h,p$ is believed to be hard (this is known as the \textit{discrete logarithm problem}).
+\end{example}
+\noindent For the most part, ``hard'' will mean that no one has found an efficient method of solving problem, and this will be the trust assumption of many of our protocols. To be clear, \textit{this is not a formal security guarantee}, as someone may later find an efficient method to solve the problem. Until then, this seems like a reasonable approach. We will discuss this more later as they come up, as many problems can be easy or hard depending on the context. This also comes with a nice consequence: if someone does break our secure system, at least some new mathematics was invented along the way!
+
+% e.g. DLP in (Z,+) vs (Z^*,*)
+
+
+\section{The Computational Model}
+
+We spend a moment laying out the foundational background that underlies modern cryptography. For the purposes of this chapter, it will be fairly high level, pointing out important nuances as the arise. 
+
+\subsection{Probabilistic Machines and Negligible Probability}
+
+Since the purpose of cryptography is about security, we need to define the threat model: what are the \textit{tyeps} of algorithms and computers we need to protect against? Such algorithms we will generally refer to as \textit{adversaries} to highlight their malicious role in the models. We will primarily concern ourselves with the class of \textit{probabilistic polynomial-time}, or PPT, algorithms. Each quality has an intuitive reason:
+
+\begin{itemize}
+    \item \underline{\textbf{Probabilistic:}} We care about how well algorithms can break our protocols \textit{on average}, and sometimes the best algorithms allow themselves access to some randomness. For example, consider an algorithm that guesses the first bit $b$ of a secret string: it can achieve success rate $50\%$ just picking 0 or 1 at random.
+    \item \underline{\textbf{Polynomial-time:}} We care only about algorithms that \textit{run in reasonable amount of time}. If we considered machines that had unbounded amount of time and compute, then nothing would be safe; a computer with infinite time would \textit{eventually} guess your finite-length password. So we limit algorithms that run asympototically in polynomial time. 
+\end{itemize}
+
+With a probabilisitic model of computation, we can now define probabilistic thresholds for successfully cracking a secure protocol. We need this since any probabilistic algorithm could theoretically break a protocol by luckily guessing the secret. If this event is extraordinarily rare though, we will not mind.
+
+\begin{definition}[Negligible function]
+    A function $f(x)$ is \textit{negligible} if for every polynomial $p(x)$, $f(x) = O(1/p(x))$. Equivalently, $f$ is negligible if for every $c > 0$, there exists $N$ such that for all $n \geq N$ it holds that $|f(n)| < n^{-c}$. We denote a generic negligible function by $\mathsf{negl}(x)$.
+\end{definition}
+
+This is a good definition precisely because we only consider PPT adversaries: if the success probability of breaking our scheme is negligible, then it decreases faster than any reasonable algorithm can keep up with. Suppose we had a secret $s$ with length $|s| = n$, and that there was an adversarial algorithm $\mathcal{A} \in \mathrm{PPT}$ that could recover our secret with probability $\epsilon(n)$. If we run $\mathcal{A}$ a total of $k(n)$ independent, polynomial number of times, the probability of recovering the secret at least once is $P(n) = 1-(1-\epsilon(n))^{k(n)}$. Bounding simply on either side gives
+\[1-e^{-k(n)\epsilon(n)} \leq P(n) \leq k(n)\epsilon(n)\]
+Consider the two cases for $\epsilon(n)$:
+
+\begin{itemize}
+    \item \underline{$\epsilon$ is negligible:} Since $k(n)$ is polynomial, $nk(n)$ is also polynomial and thus $\epsilon = O(1/nk(n))$. So for large $n$, $P(n) \leq k(n)\epsilon(n) \leq C/n \to 0$. So by increasing $n$, the success probability tends to 0.
+    \item \underline{$\epsilon$ is non-negligible:} Then there is some polynomial $q(n)$ such that $\epsilon(n) \geq 1/q(n)$ for infinitely many $n$. If we run $\mathcal{A}$ a total of $k(n)=q(n)$ times, then
+        \[P(n) \geq 1 - (1 - 1/q(n))^{q(n)} = 1 - e^{-1} \geq 0.63\]
+    i.e. we have a constant success of recovering the secret $s$. This is valid since $\mathcal{A}$ runs in polynomial amount of time, so executing $\mathcal{A}$ a polynomial number of times is still polynomial time.
+\end{itemize}
+
+\begin{remark}
+    We will sometimes similarly denote a generic polynomial function by $\mathsf{poly}(x)$.
+\end{remark}
+
+
+
+\subsection{Complexity Classes}
+
+We now briefly start to formalize the notions of hardness. \textit{Complexity theory} is a hugely important part of modern cryptography, providing the rigorous tools necessary to precisely describe what is ``hard'' for computers to do. For the purposes of the following discussions, we will not need that much outside of the formal definitions. For more detail and rigor, see Chapter~\ref{chapter:complexity} on Complexity.
+
+\begin{definition}
+    An \textit{alphabet} $\Sigma$ is a finite, non-empty set. A \textit{language} $\mathcal{L} \subseteq \Sigma^*$ is a set of strings from $\Sigma$ (often we just let $\Sigma = \{0,1\}$). The elements $x \in \mathcal{L}$ are \textit{strings} or \textit{instances}. A \textit{class} $\mathcal{C}$ is a set of languages. 
+\end{definition}
+
+\begin{remark}
+    We often just omit $\Sigma$ when we know there is an encoding.
+\end{remark}
+
+\begin{example}
+    Let $\mathsf{PRIME} = \{n \in \N : n \textrm{ is prime}\}$ be the language of prime numbers.
+\end{example}
+
+\begin{example}[Graph isomorphism]
+    Let $\mathsf{GI} = \{ ( G_1, G_2 ) :G_1 \cong G_2 \}$ be the language of isomorphic (finite) graphs.
+\end{example}
+
+A way to think of languages are that they are just a type of set that holds encodings of specific elements. They should not be equated, but thinking of languages as mathematical, quantified sets is an easy way to think about it.
+
+\begin{example}
+    Every language contains only countably many strings as they are subsets of $\Sigma^*$, so the set of real numbers $\R$ is uncountable, and so cannot be defined as a language. Conversely, for any finite alphabet $\Sigma$, there are $2^{\aleph_0}$ i.e. an uncountable amount of languages. But there are only a countable amount of first-order formulas $\phi(x)$ and thus a countable amount of sets defined by a quantified formula $\{x : \phi(x)\}$.
+\end{example}
+
+The reason why languages are important as they formalize the central question we want algorithms or computers to handle known as \textit{decision problems}.
+
+\begin{definition}(Decision problem)
+    Given $x \in \Sigma^*$, is $x \in \mathcal{L}$?
+\end{definition}
+
+\noindent We give a machine an encoding of $x$ from an alphabet $\Sigma$ and ask if it is in a language $\mathcal{L}$. A major goal and purpose of complexity theory is determining how hard it is to decide if $x \in \mathcal{L}$. Suppose the size of the encoded string is $n$ bits $|x| = n$. The following are the two most well-known:
+
+% \begin{itemize}
+%     \item $\mathbf{P}$ is the class of languages that can be decided in deterministic polynomial time.
+%     \item $\mathbf{NP}$ is the class of languages that can be decided in non-deterministic polynomial time.
+%     \item 
+% \end{itemize}
+
+\vspace{3mm}
+\noindent $\mathbf{P}$ is the class of languages that can be decided in deterministic polynomial time. That is, it is the class of languages $\mathcal{L}$ such that there is an algorithm $M : \Sigma^* \to \{0,1\}$ that 1) decides correctly $M(x) = \I\{x \in \mathcal{L}\}$, and 2) runs in a polynomial number of steps $n$. Informally, $\mathbf{P}$ is the class of problems \textit{that are easy to solve}.
+
+\vspace{5mm}
+\noindent $\mathbf{NP}$ is the class of languages that can be decided in non-deterministic polynomial time. That is, it is the class of languages $\mathcal{L}$ such that there is a polynomial-time algorithm $M$ (a \textit{verifier}) and a polynomial $p$ with
+\[ x \in \mathcal{L} \iff \exists w \in \{0,1\}^* \text{ with } |w| \leq p(|x|) \text{ and } M(x,w) = 1. \]
+The string $w$ is called a \textit{witness} or \textit{certificate}. It is referred to as \textit{non-deterministic} complexity since one can think of $w$ as randomness (like coin flips) the verifier takes. If $x \in \mathcal{L}$ then \textit{there is a chance} that we pick such a $w$ since it exists; it does not necessarily always say there $x \in \mathcal{L}$, but it can. If $x \not\in \mathcal{L}$, then always $M(x,w)=0$. Informally, $\mathbf{NP}$ is the class of problems \textit{that are easy to check}.
+
+\vspace{3mm}
+Clearly $\mathbf{P} \subseteq \mathbf{NP}$: any polynomial-time algorithm is a verifier that just does not take any witnesses. The converse is a major fundamental question of complexity theory: does $\mathbf{P} = \mathbf{NP}$? Without going into more of the significance and implications than what Chapter~\ref{chapter:complexity}: Complexity details, \textbf{almost all of cryptography relies on the assumption that $\mathbf{P} \neq \mathbf{NP}$}. While it is highly suspected to be the case, with many decades of study and heuristic evidence, there is no concrete proof or disproof yet. We will see shortly why this is so critical, but the primary point is that $\mathbf{NP}$ provides us with the suitably complex objects that allow for cryptographic tools, in particular ones that are hard to break if one does not have the correct witness. The existence of these easy-to-check-with but hard-to-find witnesses essentially provides the backbone for every major piece of cryptographic technology we could want.
+
+\begin{remark}
+    Often $\mathbf{NP}$ gets conflated as meaning ``requiring exponential/non-polynomial amount of time to solve'', probably due to the easy misattribution of the initialism. It is not entirely wrong, though, as many problems in $\mathbf{NP}$ have their best algorithm be to essentially try all of the exponentially many witnesses $w$ and see if $M(x,w)=1$. Exponential-time solving algorithms is sufficient
+\end{remark}
+
+
+\vspace{5mm}
+\noindent $\mathbf{RP}$ is the class of languages
+
+
+\vspace{10mm}
+The most important takeaway from this section is that almost everything we build from here is under the assumption $\mathbf{P} \neq \mathbf{NP}$.
+
+
 \section{One-Way Functions}
 \section{Pseudorandom Objects}
 \subsection{Pseudorandom Number Generators}
 \subsection{Pseudorandom Functions}
 \section{Digital Signatures}
 \section{Public-Key Encryption}
+\section{Multi-Party Computation}
+\subsection{Garbled Circuits}
 \section{Zero-Knowledge Proofs}
 
 \printbibliography[
