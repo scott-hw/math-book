@@ -4,6 +4,20 @@
 % Show the heading here only when compiling this file on its own.
 \ifSubfilesClassLoaded{\chapter{Social Choice Theory}}{}
 
+\textit{Reading notes.} 
+
+\textit{Prerequisites: Mathematical foundations (sets, functions, proofs; relations and orders are important to understand).}
+
+\textit{In a time crunch / on a first read: }
+\begin{enumerate}
+    \item \textit{Skip sub-section~\ref{subsection:choice} on Choice.}
+    \item \textit{In sub-section~\ref{subsection:preference-aggregation} on Preference Aggregation, skip the discussion of ranked-choice voting.}
+    \item \textit{Read sub-section~\ref{subsection:arrows} up until the statement of Arrow's Theorem, skipping the material on voting schemes. The proof of Arrow's Theorem is clever but not that illuminating, so can be skipped.}
+    \item \textit{Skip sub-section~\ref{subsection:mays-theorem} on May's Theorem.}
+\end{enumerate}
+
+\vspace{5mm}
+
 There are many situations in life where a group must make a decision.
 You and your friends pick a restaurant for dinner. 
 A legislature chooses whether to pass a law.
@@ -127,7 +141,7 @@ However, we will see that weakening the assumption to quasi-transitivity or acyc
     This is why, after introducing Arrow's Theorem later (which assumes transitivity), we will subsequently spend some effort considering what happens when we weaken the transitivity assumption.
 \end{remark}
 
-\subsection{Choice}
+\subsection{Choice}\label{subsection:choice}
 
 We move from preference relations, which involve pairwise rankings over the entire collection of items, to choices, which just involve picking out the best items. 
 
@@ -324,7 +338,7 @@ These results are omitted here, but can be found in Austen-Smith and Banks.
 
 Now that we understand what it means for an individual to be rational, we move to considering collective preferences and collective choice.
 
-\subsection{Preference Aggregation}
+\subsection{Preference Aggregation}\label{subsection:preference-aggregation}
 
 Throughout this section, let $N=\{1,\cdots,n\}$ be a set of people, each of whom has a preference relation $R_i$ over the (finite) set of choices $X$.
 In our results, we will generally assume that each individual has transitive (hence rational) preferences, and we will try to understand when the collective preference relation that emerges is rational.
@@ -508,7 +522,7 @@ Choice $x$ is strictly preferred to $y$ if and only if
 
 \end{aside}
 
-\subsection{Arrow's Impossibility Theorem}
+\subsection{Arrow's Impossibility Theorem}\label{subsection:arrows}
 
 Successors to Condorcet spent centuries looking --- unsuccessfully --- for the perfect solution to collective choice.
 We have already seen the kinds of problems that a preference aggregation rule can run into, namely cycles and sensitivity to irrelevant alternatives.
@@ -568,13 +582,18 @@ Note that the condition $|X|\geq 3$ comes into play because there can never be a
 Also observe that Arrow's Theorem specifically concerns the domain of all transitive preference profiles $\mathcal{T}^n$.
 
 You can read the proof below (see under Theorem~\ref{theorem:muller-satterthwaite}). 
-We defer presenting it because a single proof can simultaneously prove Arrow's Theorem as well as a closely related theorem, which we introduce now.\footnote{This simultaneous presentation and proof of Arrow's theorem and the Gibbard-Satterthwaite theorem comes from \cite{reny2001arrow}.} 
-This extra material can be skipped on a first read; just go straight to the proof.
+We defer presenting it because the same proof yields another, closely related result (the Muller-Satterthwaite Theorem) almost for free.\footnote{This simultaneous presentation and proof of Arrow's theorem and the Muller-Satterthwaite theorem comes from \cite{reny2001arrow}.} 
+Since we might as well, we first introduce this second theorem, then give the joint proof of both.
+Feel free to just go straight to the proof at this point, skipping everything else in this section, if you prefer.
+The subsequent chapters do not depend on any of the material that follows in this section.
 
 \subsubsection{Voting Schemes and Gibbard-Satterthwaite}
 
-We're concerned with the selection of a single choice from a set of options. 
-The term ``social choice function'' is usually used here, but unfortunately, we have already used the term ``choice function'' (Definition~\ref{definition:choice-function}) to map sets of choices into \textit{subsets}.\footnote{Literature that uses ``social choice function'' also uses the term ``social welfare function'' instead of preference aggregation rule.}
+The Muller-Satterthwaite Theorem --- and the Gibbard-Satterthwaite Theorem, a corollary --- concern a slightly different problem than we've been discussing.
+We've talked about aggregating preferences into a single collective preference (Definition~\ref{definition:preference-aggregation-rule}), but these theorems instead concern aggregating preferences into a single choice.
+For example, Californians' preferences get aggregated into one choice of governor.
+The common term here is a ``social choice function''. 
+However, I don't want to lead to confusion due to the partial overlap with the term ``choice function'' (Definition~\ref{definition:choice-function}), which we've already used for mapping sets of choices into subsets.\footnote{Literature that uses ``social choice function'' also uses the term ``social welfare function'' instead of preference aggregation rule.}
 To avoid confusion, I use the term \textit{voting scheme} instead.
 
 \begin{definition}
@@ -614,22 +633,22 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
     Suppose $|X|\geq 3$. If a voting scheme $g:\mathcal{L}^n\rightarrow X$ is weakly Paretian and monotonic, then it is dictatorial.
 \end{theorem}
 
-The following is a joint proof of Arrow's Theorem and Muller-Satterthwaite. 
-It is a little long, so I've included section headers to keep everything hopefully clear.
+Now we present a joint proof of Arrow's Theorem and Muller-Satterthwaite, highlighting that these two results are two sides of the same coin, in a sense.
+The proof is a little long, so I've included section headers to keep everything hopefully clear.
 
 \begin{proof}[Joint proof of Theorem~\ref{theorem:arrow} and Theorem~\ref{theorem:muller-satterthwaite}]
 
     \textbf{Preamble.} We provide a proof under the assumption that everyone has strict preferences. 
     That is, we consider only profiles in $\mathcal{L}^n$, not $\mathcal{T}^n$.
     This fully proves Muller-Satterthwaite, but Arrow's Theorem encompasses the larger domain $\mathcal{T}^n$.
-    We add an extra step at the end to discuss how to extend the Arrow side of the proof to work for the larger domain.
+    We add an extra step at the end to discuss how to extend the Arrow side of the proof, so it works for the larger domain.
     To emphasize what's happening in the proof, the main text is a proof of Arrow's Theorem, while the corresponding statements for Muller-Satterthwaite are indented and labelled. 
     Readers should feel free to skip the indented lines on a first read, or if they only care about Arrow's Theorem.
 
-    \textbf{Roadmap.} We construct a dictator. 
+    \textbf{Roadmap.} Our goal is to construct a dictator. 
     For a fixed choice $x$, we find a pivotal voter (step 1) that can ensure $x$ goes to the top when everyone else ranks $x$ last (steps 2--4).
-    This shows that voter $r$ alone can single-handedly raise $x$ to the top (step 5).
-    This voter must be unique across choices $x$ (step 6), so the rule must be dictatorial.
+    This shows that the pivotal voter can single-handedly raise $x$ to the top, no matter other people's preferences (step 5).
+    This voter must be unique across choices $x$ (step 6), so there must be a dictator.
     The assumption $|X|\geq 3$ is used at multiple stages because comparison to a third choice is required.
 
     Let $f:\mathcal{L}^n\rightarrow \mathcal{R}$ be transitive, IIA, and weakly Paretian. 
@@ -829,27 +848,29 @@ It is a little long, so I've included section headers to keep everything hopeful
     So the claim still holds, and the conclusion still follows.
 \end{proof}
 
-\vspace{10mm}
-
-\textbf{tktktk} voting schemes are interpreted as functions of the \textit{reported} preferences $\rho$, rather than necessarily the \textit{truly held} preferences. 
-That is, this idea allows for voters to \textit{strategically} manipulate their reported preferences to potentially obtain more preferable outcomes.
+What makes the study of voting schemes different than the study of preference aggregation rules is that, in the former setting, we often care about whether a person can benefit by strategically manipulation their preferences.
+(We could have done this for preference aggregation rules, too, but it makes more sense when we're just interested in a single choice.)
 
 \begin{definition}
     A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{strategy-proof} if, for any $\rho\in \mathcal{L}^n$, $i\in N$, $R_i'\in \mathcal{L}$,
     \begin{equation*}
-        g(\rho) \, \succeq_i \, g(R_i',\rho_{(-i)})
+        g(\rho) \, \succeq_i \, g((R_i',\rho_{(-i)}))
     \end{equation*}
     where $(R_i',\rho_{(-i)})$ represents the preference profile created by modifying voter $i$'s preference relation and keeping everyone else's preference relations fixed.
 \end{definition}
 
-That is, no voter can create an outcome $g(R_i',\rho_{(-i)})$ that they prefer more than the current outcome $g(\rho)$ by changing their reported preferences to $R_i'$. 
-$\rho$ represents the ``true'' preferences while $R_i',\rho_{(-i)}$ represents the reported preferences.
+That is, no voter can create an outcome $g((R_i',\rho_{(-i)}))$ that they prefer more than the current outcome $g(\rho)$ by changing their reported preferences to $R_i'$ from their true preferences $R^i$. 
+We should think of $\rho$ as the ``true'' preference profile, while $(R_i',\rho_{(-i)})$ represents strategically reported preferences from person $i$.
+
+\begin{lemma}
+    \textbf{tktktk surjective}
+\end{lemma}
 
 \begin{theorem}[Gibbard-Satterthwaite]
     
 \end{theorem}
 
-\subsection{May's Theorem}
+\subsection{May's Theorem}\label{subsection:mays-theorem}
 
 \begin{theorem}[May's Theorem]\label{theorem:mays-theorem}
     
