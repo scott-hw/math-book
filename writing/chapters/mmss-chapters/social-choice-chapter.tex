@@ -313,7 +313,7 @@ We would like to express conditions on $C$, without reference to the relation $R
     \begin{equation*}
         C(\{s,t,b,n\})\cap \{t,b,n\}=\{t\}\not\subseteq \{b\}=C(\{t,b,n\})
     \end{equation*}
-    So the interplay between President and Congress can lead to a choice function that is not rationalizable.
+    So the interplay between President and Congress can lead to a choice function that is not rationalizable --- removing an unchosen option can change the choice.
 \end{example}
 
 What if we desire something stronger than acyclicity?
@@ -351,6 +351,10 @@ The domains $\mathcal{D}$ we will use most often are $\mathcal{R}^n$ (all prefer
 Note that the collective preference $f(\rho)$ is only required to lie in $\mathcal{R}$, i.e. \textit{a priori} there are no transitivity or strictness requirements.
 Indeed, whether $f(\rho)$ is always transitive will be the central concern of Arrow's Theorem.
 
+\begin{notation}
+    We typically use the notation $R$ (and $P$ and $I$) to denote the collective preference $f(\rho)$, since it is understood that individual preferences are denoted with subscripts $R_i$.
+\end{notation}
+
 Preference aggregation rules do not have to be sensible.
 For illustration, we'll count how many preference aggregation rules $f:\mathcal{R}^n\rightarrow\mathcal{R}$ there are, supposing there are $k=|X|$ possible choices.
 Since a preference relation can independently have three possible relations for each pair of items ($xPy$, $yPx$, or $xIy$), there are $3^{\binom{k}{2}}$ possible preference relations:
@@ -369,10 +373,6 @@ possible preference aggregation rules.
 That number can be large --- for $k=3$ choices and $n=2$ people, there are $27^{729}$ possible preference aggregation rules.
 The large number encompasses many nonsensical preference aggregation rules.
 For example, one rule assigns indifference between every choice, no matter what preferences people hold.
-
-\begin{notation}
-    We typically use the notation $R$ (and $P$ and $I$) to denote the collective preference $f(\rho)$, since it is understood that individual preferences are denoted with subscripts $R_i$.
-\end{notation}
 
 The historical development of social choice theory --- before the name ``social choice'' --- centered around the study of particular preference aggregation rules.
 We'll now cover some important examples.
@@ -614,14 +614,27 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
     Suppose $|X|\geq 3$. If a voting scheme $g:\mathcal{L}^n\rightarrow X$ is weakly Paretian and monotonic, then it is dictatorial.
 \end{theorem}
 
-\begin{proof}[Proof of Theorem~\ref{theorem:arrow} and Theorem~\ref{theorem:muller-satterthwaite}]
-    We provide a proof under the assumption that everyone has strict preferences. 
-    This assumption is required for Muller-Satterthwaite, but not for Arrow's Theorem.
-    Amending the proof to allow for indifference in the case of Arrow's Theorem is easy and discussed at the end.
-    To emphasize what's happening in the proof, the main text is a proof of Arrow's Theorem, while the corresponding statements for Muller-Satterthwaite are provided in parentheses (and can be skipped for those only interested in Arrow's Theorem).
+The following is a joint proof of Arrow's Theorem and Muller-Satterthwaite. 
+It is a little long, so I've included section headers to keep everything hopefully clear.
 
-    Let $f:\mathcal{L}^n\rightarrow \mathcal{R}$ be transitive, IIA, and weakly Paretian. (Let $g:\mathcal{L}^n\rightarrow X$ be weakly Paretian and monotonic.)
-    We construct a dictator as follows. 
+\begin{proof}[Joint proof of Theorem~\ref{theorem:arrow} and Theorem~\ref{theorem:muller-satterthwaite}]
+
+    \textbf{Preamble.} We provide a proof under the assumption that everyone has strict preferences. 
+    That is, we consider only profiles in $\mathcal{L}^n$, not $\mathcal{T}^n$.
+    This fully proves Muller-Satterthwaite, but Arrow's Theorem encompasses the larger domain $\mathcal{T}^n$.
+    We add an extra step at the end to discuss how to extend the Arrow side of the proof to work for the larger domain.
+    To emphasize what's happening in the proof, the main text is a proof of Arrow's Theorem, while the corresponding statements for Muller-Satterthwaite are indented and labelled. 
+    Readers should feel free to skip the indented lines on a first read, or if they only care about Arrow's Theorem.
+
+    \textbf{Roadmap.} We construct a dictator. 
+    For a fixed choice $x$, we find a pivotal voter (step 1) that can ensure $x$ goes to the top when everyone else ranks $x$ last (steps 2--4).
+    This shows that voter $r$ alone can single-handedly raise $x$ to the top (step 5).
+    This voter must be unique across choices $x$ (step 6), so the rule must be dictatorial.
+    The assumption $|X|\geq 3$ is used at multiple stages because comparison to a third choice is required.
+
+    Let $f:\mathcal{L}^n\rightarrow \mathcal{R}$ be transitive, IIA, and weakly Paretian. 
+    \begin{quote}\textit{Muller--Satterthwaite.} Let $g:\mathcal{L}^n\rightarrow X$ be weakly Paretian and monotonic.
+    \end{quote}
 
     \textbf{Step 1 (construct $\rho^{(1)}_{r-1}$ and $\rho^{(1)}_r$).}
     Fix a numbering $i=1,\cdots ,n$ of the people. 
@@ -641,18 +654,20 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
         \end{array}
     \end{equation*}
     
-    In $\rho^{(1)}_0$, since $x$ is at the top for every person, $xPz$ for every $z\in X\setminus\{x\}$ by the weakly Paretian condition.
-    By the same argument, in $\rho^{(1)}_n$, $yPz$ for every $z\in X\setminus\{y\}$.
+    At $\rho^{(1)}_0$, since $x$ is at the top for every person, $xPz$ for every $z\in X\setminus\{x\}$ by the weakly Paretian condition.
+    By the same argument, at $\rho^{(1)}_n$, $yPz$ for every $z\in X\setminus\{y\}$.
 
-    (In $\rho^{(1)}_0$, since $x$ is at the top for every person, $g(\rho^{(1)}_0)=x$ by the weakly Paretian condition.
-    By the same argument, $g(\rho^{(1)}_n)=y$.)
+    \begin{quote}\textit{Muller--Satterthwaite.}\ At $\rho^{(1)}_0$, since $x$ is at the top for every person, $g(\rho^{(1)}_0)=x$ by the weakly Paretian condition.
+    By the same argument, $g(\rho^{(1)}_n)=y$.
+    \end{quote}
 
-    In each $\rho^{(1)}_k$, we must have $xPz$ for every $z\in X\setminus\{x,y\}$ by IIA, since the relationship between $x$ and $z$ for each voter is the same as in $\rho^{(1)}_0$.
+    At each $\rho^{(1)}_k$, we must have $xPz$ for every $z\in X\setminus\{x,y\}$ by IIA, since the relationship between $x$ and $z$ for each voter is the same as in $\rho^{(1)}_0$.
     Let $r$ be the first index such that $yRx$ at $\rho^{(1)}_r$. 
     Such an $r$ exists because $yPx$ at $\rho^{(1)}_n$, and $r \geq 1$ because $xPy$ at $\rho^{(1)}_0$.
 
-    (Let $r$ be the first index such that $g(\rho^{(1)}_{r})\neq x$. 
-    Such an $r$ exists because it holds for $n$, and $r\geq 1$ because it does not hold for $\rho_0^{(1)}$.)\footnote{The $r$ in the proof of Arrow's Theorem need not be the same as the Muller-Satterthwaite $r$.}
+    \begin{quote}\textit{Muller--Satterthwaite.}\ Let $r$ be the first index such that $g(\rho^{(1)}_{r})\neq x$. 
+    Such an $r$ exists because it holds for $n$, and $r\geq 1$ because it does not hold for $\rho_0^{(1)}$.\footnote{The $r$ in the proof of Arrow's Theorem need not be the same as the Muller-Satterthwaite $r$.}
+    \end{quote}
     
     This can be depicted as:
     \begin{align*}
@@ -673,16 +688,15 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
             \cdot  &        & \cdot  & y       & \cdots & y
         \end{array} \implies \begin{array}{l} yRx, \enspace yPz\,(\forall z\neq x,y)\\ \bigl(g(\rho^{(1)}_r)=y\bigr) \end{array}
     \end{align*}
-    The conclusion that $xPz$ for all $z\in X\setminus\{x\}$ under $\rho^{(1)}_{r-1}$ is because (1) by IIA, we still have $xPz$ for $z\in X\setminus\{x,y\}$ and (2) we still have $xPy$ by construction of $r$.
-    The conclusion that $yPz$ for all $z\in X\setminus\{x,y\}$ under $\rho^{(1)}_r$ is because $xPz$ for all such $z$ by IIA, and since $yRx$ by construction, transitivity yields $yPz$.
+    At $\rho^{(1)}_{r-1}$, $xPz$ for all $z\in X\setminus\{x\}$ because (1) by IIA, we still have $xPz$ for $z\in X\setminus\{x,y\}$ and (2) we still have $xPy$ by construction of $r$.
+    At $\rho^{(1)}_r$, $yPz$ for all $z\in X\setminus\{x,y\}$ because $xPz$ for all such $z$ by IIA, and since $yRx$ by construction, transitivity yields $yPz$.
 
-    (The conclusion that $g(\rho^{(1)}_{r-1})=x$ holds by construction.
-    The conclusion that $g(\rho^{(1)}_{r-1})=y$ holds because we can show that $g(\rho^{(1)}_k)\in \{x,y\}$ for all $k$.
-    The argument is inductive; suppose that $g(\rho^{(1)}_k)=x$, as is the case for $k=0$, and suppose toward contradiction that $g(\rho^{(1)}_{k+1})=z\not \in \{x,y\}$.
-    The profiles $\rho^{(1)}_k$ and $\rho^{(1)}_{k+1}$ are identical except for voter $k$, who in the first case had $xP_k \cdots  P_k y$ and now has $yP_{k+1} xP_{k+1} \cdots$ where $\cdots$ denotes the fixed ordering of all the other elements.
-    Consider moving backwards from $\rho^{(1)}_{k+1}$ to $\rho^{(1)}_k$ --- for each person, $z$ still beats everything it beat before, and now it also beats $y$. 
-    Thus, monotonicity must guarantee $g(\rho^{(1)}_{k})=z$ as well, a contradiction.
-    Having shown $g(\rho^{(1)}_r)\in \{x,y\}$, we know that it must equal $y$ by construction of $r$.)
+    \begin{quote}\textit{Muller--Satterthwaite.}\ $g(\rho^{(1)}_{r-1})=x$ holds by construction of $r$.
+    For $\rho^{(1)}_r$, suppose toward contradiction that $g(\rho^{(1)}_r)=z\notin\{x,y\}$.
+    The profiles $\rho^{(1)}_{r-1}$ and $\rho^{(1)}_r$ differ only in person $r$'s ranking, which changes from $x$ first and $y$ last to $y$ first and $x$ second, with the other alternatives in the fixed order.
+    Moving back from $\rho^{(1)}_r$ to $\rho^{(1)}_{r-1}$, $z$ still beats everything it beat before, so monotonicity gives $g(\rho^{(1)}_{r-1})=z$, a contradiction.
+    Thus $g(\rho^{(1)}_r)\in\{x,y\}$, and since $g(\rho^{(1)}_r)\neq x$ by construction of $r$, $g(\rho^{(1)}_r)=y$.
+    \end{quote}
 
     \textbf{Step 2 (construct $\rho^{(2)}_{r-1}$).} Now we define $\rho^{(2)}_{r-1}$ and $\rho^{(2)}_r$ from $\rho^{(1)}_{r-1}$ and $\rho^{(1)}_r$, respectively.
     For every person \textit{except} $r$, drop $x$ below all $z\in X\setminus\{x,y\}$ while preserving the relationship between $x$ and $y$; that is, $x$ moves to the bottom for each person $i<r$ and to second-to-last, just above $y$, for each person $i>r$.
@@ -710,12 +724,19 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
         \end{array} \implies \begin{array}{l} yRx,\enspace yPz\,(\forall z\neq x,y)\\ \bigl(g(\rho^{(2)}_r)=y\bigr) \end{array}
     \end{equation*}
     
-    On $\rho^{(2)}_r$, the conclusion $yRx$ and $yPz$ for $z\in X\setminus\{x,y\}$ still holds because each person's ranking between $y$ and any other choice has not changed, so IIA guarantees the collective preference is unchanged.
+    At $\rho^{(2)}_r$, $yRx$ and $yPz$ for $z\in X\setminus\{x,y\}$ still hold because each person's ranking between $y$ and any other choice has not changed, so IIA guarantees the collective preference is unchanged.
     Since $\rho^{(2)}_{r-1}$ is identical to $\rho^{(2)}_r$ except between $x$ and $y$, we must also obtain $yPz$ for all $z\in X\setminus\{x,y\}$ by IIA.
     Meanwhile, comparing $\rho^{(2)}_{r-1}$ to $\rho^{(1)}_{r-1}$ shows that the individual relationships between $x$ and $y$ are the same, so we must share the collective relationship $xPy$. 
     By transitivity, we thus have $xPz$ for all $z\in X\setminus\{x\}$.
+    Note that the result for $\rho^{(2)}_{r-1}$ is the one we need going forward, and the result for $\rho^{(2)}_{r}$ was used to prove the $\rho^{(2)}_{r-1}$ result.
 
-    (\textbf{tktktk})
+    \begin{quote}\textit{Muller--Satterthwaite.}\ $g(\rho^{(2)}_r)=y$ holds by monotonicity, comparing to $\rho^{(1)}_r$, since $y$ still beats everything it previously beat.
+    Next, $g(\rho^{(2)}_{r-1})\in\{x,y\}$: the profiles $\rho^{(2)}_{r-1}$ and $\rho^{(2)}_r$ differ only by person $r$'s swap of $x$ and $y$, so any other choice at $\rho^{(2)}_{r-1}$ would remain the choice at $\rho^{(2)}_r$ by monotonicity.
+    To rule out $y$, let $\hat\rho$ be $\rho^{(1)}_{r-1}$ with $y$ moved up to just below $x$ for person $r$.
+    Then $g(\hat\rho)=x$ by monotonicity from $\rho^{(1)}_{r-1}$, since $x$ loses no ground.
+    But if $g(\rho^{(2)}_{r-1})=y$, then monotonicity from $\rho^{(2)}_{r-1}$ to $\hat\rho$ would give $g(\hat\rho)=y$, since $y$ is in the same position for every person in both profiles.
+    Hence $g(\rho^{(2)}_{r-1})=x$.
+    \end{quote}
 
     \textbf{Step 3 (construct $\rho^{(3)}$).} Fix any $z\in X\setminus\{x,y\}$. 
     Define $\rho^{(3)}$ to be any preference profile of the following form:
@@ -731,10 +752,11 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
         \end{array} \implies \begin{array}{l} xPw\,(\forall w\neq x)\\ \bigl(g(\rho^{(3)})=x\bigr) \end{array}
     \end{equation*}
     
-    The conclusion that $xPw$ under $\rho^{(3)}$ for $w\in X\setminus\{x\}$ arises by comparison to $\rho^{(2)}_{r-1}$.
+    At $\rho^{(3)}$, $xPw$ for $w\in X\setminus\{x\}$ by comparison to $\rho^{(2)}_{r-1}$.
     For any such $w$ (including $y$ and $z$), the pairwise relationship between $x$ and $w$ has not changed for any individual, so IIA applies.
 
-    (\textbf{tktktk})
+    \begin{quote}\textit{Muller--Satterthwaite.}\ $g(\rho^{(3)})=x$ holds because of monotonicity, comparing to $\rho^{(2)}_{r-1}$.
+    \end{quote}
 
     \textbf{Step 4 (construct $\rho^{(4)}$).} Amend $\rho^{(3)}$ by, for people $i>r$, swapping their preferences between $x$ and $y$ so that $yP_i x$. 
     Otherwise make no changes.
@@ -750,7 +772,7 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
         \end{array} \implies \begin{array}{l} xPw\,(\forall w\neq x)\\ \bigl(g(\rho^{(4)})=x\bigr) \end{array}
     \end{equation*}
     
-    The conclusion that $xPw$ for any $w\in X\setminus\{x\}$ persists from $\rho^{(3)}$.
+    At $\rho^{(4)}$, $xPw$ for any $w\in X\setminus\{x\}$ persists from $\rho^{(3)}$.
     For $w\in X\setminus\{x,y\}$, the individual relationships between $x$ and $w$ did not change, so IIA guarantees $xPw$.
     Meanwhile, for $y$, we note:
     \begin{enumerate}
@@ -760,39 +782,48 @@ The dictatorial condition says that the choice is precisely the top-ranked choic
     Thus $xPy$ by transitivity. 
     We've constructed quite an astounding preference profile --- every individual except $r$ ranks $x$ at the bottom, but the collective preference has $x$ at the top!
 
-    (\textbf{tktktk})
+    \begin{quote}\textit{Muller--Satterthwaite.}\ By a similar argument to what we've done before, since the only change from $\rho^{(3)}$ is a swap of $x$ and $y$, we must have $g(\rho^{(4)})\in\{x,y\}$.
+    However, it cannot be $y$ because $z$ is ranked above $y$ in every case, so combining the weakly Paretian and monotonic conditions ensures that $g(\rho^{(4)})=x$.
+    \end{quote}
 
     \textbf{Step 5 (voter $r$ is a dictator for $x$).}
     We now use $\rho^{(4)}$ to show that the following claim holds:
     
-    \textbf{Claim:} In any $\rho\in \mathcal{L}^n$ and for any $w\in X\setminus\{x\}$, if $xP_r w$, then $xPw$.
+    \textbf{Claim:} For any $\rho\in \mathcal{L}^n$ and any $w\in X\setminus\{x\}$, if $xP_r w$, then $xPw$ at $\rho$.
 
     To prove the claim, fix $w$ and suppose $\rho$ is such a profile with $xP_r w$.
     Pick a third choice $v\in X\setminus\{x,w\}$.
     Construct $\rho'$ by moving $v$ to the top for all people $i\neq r$, and for voter $r$, moving $v$ in between $x$ and $w$ so we have $xP_r v P_r w$.
     This does not change the relationship between $x$ and $w$ for any individual.
     Now $\rho'\mid_{\{x,v\}}=\rho^{(4)}\mid_{\{x,v\}}$ since in both, $x$ is below $v$ except for person $r$.
-    Therefore, the conclusion $xPv$ must persist for $\rho'$ since it holds for $\rho^{(4)}$, by IIA.
+    Therefore, $xPv$ must persist at $\rho'$ since it holds at $\rho^{(4)}$, by IIA.
     Also, $v$ is above $w$ for every person, so $vPw$ by the weakly Paretian property.
-    Thus, by transitivity, $xPw$ in $\rho'$. 
-    Since $\rho$ and $\rho'$ are identical on $\{x,w\}$, we must have $xPw$ on $\rho$ as well.
+    Thus, by transitivity, $xPw$ at $\rho'$.
+    Since $\rho$ and $\rho'$ are identical on $\{x,w\}$, we must have $xPw$ at $\rho$ as well.
 
-    (\textbf{tktktk})
+    \begin{quote}\textit{Muller--Satterthwaite.}\ We now use $\rho^{(4)}$ to show that the following claim holds:
+    
+    \textbf{Claim}: For any $\rho\in \mathcal{L}^n$, if $x$ is at the top of person $r$'s ranking, then $g(\rho)=x$.
+    
+    This is a direct application of monotonicity and comparison to $\rho^{(4)}$.
+    \end{quote}
 
-    \textbf{Step 6 (voter $r$ is a dictator)}. We have shown that for every $x$, there exists a dictator $r_x$ for $x$, since the pivotal voter we constructed could depend on the choice of $x$.
-    These dictators must all be the same person. 
+    \textbf{Step 6 (a single dictator)}. We have shown that for every $x$, there exists a dictator $r_x$ for $x$, since the pivotal voter we constructed could depend on the choice of $x$.
+    These dictators must all be the same person.
     Otherwise, there would be a contradiction if $xP_{r_x} y$ and $yP_{r_y} x$ --- the collective preference cannot be both $xPy$ and $yPx$.
-    Therefore, there is a dictator. 
+    Therefore, there is a single person $d$ with $r_x=d$ for every $x$, and $d$ is a dictator.
     This completes the proof of Arrow's Theorem when we restrict to $\mathcal{L}^n$.
 
-    (\textbf{tktktk})
+    \begin{quote}\textit{Muller--Satterthwaite.}\ By the same argument, there cannot be multiple dictators for $g$, so the common voter $d$ is the dictator.
+    This completes the proof of Muller-Satterthwaite.
+    \end{quote}
 
     \textbf{Step 7 (extend to indifference for Arrow's).}
     Now we prove the theorem holds for $f:\mathcal{T}^n\rightarrow \mathcal{R}$.
-    The construction of $\rho^{(4)}$, where given $x$, there is some $r$ such that $xP_r w$ and $wP_i x$ for all $w\in X\setminus\{x\}$, $i\neq r$ and collectively $xPw$.
+    Recall the construction of $\rho^{(4)}$: given $x$, there is some $r$ such that $xP_r w$ and $wP_i x$ for all $w\in X\setminus\{x\}$ and $i\neq r$, and collectively $xPw$.
     We only need to amend step 5 to prove the claim:
 
-    \textbf{Claim:} In any $\rho\in \mathcal{T}^n$ and for any $w\in X\setminus\{x\}$, if $xP_r w$, then $xPw$.
+    \textbf{Claim:} For any $\rho\in \mathcal{T}^n$ and any $w\in X\setminus\{x\}$, if $xP_r w$, then $xPw$ at $\rho$.
 
     Luckily, everything still works. For $v\in X\setminus\{x,w\}$, if $xP_r w$ then we can still find an alternative preference profile $\rho'$ such that $xP_r v P_r w$ and for other people $v$ is on top.
     So the claim still holds, and the conclusion still follows.
