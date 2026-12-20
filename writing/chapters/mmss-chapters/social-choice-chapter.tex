@@ -12,7 +12,7 @@
 \begin{enumerate}
     \item \textit{Skip sub-section~\ref{subsection:choice} on Choice.}
     \item \textit{In sub-section~\ref{subsection:preference-aggregation} on Preference Aggregation, skip the discussion of ranked-choice voting.}
-    \item \textit{Read sub-section~\ref{subsection:arrows} up until the statement of Arrow's Theorem, skipping the material on voting schemes. The proof of Arrow's Theorem is clever but not that illuminating, so can be skipped.}
+    \item \textit{Read sub-section~\ref{subsection:arrows} up until the statement of Arrow's Theorem, skipping the material on social choice functions. The proof of Arrow's Theorem is clever but not that illuminating, so can be skipped.}
     \item \textit{Skip sub-section~\ref{subsection:mays-theorem} on May's Theorem.}
 \end{enumerate}
 
@@ -149,17 +149,17 @@ From the perspective of Arrow's Theorem and other later results, the previous se
 However, it's worth formalizing the idea of choice because it underlies our definition of rational preferences. 
 Additionally, we can rarely observe full preferences in practice so it's worth understanding what choices (which we \textit{can} observe) can tell us about whether a person is behaving rationally. (This is relevant in the empirical study of rationality, for example.)
 
-\begin{definition}\label{definition:choice-function}
+\begin{definition}\label{definition:choice-correspondence}
     A function $C:\hat P(X)\rightarrow \hat P(X)$ satisfying
     \begin{equation*}
         C(S)\subseteq S
     \end{equation*}
-    for all $S\in \hat P(X)$ is called a \textbf{choice function}.
+    for all $S\in \hat P(X)$ is called a \textbf{choice correspondence}.\footnote{Austen-Smith and Banks call this a ``choice function''. We use ``choice correspondence'' to emphasize that $C$ is set-valued, and to avoid confusion with social choice functions (introduced later), which are a different kind of object.}
 \end{definition}
-Choice functions thus allow for choosing not just one element in a subset but potentially multiple. The idea is that a single choice should be picked from the ``best'' elements, and when there are multiple options for the ``best'' element due to indifference, any one of them will do.
+Choice correspondences thus allow for choosing not just one element in a subset but potentially multiple. The idea is that a single choice should be picked from the ``best'' elements, and when there are multiple options for the ``best'' element due to indifference, any one of them will do.
 
 \begin{definition}
-    A choice function $C$ is \textbf{rationalizable} if there exists a preference relation $R$ such that
+    A choice correspondence $C$ is \textbf{rationalizable} if there exists a preference relation $R$ such that
     \begin{equation*}
         C(S)=M(R,S)
     \end{equation*}
@@ -168,7 +168,7 @@ Choice functions thus allow for choosing not just one element in a subset but po
 
 Astute readers will observe that the rationalizing preference relation $R$ must be unique because it is completely reconstructable from $C$, as the next proposition shows.
 \begin{notation}
-    Given a choice function $C$, let the preference relation $R_C$ be defined by
+    Given a choice correspondence $C$, let the preference relation $R_C$ be defined by
     \begin{equation*}
         x R_C y \iff x\in C(\{x,y\})
     \end{equation*}
@@ -187,9 +187,9 @@ That is, $x$ is weakly preferred to $y$ if and only if $x$ is choosable from the
 \end{proposition}
 
 Now we consider when $C$ is rationalizable. Since $C(S)$ can never be empty by definition, the preference relation $R$ that rationalizes $C$ (when it exists) must satisfy $M(R,S)\neq \emptyset$ for each $S$ --- hence must always be rational, and therefore acyclic. 
-This can help us construct a non-rationalizable choice function.
+This can help us construct a non-rationalizable choice correspondence.
 
-\begin{example}[A Non-Rationalizable Choice Function]
+\begin{example}[A Non-Rationalizable Choice Correspondence]
     Let $X=\{x,y,z\}$ and $C$ satisfy
     \begin{align*}
         C(\{x,y\})&=\{x\}\\
@@ -204,14 +204,14 @@ This can help us construct a non-rationalizable choice function.
     \begin{equation*}
         x\in C(X)\iff x\in M(R,X)\iff xRy\textrm{ and }xRz
     \end{equation*}
-    However, we already know that $zPx$, so this cannot be possible. Therefore, $x\not \in C(X)$. The same argument applies to show $y,z\not \in C(X)$. Thus $C(X)=\emptyset$. But this is not allowed by the definition of a choice function. 
-    So no choice function satisfying the three pairwise equations above can be rationalizable.
+    However, we already know that $zPx$, so this cannot be possible. Therefore, $x\not \in C(X)$. The same argument applies to show $y,z\not \in C(X)$. Thus $C(X)=\emptyset$. But this is not allowed by the definition of a choice correspondence. 
+    So no choice correspondence satisfying the three pairwise equations above can be rationalizable.
 \end{example}
 
 We would like to express conditions on $C$, without reference to the relation $R_C$, that are necessary and sufficient for rationalizability. The previous example suggests that considering unions or intersections of the choices might be fruitful.
 
-\begin{proposition}\label{proposition:rationalizable-choice-function}
-    A choice function $C$ is rationalizable if and only if it satisfies the following two conditions:
+\begin{proposition}\label{proposition:rationalizable-choice-correspondence}
+    A choice correspondence $C$ is rationalizable if and only if it satisfies the following two conditions:
     \begin{enumerate}
         \item (\textbf{Condition $\alpha$}) For $S,T\in \hat P(X)$,
         \begin{equation*}
@@ -284,10 +284,10 @@ We would like to express conditions on $C$, without reference to the relation $R
     Another way to interpret this result is that $\alpha$ expresses a condition on what happens when subsets get smaller, while $\gamma$ expresses a condition on when sets get bigger.
     Condition $\alpha$ can be understood as: ``If something is chosen in a big set, then it must also be chosen in every smaller set that it's contained in.''
     Condition $\gamma$ can be understood as: ``If something is chosen in two sets, it is also chosen in their union.''
-    Both are needed for a choice function to be rationalizable.
+    Both are needed for a choice correspondence to be rationalizable.
 \end{remark}
 
-\begin{example}[Application of Proposition~\ref{proposition:rationalizable-choice-function}]
+\begin{example}[Application of Proposition~\ref{proposition:rationalizable-choice-correspondence}]
     To what extent can we view the foreign policy of the United States as arising from the choices of a single rational actor?\footnote{This example is adapted from Austen-Smith and Banks.}
     Might the interplay between a President and Congress lead to mathematically irrational choices?
     Consider the following hypothetical situation.
@@ -327,11 +327,11 @@ We would like to express conditions on $C$, without reference to the relation $R
     \begin{equation*}
         C(\{s,t,b,n\})\cap \{t,b,n\}=\{t\}\not\subseteq \{b\}=C(\{t,b,n\})
     \end{equation*}
-    So the interplay between President and Congress can lead to a choice function that is not rationalizable --- removing an unchosen option can change the choice.
+    So the interplay between President and Congress can lead to a choice correspondence that is not rationalizable --- removing an unchosen option can change the choice.
 \end{example}
 
 What if we desire something stronger than acyclicity?
-We can derive similar results to Proposition~\ref{proposition:rationalizable-choice-function}, but where we require the binary relation $R_C$ to be quasi-transitive or transitive.
+We can derive similar results to Proposition~\ref{proposition:rationalizable-choice-correspondence}, but where we require the binary relation $R_C$ to be quasi-transitive or transitive.
 These results are omitted here, but can be found in Austen-Smith and Banks.
 
 \section{Collective Preference and Arrow's Impossibility Theorem}
@@ -358,7 +358,7 @@ Note that $\mathcal{L}\subseteq \mathcal{T}\subseteq \mathcal{R}$.
 
 \begin{definition}\label{definition:preference-aggregation-rule}
     Let $\mathcal{D}\subseteq \mathcal{R}^n$ be a set of preference profiles.
-    A \textbf{preference aggregation rule} is a map $f:\mathcal{D}\rightarrow \mathcal{R}$ that turns each preference profile $\rho\in \mathcal{D}$ into a single collective preference relation $f(\rho)$.
+    A \textbf{preference aggregation rule} (or \textbf{social welfare function}) is a map $f:\mathcal{D}\rightarrow \mathcal{R}$ that turns each preference profile $\rho\in \mathcal{D}$ into a single collective preference relation $f(\rho)$.
 \end{definition}
 
 The domains $\mathcal{D}$ we will use most often are $\mathcal{R}^n$ (all preference profiles), $\mathcal{T}^n$ (transitive preference profiles), and $\mathcal{L}^n$ (profiles of strict orderings).
@@ -587,39 +587,36 @@ Since we might as well, we first introduce this second theorem, then give the jo
 Feel free to just go straight to the proof at this point, skipping everything else in this section, if you prefer.
 The subsequent chapters do not depend on any of the material that follows in this section.
 
-\subsubsection{Voting Schemes and Gibbard-Satterthwaite}
+\subsubsection{Social Choice Functions and Gibbard-Satterthwaite}
 
 The Muller-Satterthwaite Theorem --- and the Gibbard-Satterthwaite Theorem, a corollary --- concern a slightly different problem than we've been discussing.
 We've talked about aggregating preferences into a single collective preference (Definition~\ref{definition:preference-aggregation-rule}), but these theorems instead concern aggregating preferences into a single choice.
 For example, Californians' preferences get aggregated into one choice of governor.
-The common term here is a ``social choice function''. 
-However, I don't want to lead to confusion due to the partial overlap with the term ``choice function'' (Definition~\ref{definition:choice-function}), which we've already used for mapping sets of choices into subsets.\footnote{Literature that uses ``social choice function'' also uses the term ``social welfare function'' instead of preference aggregation rule.}
-To avoid confusion, I use the term \textit{voting scheme} instead.
 
-\begin{definition}
+\begin{definition}\label{definition:social-choice-function}
     Let $\mathcal{D}\subseteq \mathcal{R}^n$ be a set of preference profiles.
-    A \textbf{voting scheme} is a function $g:\mathcal{D}\rightarrow X$.
+    A \textbf{social choice function} is a function $g:\mathcal{D}\rightarrow X$.\footnote{Social choice functions are unrelated to choice correspondences (Definition~\ref{definition:choice-correspondence}).}
 \end{definition}
 
 Thus $g(\rho)$ represents a single choice for $\rho\in \mathcal{D}$. 
 Throughout this section, we are concerned with strict preference profiles $\mathcal{D}=\mathcal{L}^n$.
 
 \begin{definition}
-    A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{weakly Paretian} (or satisfies \textbf{unanimity}) if for any $\rho\in \mathcal{L}^n$ and any $x\in X$,
+    A social choice function $g:\mathcal{L}^n\rightarrow X$ is \textbf{weakly Paretian} (or satisfies \textbf{unanimity}) if for any $\rho\in \mathcal{L}^n$ and any $x\in X$,
         \begin{equation*}
             xP_iy\enspace \forall i\in N,\,y\in X\setminus\{x\}\implies g(\rho)=x
         \end{equation*}
 \end{definition}
 
 \begin{definition}
-    A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{monotonic} if, for any $\rho=(R_1,\cdots,R_n),\rho'=(R_1',\cdots,R_n')\in \mathcal{L}^n$ where $g(\rho)=x$,
+    A social choice function $g:\mathcal{L}^n\rightarrow X$ is \textbf{monotonic} if, for any $\rho=(R_1,\cdots,R_n),\rho'=(R_1',\cdots,R_n')\in \mathcal{L}^n$ where $g(\rho)=x$,
     \begin{equation*}
         \forall i\in N,y\in X ,\enspace x R_i' y \textrm{ whenever } xR_iy\implies g(\rho')=x
     \end{equation*}
 \end{definition}
 
 \begin{definition}
-    A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{dictatorial} if there is some $i\in N$ such that, for all $x\in X$, $\rho\in \mathcal{L}^n$,
+    A social choice function $g:\mathcal{L}^n\rightarrow X$ is \textbf{dictatorial} if there is some $i\in N$ such that, for all $x\in X$, $\rho\in \mathcal{L}^n$,
     \begin{equation*}
         xP_iy\enspace \forall y\in X\setminus\{x\} \iff g(\rho)=x
     \end{equation*}
@@ -630,7 +627,7 @@ Monotonicity says that when the choice is $x$ given profile $\rho$, in any other
 The dictatorial condition says that the choice is precisely the top-ranked choice of a dictator.
 
 \begin{theorem}[Muller-Satterthwaite]\label{theorem:muller-satterthwaite}
-    Suppose $|X|\geq 3$. If a voting scheme $g:\mathcal{L}^n\rightarrow X$ is weakly Paretian and monotonic, then it is dictatorial.
+    Suppose $|X|\geq 3$. If a social choice function $g:\mathcal{L}^n\rightarrow X$ is weakly Paretian and monotonic, then it is dictatorial.
 \end{theorem}
 
 Now we present a joint proof of Arrow's Theorem and Muller-Satterthwaite, highlighting that these two results are two sides of the same coin, in a sense.
@@ -848,11 +845,11 @@ The proof is a little long, so I've included section headers to keep everything 
     So the claim still holds, and the conclusion still follows.
 \end{proof}
 
-What makes the study of voting schemes different than the study of preference aggregation rules is that, in the former setting, we often care about whether a person can benefit by strategically manipulation their preferences.
+What makes the study of social choice functions different than the study of preference aggregation rules is that, in the former setting, we often care about whether a person can benefit by strategically manipulation their preferences.
 (We could have done this for preference aggregation rules, too, but it makes more sense when we're just interested in a single choice.)
 
 \begin{definition}
-    A voting scheme $g:\mathcal{L}^n\rightarrow X$ is \textbf{strategy-proof} if, for any $\rho\in \mathcal{L}^n$, $i\in N$, $R_i'\in \mathcal{L}$,
+    A social choice function $g:\mathcal{L}^n\rightarrow X$ is \textbf{strategy-proof} if, for any $\rho\in \mathcal{L}^n$, $i\in N$, $R_i'\in \mathcal{L}$,
     \begin{equation*}
         g(\rho) \, \succeq_i \, g((R_i',\rho_{(-i)}))
     \end{equation*}
