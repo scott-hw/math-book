@@ -393,17 +393,24 @@ We'll now cover some important examples.
 Unless stated otherwise, each rule below is defined on the domain $\mathcal{D}=\mathcal{R}^n$.
 
 \begin{definition}
-    Let $n$ be odd for simplicity. \textbf{Majority rule} is a preference aggregation rule defined by
+    \textbf{Majority rule} is a preference aggregation rule defined by
     \begin{equation*}
-        xRy \iff \bigl|\{i\in N: xR_i y\}\bigr|>\frac{n}{2}
+        xRy \iff \bigl|\{i\in N: xR_i y\}\bigr|\geq \frac{n}{2}
     \end{equation*}
-    i.e. there is a weak collective preference for $x$ over $y$ if and only if more than half of people share that weak preference.
+    i.e. there is a weak collective preference for $x$ over $y$ if and only if at least half of people share that weak preference.
 \end{definition}
 
-Observe that majority rule here is not defined in terms of choices but in terms of pairwise relations.
+\begin{definition}\label{definition:plurality-rule}
+    \textbf{Plurality rule} is a preference aggregation rule defined by
+    \begin{equation*}
+        xRy \iff \bigl|\{i\in N: xP_i y\}\bigr|\geq \bigl|\{i\in N: yP_i x\}\bigr|
+    \end{equation*}
+    i.e. there is a weak collective preference for $x$ over $y$ if and only if at least half of \textit{non-indifferent} people share that weak preference.
+\end{definition}
 
-Majority rule is a pervasive and intuitive preference aggregation rule. 
-However, in possibly the first written result in social choice theory, the marquis Nicolas de Condorcet showed in the late 18th century that majority rule can run into issues when there are three or more choices.
+Observe that the majority and plurality rules here are not defined in terms of choices but in terms of pairwise relations.
+
+In possibly the first written result in social choice theory, the marquis Nicolas de Condorcet showed in the late 18th century that majority rule can run into issues when there are three or more choices.
 
 \begin{example}[Condorcet Cycle]\label{example:condorcet-cycle}
     Let there be three voters and three choices, $X=\{a,b,c\}$.
@@ -422,7 +429,7 @@ However, in possibly the first written result in social choice theory, the marqu
     This is a \textbf{Condorcet cycle}, and it means the collective preference is not rational, even when the individual preference relations are transitive.
 \end{example}
 
-On the other hand, when there are exactly two choices, then majority rule is in some sense the best preference aggregation rule; see May's Theorem (Theorem~\ref{theorem:mays-theorem}).
+On the other hand, when there are exactly two choices, then plurality rule is in some sense the best preference aggregation rule; see May's Theorem (Theorem~\ref{theorem:mays-theorem}).
 
 If we're concerned about cycles because they mean the collective preference cannot be rational, then it is tempting to try to create a rule that assigns a numerical value to each choice. 
 Such a preference aggregation rule will never yield a cycle, since numbers are transitively ordered. 
@@ -845,7 +852,7 @@ The proof is a little long, so I've included section headers to keep everything 
     So the claim still holds, and the conclusion still follows.
 \end{proof}
 
-What makes the study of social choice functions different than the study of preference aggregation rules is that, in the former setting, we often care about whether a person can benefit by strategically manipulation their preferences.
+What makes the study of social choice functions different than the study of preference aggregation rules is that, in the former setting, we often care about whether a person can benefit by strategically manipulating their preferences.
 (We could have done this for preference aggregation rules, too, but it makes more sense when we're just interested in a single choice.)
 
 \begin{definition}
@@ -856,28 +863,113 @@ What makes the study of social choice functions different than the study of pref
     where $(R_i',\rho_{(-i)})$ represents the preference profile created by modifying voter $i$'s preference relation and keeping everyone else's preference relations fixed.
 \end{definition}
 
-That is, no voter can create an outcome $g((R_i',\rho_{(-i)}))$ that they prefer more than the current outcome $g(\rho)$ by changing their reported preferences to $R_i'$ from their true preferences $R^i$. 
+That is, no voter can create an outcome $g((R_i',\rho_{(-i)}))$ that they prefer more than the current outcome $g(\rho)$ by changing their reported preferences to $R_i'$ from their true preferences $R_i$. 
 We should think of $\rho$ as the ``true'' preference profile, while $(R_i',\rho_{(-i)})$ represents strategically reported preferences from person $i$.
 
 \begin{lemma}
-    \textbf{tktktk surjective}
+    If a social choice function $g:\mathcal{L}^n\rightarrow X$ is strategy-proof and surjective, then $g$ is weakly Paretian and monotonic.
+    \begin{proof}
+        We first show monotonicity.
+        Consider $\rho=(R_1,\cdots,R_n)$ and $\rho'=(R_1',\cdots,R_n')$ in $\mathcal{L}^n$, where for each person $i$ and each alternative $y\in X$, $x$ is above $y$ in $R_i'$ whenever it is in $R_i$.
+        Let $g(\rho)=x$; we want to show $g(\rho')=x$.
+
+        Changing a single $R_i$ to $R_i'$ generates the profile $(R_i',\rho_{(-i)})$, 
+        and by strategy-proofness, the choice $z=g((R_i',\rho_{(-i)}))$ deriving from this profile cannot be more preferred to voter $i$ than $x$ is:
+        $xR_i z$. (Recall that we consider only strict profiles, so this is the same as $xP_i z$ unless $x=z$.)
+        We assumed in the move from $R_i$ to $R_i'$ that the rank of $x$ did not drop, so we must also have $xR_i'z$.
+        If $z\neq x$, this would present a contradiction by moving backward from $R_i'$ to $R_i$.
+        Under $R_i'$, voter $i$ preferred $x$ to $z$, but the social choice was $z$; by switching to another preference $R_i$, they changed the social choice to their preferred $x$.
+        This would violate strategy-proofness, so $x\neq z$ must be false, and we must have $g((R_i',\rho_{(-i)}))=x$.
+        Thus, switching a single voter's preferences (under the assumptions) did not change the collective choice. 
+        By iterating through each voter, we obtain that $g(\rho')=x$, and hence monotonicity holds.
+
+        Now we show the weakly Paretian condition. 
+        For $x\in X$, suppose $\rho$ is a preference profile with, for each voter $i$ and alternative $y\in X$, $xR_iy$.
+        Using surjectivity, let $\rho_x$ be any preference profile with $g(\rho_x)=x$.
+        Then $\rho$ satisfies the monotonicity condition with respect to $\rho_x$; nobody ranks any alternative $y$ above $x$ under $\rho$ unless they did so under $\rho_x$ (trivially --- nobody ranks any $y$ above $x$ at all).
+        So we must have $g(\rho)=x$, proving the weakly Paretian condition holds.
+    \end{proof}
 \end{lemma}
 
+The surjectivity condition is very weak, if you think about what a social choice function is supposed to do.
+All it says is that every choice $x\in X$ arises from \textit{some} preference profile $\rho\in \mathcal{L}^n$, which should be true for any reasonable social choice function.
+If something is never chosen, we should just omit it from the pool of choices $X$.
+
+We thus have the following corollary to Muller-Satterthwaite:
+
 \begin{theorem}[Gibbard-Satterthwaite]
-    
+    For $|X|\geq 3$, the only strategy-proof and surjective social choice functions are dictatorial.
 \end{theorem}
+
+This says that if you want to make a single collective choice from at least three options using some ordinal voting rule (where everyone gives their ranked preferences), and if you don't want any one person to have exclusive say, then the rule will always be \textit{manipulable}, in the sense that there will be some scenario where somebody can get a more preferred outcome by lying about their preferences.
 
 \subsection{May's Theorem}\label{subsection:mays-theorem}
 
+Arrow's Theorem (and the related Gibbard-Satterthwaite) outline the problem with social choice when there are at least three alternatives. 
+May's Theorem, proven in 1952 by Kenneth May,\footnote{It is apparently advantageous in this field to be named Kenneth.} says that there is no such problem when the choice is between just two alternatives; plurality rule works and is in some sense optimal.
+This material is not used at all going forward so can be freely skipped.
+
+\begin{definition}
+    A preference aggregation rule $f$ is \textbf{anonymous} if, for preference profiles $\rho$ and $\rho'$ equal up to permutation of the voters, $f(\rho)=f(\rho')$.
+\end{definition}
+
+\begin{definition}
+    A preference aggregation rule $f$ is \textbf{neutral} if, for distinct $x,y\in X$ and preference profiles $\rho,\rho'$ satisfying both of:
+    \begin{align*}
+        \{i\in N: xR_iy;\,\rho\}&=\{i\in N: yR_ix;\,\rho'\}\\
+        \{i\in N: yR_ix;\,\rho\}&=\{i\in N: xR_iy;\,\rho'\}
+    \end{align*}
+    then $xRy$ under $f(\rho)$ if and only if $yRx$ under $f(\rho')$.
+    The notation indicates that these sets of voters are taken under different preference profiles.
+\end{definition}
+That is, anonymity says that the voters are interchangeable, and neutrality says that the choices are interchangeable.
+
+\begin{definition}
+    A preference aggregation rule $f$ is \textbf{positively responsive} if, for distinct $x,y\in X$ and preference profiles $\rho,\rho'$, when 
+    \begin{align*}
+        \{i\in N:xP_i y; \,\rho\}&\subseteq \{i\in N:xP_i y;\, \rho'\}\\
+        \{i\in N:yP_i x; \,\rho\}&\supseteq \{i\in N:yP_i x;\, \rho'\}
+    \end{align*}
+    with at least one strict inclusion and $xRy$ under $f(\rho)$, then $xPy$ under $f(\rho')$.
+\end{definition}
+
+You can imagine this condition as: if a person switches from supporting $y$ over $x$ to the other way around and $x$ was at least on par with $y$, then $x$ now beats $y$.
+
+Anonymity is a much stronger version of the nondictatorial condition, while neutrality implies IIA. 
+Positive responsiveness with neutrality yields the weakly Paretian condition (\textbf{Exercise for now}).
+
 \begin{theorem}[May's Theorem]\label{theorem:mays-theorem}
+    Let $|X|=2$ and $f:\mathcal{R}^n\rightarrow \mathcal{R}$ be a preference aggregation rule. Then $f$ is anonymous, neutral, and positively responsive if and only if $f$ is the plurality rule (Definition~\ref{definition:plurality-rule}).
+    \begin{proof}
+        \textbf{tktktk}
+    \end{proof}
+\end{theorem}
+
+\section{Generalizing and Extending Arrow's Theorem}
+
+\subsection{Quasi-transitivity and Acyclicity}
+
+\subsection{Nakamura's Theorem}
+
+\subsection{Single-peaked Preferences}
+
+\begin{theorem}[Median Voter Theorem]
     
 \end{theorem}
 
-\section{Nakamura's Theorem}
-\section{Restricting Preferences}
-\textit{single-peaked and order-restricted preferences, median voter theorem}
+\subsection{Order-restricted Preferences}
+
 \section{Spatial Models}
-\section{Alternatives to the Core: McKelvey's Chaos Theorem}
+
+\subsection{Rationality in the Spatial Model}
+
+\subsection{On The Existence of a Core}
+
+\subsection{Alternatives to the Core}
+
+\begin{theorem}[McKelvey's Chaos Theorem]
+    
+\end{theorem}
 
 \printbibliography[
     heading=subbibintoc,
