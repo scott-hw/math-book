@@ -478,7 +478,7 @@ Before going there, we'll introduce a few more preference aggregation rules, to 
     The \textbf{constant rule} has $R=R_0$ for some fixed ordering $R_0$ (regardless of $\rho$).
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition:pareto-extension-rule}
     The \textbf{Pareto extension rule} is defined by
     \begin{equation*}
         xPy\iff \left(xR_iy \enspace \forall i\in N\quad\textrm{and}\quad \exists j\in N \textrm{ s.t. } xP_jy \right)
@@ -1162,22 +1162,55 @@ Nakamura's Theorem thus gives us a pathway to salvation --- for a given preferen
 
 
 Unfortunately, the Nakamura number is often quite small.
-Take majority rule. The decisive sets are those that have size at least $k=\lceil\frac{n}{2}\rceil$.
+Take majority rule with $n\neq 4$. The decisive sets are those that have size at least $k=\lceil\frac{n}{2}\rceil$.
 Define two sets $N_1$ and $N_2$ of size $k$ that have intersection containing no more than two voters (one if $n$ is odd), which is always possible --- for example, enumerate the voters and let $N_1$ contain the first $k$ and $N_2$ contain the last $k$.
-Then set $N_3$ to be any set of size $k$ that does not contain those voters.
+Then set $N_3$ to be any set of size $k$ that does not contain those voters; this is always possible when $n\geq 5$, and the case $n=3$ can be easily checked separately.
 This is a collection of three decisive sets that is disjoint.
 Thus the Nakamura number for majority rule is 3.
+This is to be expected, since we've already seen that we can get a Condorcet Cycle with $|X|=3$ (Example~\ref{example:condorcet-cycle}).
 
 \begin{example}
     Consider the $q$-rule generalization of majority rule (Definition~\ref{definition:majority-rule-extensions}).
-    \textbf{tktktk}
+    \textbf{tktktk use simple majority versus pareto extension rule at extremes. note pareto extension is collegial.}
 \end{example}
 
 The previous example highlights a tradeoff between a large Nakamura number and wanting strict preferences over indecision.
 
 \begin{definition}
-    \textbf{decisive}
+    Let $f$ and $f'$ be preference aggregation rules (over the same choices $X$ and domain $\mathcal{D}\subseteq \mathcal{R}^n$).
+    We say that $f$ is more \textbf{resolute} than $f'$ if
+    \begin{equation*}
+        xP_{f'}y \implies xP_f y
+    \end{equation*}
+    for all $\rho\in \mathcal{D}$, $x,y\in X$.
 \end{definition}
+
+\begin{proposition}
+    Let $f$ and $f'$ be simple preference aggregation rules (over the same choices $X$ and domain $\mathcal{D}\subseteq \mathcal{R}^n$).
+    Then $f$ is more resolute than $f'$ if and only if $\mathcal{C}(f')\subseteq \mathcal{C}(f)$ i.e. every decisive set under $f'$ is also decisive under $f$.
+    \begin{proof}
+        This is immediate because strict collective preference corresponds to decisive sets for simple rules.
+    \end{proof}
+\end{proposition}
+
+\begin{corollary}
+    Let $f$ and $f'$ be simple preference aggregation rules (over the same choices $X$ and domain $\mathcal{D}\subseteq \mathcal{R}^n$).
+    If $f$ is more resolute than $f'$, then $s(f)\leq s(f')$.
+    \begin{proof}
+        If $s(f)=\infty$, that means there is some voter $i$ in every decisive set for $f$, hence in every decisive set for $f'$, so $s(f')=\infty$.
+        Otherwise, any $\mathcal{C}\subseteq \mathcal{C}(f')$ is also a subset of $\mathcal{C}(f)$, hence we have
+        \begin{equation*}
+            \left\{ |\mathcal{C}|: \mathcal{C}\subseteq \mathcal{C}(f'),\enspace \bigcap_{C\in \mathcal{C}}C= \emptyset \right\}\subseteq \left\{ |\mathcal{C}|: \mathcal{C}\subseteq \mathcal{C}(f),\enspace \bigcap_{C\in \mathcal{C}}C= \emptyset \right\}
+        \end{equation*}
+        The minimum of the larger set is no smaller than the minimum of the smaller set, so
+        $s(f)\leq s(f')$.
+    \end{proof}
+\end{corollary}
+
+Thus, guaranteeing rationality by choosing a preference aggregation rule that has a large Nakamura number means accepting a lot of indecision.
+This is how we reconcile Arrow's Theorem with Nakamura's Theorem.
+If we have $xPy$, $yPz$, and $xIz$, we violate both transitivity and quasi-transitivity, but acyclicity is not violated.
+More indifference therefore allows us to stay rational even under transitivity violations.
 
 \subsection{Single-peaked Preferences}
 
