@@ -392,7 +392,7 @@ The historical development of social choice theory --- before the name ``social 
 We'll now cover some important examples.
 Unless stated otherwise, each rule below is defined on the domain $\mathcal{D}=\mathcal{R}^n$.
 
-\begin{definition}
+\begin{definition}\label{definition:majority-rule}
     \textbf{Majority rule} is a preference aggregation rule defined by
     \begin{equation*}
         xRy \iff \bigl|\{i\in N: xR_i y\}\bigr|\geq \frac{n}{2}
@@ -499,7 +499,7 @@ The Pareto extension rule leads to a lot of collective indifference, since any i
 \end{definition}
 (I like to think of this one as an indecisive friend group passing the baton on who has to choose a restaurant until somebody chooses --- as long as there's a fixed order in which the baton is always passed.)
 
-\begin{definition}[Two Extensions of Majority Rule]
+\begin{definition}[Two Extensions of Majority Rule]\label{definition:majority-rule-extensions}
     A \textbf{weighted majority rule} assigns each voter a weight $w_i\geq 0$, with $W=\sum_{i\in N}w_i>0$, and
     \begin{equation*}
         xRy\iff \sum_{i\in N}w_i\I\{xR_i y\} > \frac{W}{2}
@@ -907,13 +907,13 @@ This says that if you want to make a single collective choice from at least thre
 
 Arrow's Theorem (and the related Gibbard-Satterthwaite) outline the problem with social choice when there are at least three alternatives. 
 May's Theorem, proven in 1952 by Kenneth May,\footnote{It is apparently advantageous in this field to be named Kenneth.} says that there is no such problem when the choice is between just two alternatives; plurality rule works and is in some sense optimal.
-This material is not used at all going forward so can be freely skipped.
+The theorem itself is optional and can be skipped, and the definitions leading up to it can be returned to as needed.
 
 \begin{definition}
     A preference aggregation rule $f$ is \textbf{anonymous} if, for preference profiles $\rho$ and $\rho'$ equal up to permutation of the voters, $f(\rho)=f(\rho')$.
 \end{definition}
 
-\begin{definition}
+\begin{definition}\label{definition:neutral-preference-aggregation-rule}
     A preference aggregation rule $f$ is \textbf{neutral} if, for distinct $x,y\in X$ and preference profiles $\rho,\rho'$ satisfying both of:
     \begin{align*}
         \{i\in N: xR_iy;\,\rho\}&=\{i\in N: yR_ix;\,\rho'\}\\
@@ -941,15 +941,243 @@ Positive responsiveness with neutrality yields the weakly Paretian condition (\t
 \begin{theorem}[May's Theorem]\label{theorem:mays-theorem}
     Let $|X|=2$ and $f:\mathcal{R}^n\rightarrow \mathcal{R}$ be a preference aggregation rule. Then $f$ is anonymous, neutral, and positively responsive if and only if $f$ is the plurality rule (Definition~\ref{definition:plurality-rule}).
     \begin{proof}
-        \textbf{tktktk}
+        It is easy enough to see that the plurality rule is anonymous, neutral, and positively responsive.
+        
+        Conversely, suppose $f$ is anonymous, neutral, and positively responsive. \textbf{tktktk}
     \end{proof}
 \end{theorem}
 
 \section{Generalizing and Extending Arrow's Theorem}
 
+\textbf{OUTLINE}
+
 \subsection{Quasi-transitivity and Acyclicity}
 
+Arrow's Theorem relies heavily on the restriction to preference aggregation rules that are transitive.
+However, we have already established that transitivity is stronger than what's needed for rationality, namely acyclicity (Theorem~\ref{theorem:rationality-acyclicity}).
+A natural question is to what extent this transitivity assumption is necessary for the unsatisfying result in Arrow's Theorem.
+The following theorems push weaken the transitivity assumption to see what emerges.
+
+\begin{definition}
+    Given a preference aggregation rule $f:\mathcal{D}\rightarrow \mathcal{R}$ ($\mathcal{D}\subseteq \mathcal{R}^n$),
+    a coalition of voters $C\subseteq N$ is \textbf{decisive} for $x$ against $y$ if, for any $\rho\in \mathcal{D}$,
+    \begin{equation*}
+        xP_i y\textrm{ for all }i\in C\implies xPy
+    \end{equation*} 
+    $C$ is \textbf{decisive} if it is decisive for every $x$ against every $y$.
+\end{definition}
+
+Note that $f$ is dictatorial with dictator $i$ if and only if $\{i\}$ is a decisive set. 
+The set $N$ itself is decisive as long as $f$ is weakly Paretian. 
+
+\begin{notation}
+    For a preference aggregation rule $f$, let $\mathcal{C}(f)$ denote the collection of decisive coalitions.
+\end{notation}
+
+\begin{proposition}[Properties of the Decisive Sets]\label{proposition:decisive-sets-properties}
+    Let $f$ be a preference aggregation rule and $\mathcal{C}(f)$ be the collection of decisive sets.
+    \begin{enumerate}
+        \item Disjoint decisive sets cannot both be disjoint. In particular, $\mathcal{C}(f)$ is \textbf{proper} in the sense that only one of $C$ or $N\setminus C$ can be in $\mathcal{C}(f)$.
+        \item $\mathcal{C}(f)$ is \textbf{monotonic} in the sense that if $C$ is decisive, then any $C'\supseteq C$ is also decisive.
+    \end{enumerate}
+    \begin{proof}
+        For the first point, if $N_1$ and $N_2$ were disjoint and decisive, we run into a contradiction by constructing $\rho$ such that, for some $x,y\in X$, $xP_i y$ for every $i\in N_1$ and $yP_j x$ for every $j\in N_2$.
+
+        For the second point, if $xP_i y$ for every $i\in C'$ then this must also hold in the smaller set $C$.
+    \end{proof}
+\end{proposition}
+
+\begin{definition}
+    A voter $i$ has a \textbf{veto} for $x$ against $y$ if
+    \begin{equation*}
+        xP_i y\rightarrow \neg yPx
+    \end{equation*}
+    A voter $i$ has a \textbf{veto} if they have a veto for every $x$ against every $y$.
+\end{definition}
+
+\begin{definition}
+    A preference aggregation rule is \textbf{oligarchic} if there exists a $C\subseteq N$, called an \textbf{oligarchy},
+    such that
+    \begin{enumerate}
+        \item Every $i\in L$ has a veto,
+        \item $C$ is decisive.
+    \end{enumerate}
+\end{definition}
+
+In other words, the oligarchy can determine the collective preference alone (decisive), and no strict collective preference can be exist over the objection of any member (veto).
+
+The following theorem generalizes Arrow's Theorem (Theorem~\ref{theorem:arrow}) by weakening the transitivity condition. 
+
+\begin{theorem}[Gibbards's Oligarchy Theorem]\label{theorem:gibbards-oligarchy-theorem}
+    Suppose $|X|\geq 3$. If a preference aggregation rule $f:\mathcal{T}^n\rightarrow \mathcal{R}$ is quasi-transitive, IIA, and weakly Paretian, then it is oligarchic.
+    \begin{proof}
+        \textbf{To-do.}
+    \end{proof}
+\end{theorem}
+
+What about acyclicity?
+
+\begin{definition}\label{definition:collegium}
+    For a preference aggregation rule $f$, the subset of voters
+    \begin{equation*}
+        K(f)=\bigcap_{C\in \mathcal{C}(f)}C
+    \end{equation*}
+    is called the \textbf{collegium}. $f$ is \textbf{collegial} if $K(f)\neq \emptyset$.
+\end{definition}
+
+The collegium is the collection of voters that are part of every decisive coalition. 
+A collegial preference aggregation rule has at least one voter without which no decisive coalition can be formed.
+
+\begin{theorem}\label{theorem:acyclic-rules-nonempty-collegium}
+    Let $f:\mathcal{T}^n\rightarrow \mathcal{R}$ be a preference aggregation rule. 
+    \begin{enumerate}
+        \item Suppose $|X|\geq n$. If $f$ is acyclic and weakly Paretian, then it is collegial.
+        \item Suppose $|X|>n$. if $f$ is acyclic, weakly Paretian, and neutral, then some individual has a veto.
+    \end{enumerate}
+    (Recall that $n$ denotes the number of voters.)
+    \begin{proof}
+        \textbf{To-do}.
+    \end{proof}
+\end{theorem}
+
+How bad is a nonempty collegium? It's not immediately obvious.
+For example, it does not necessarily mean a voter in the collegium has a veto (although anyone with a veto must be part of the collegium when there is at least one decisive set).
+However, there is a class of preference aggregation rules for which the decisive sets are the \textit{only} ones that can yield a strict collective preference, and hence a nonempty collegium is a bigger deal.
+
+\begin{definition}\label{definition:simple-rule}
+    A preference aggregation rule is \textbf{simple} if $xPy$ precisely when
+    \begin{equation*}
+        \{i\in N: xP_i y\}
+    \end{equation*}
+    is a decisive set.
+\end{definition}
+
+\begin{example}[Majority Rule Is Simple]
+    Recall the majority rule (Definition~\ref{definition:majority-rule}) says that 
+    \begin{equation*}
+        xRy \iff \bigl|\{i\in N: xR_i y\}\bigr|\geq \frac{n}{2}
+    \end{equation*}
+    or equivalently
+    \begin{equation*}
+        xPy \iff \bigl|\{i\in N: xP_i y\}\bigr|> \frac{n}{2}
+    \end{equation*}
+    (\textit{Proof of equivalence}:
+    \begin{align*}
+        xPy&\iff \neg yRx\\
+        &\iff \bigl|\{i\in N: yR_i x\}\bigr|< \frac{n}{2}\\
+        &\iff \bigl|\{i\in N: \neg yR_i x\}\bigr|> n- \frac{n}{2}=\frac{n}{2}\\
+        &\iff \bigl|\{i\in N: xP_i y \}\bigr|>  \frac{n}{2}
+    \end{align*}
+    where we use completeness to derive $xP_iy$ from $\neg yR_ix$.)
+
+    The decisive sets are precisely the sets of strictly more than $n/2$ voters, and the collective preference is strict only when ``backed by'' a decisive set.
+\end{example}
+
+\begin{example}[Plurality Rule Is Not Simple]
+    Recall the plurality rule (Definition~\ref{definition:plurality-rule}) says that 
+    \begin{equation*}
+        xRy \iff \bigl|\{i\in N: xP_i y\}\bigr|\geq \bigl|\{i\in N: yP_i x\}\bigr|
+    \end{equation*}
+    or equivalently 
+    \begin{equation*}
+        xPy \iff \bigl|\{i\in N: xP_i y\}\bigr|> \bigl|\{i\in N: yP_i x\}\bigr|
+    \end{equation*}
+    If there are five voters $N=\{1,2,3,4,5\}$ and 
+    \begin{equation*}
+        \{i\in N:xP_i y\}=\{1,2\}
+    \end{equation*}
+    then it \textit{may} be true that $xPy$ if at least two of $\{3,4,5\}$ are indifferent, but alternatively we could have $xIy$ or $yPx$ if one or none are indifferent respectively.
+    Thus, plurality rule is not simple.
+\end{example}
+
+You can convince yourself that for a simple preference aggregation rule, a nonempty collegium means that somebody has a veto.
+
+Simple rules are always neutral (Definition~\ref{definition:neutral-preference-aggregation-rule}) in that they treat the choices equally because strict preference solely depends on the vote support.
+
 \subsection{Nakamura's Theorem}
+
+Arrow's Impossibility Theorem (Theorem~\ref{theorem:arrow}), Gibbard's Oligarchy Theorem (Theorem~\ref{theorem:gibbards-oligarchy-theorem}), and Theorem~\ref{theorem:acyclic-rules-nonempty-collegium} on acyclicity all include caveats on a minimum number of choices that have to be present.
+For Arrow's and Gibbard's, things start breaking at three choices, which is a fairly restrictive condition.
+Meanwhile Theorem~\ref{theorem:acyclic-rules-nonempty-collegium} does not apply when $|X|<n$ --- which seems very lenient in a large electorate, for example.
+And when $|X|=2$, May's Theorem (Theorem~\ref{theorem:mays-theorem}) suggests we have no issue just going with plurality rule.
+This suggests a pathway for escaping our problems in some circumstances where we can limit the number of choices available. 
+Here, we formalize that idea.
+
+\begin{definition}
+    Let $f$ be a simple rule (Definition~\ref{definition:simple-rule}). 
+    Its \textbf{Nakamura number} $s(f)$ is defined to be $\infty$ if $f$ is collegial (Definition~\ref{definition:collegium}) and otherwise
+    \begin{equation*}
+        s(f)=\min\left\{ |\mathcal{C}|: \mathcal{C}\subseteq \mathcal{C}(f),\enspace \bigcap_{C\in \mathcal{C}}C= \emptyset \right\}
+    \end{equation*}
+    In other words, the Nakamura number is the size of the smallest disjoint collection of decisive sets.
+\end{definition}
+
+\begin{proposition}
+    The Nakamura number always satisfies $s(f)\geq 3$, and when $f$ is noncollegial then $s(f)\leq n$.
+    \begin{proof}
+        Two decisive sets can never be disjoint, so $s(f)\geq 3$.
+
+        When $f$ is noncollegial, the collection of decisive sets is disjoint.
+        So for each $i\in N$, there is some decisive subset not containing $i$. 
+        By monotonicity, $N\setminus\{i\}$ is decisive. 
+        So 
+        \begin{equation*}
+            \mathcal{C}=\{N\setminus \{i\}: i\in N\}
+        \end{equation*}
+        is a disjoint collection of $n$ decisive sets. 
+        Thus, $s(f)\leq n$.
+    \end{proof}
+\end{proposition}
+
+\begin{theorem}[Nakamura's Theorem]
+    A simple rule is acyclic if $|X|<s(f)$.
+    \begin{proof}
+        The idea is that, when $f$ is simple, every cycle
+        \begin{equation*}
+            x_1Px_2P\cdots Px_r Px_1
+        \end{equation*}
+        (where $x_1,\cdots,x_r$ are distinct) must correspond to a collection of decisive sets that don't collectively share any voter, since each voter has rational preferences.
+
+        Suppose there was such a cycle. 
+        Each statement $x_kPx_{k+1}$ must have a decisive coalition 
+        \begin{equation*}
+            L_k=\{i\in N:x_kP_ix_{k+1}\}\in \mathcal{L}(f)
+        \end{equation*}
+        behind it, since $f$ is simple. 
+        (These sets need not be distinct.) 
+        Moreover, no single person $i$ can be in all of them, since that person would then have irrational preferences. 
+        Thus, we have a collection of at most $r$ decisive sets with empty intersection, implying $s(f)\leq r$.
+
+        This shows that the Nakamura number has to be smaller (or equal to) than the size of the smallest cycle. 
+        Equivalently, every cycle has to have more distinct alternatives than (or an equal number to) the Nakamura number.
+
+        Thus, if the total number of alternatives available $|X|$ is strictly smaller than the Nakamura number, there can be no cycles.
+    \end{proof}
+\end{theorem}
+
+Remember that $f$ being acyclic means that we obtain rational collective preferences $f(\rho)$ for any preference profile $\rho$ (Definition~\ref{definition:properties-of-aggregation-rules}).
+This means that $f(\rho)$ is always rational (Theorem~\ref{theorem:rationality-acyclicity}).
+Nakamura's Theorem thus gives us a pathway to salvation --- for a given preference aggregation rule $f$, as long as we restrict the number of options to less than the Nakamura number $s(f)$, we obtain rationality.
+(Of course, if we happened to pick $f$ that is nondictatorial, weakly Paretian, and IIA with $|X|\geq 3$, we will not obtain transitivity even if we do obtain acyclicity, since Arrow's Theorem still applies.)
+
+
+Unfortunately, the Nakamura number is often quite small.
+Take majority rule. The decisive sets are those that have size at least $k=\lceil\frac{n}{2}\rceil$.
+Define two sets $N_1$ and $N_2$ of size $k$ that have intersection containing no more than two voters (one if $n$ is odd), which is always possible --- for example, enumerate the voters and let $N_1$ contain the first $k$ and $N_2$ contain the last $k$.
+Then set $N_3$ to be any set of size $k$ that does not contain those voters.
+This is a collection of three decisive sets that is disjoint.
+Thus the Nakamura number for majority rule is 3.
+
+\begin{example}
+    Consider the $q$-rule generalization of majority rule (Definition~\ref{definition:majority-rule-extensions}).
+    \textbf{tktktk}
+\end{example}
+
+The previous example highlights a tradeoff between a large Nakamura number and wanting strict preferences over indecision.
+
+\begin{definition}
+    \textbf{decisive}
+\end{definition}
 
 \subsection{Single-peaked Preferences}
 
