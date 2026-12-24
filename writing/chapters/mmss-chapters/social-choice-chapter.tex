@@ -37,7 +37,8 @@ Nevertheless, social choice theory is a worthy preamble to the formal study of p
 I (Scott) learned social choice theory in the first four-or-so weeks of a course on political economy in 2026, taught to all first-year PhD students at the Stanford Graduate School of Business on the political economy track. (I was a statistics master's student taking the course for fun.) It was a formal political theory course, meaning it was entirely mathematical, and it was taught by Professor Steve Callander according to what I understand as the Caltech approach to formal theory.\footnote{
     That assessment is based on the fact that Professor Callander did his PhD at Caltech, that a coworker of mine who did their PhD in the same Caltech program described the course as ``very Caltech'' when I described it to them, and the fact that a decent number of the names that appear in the course material are Caltech-affiliated, including Jeffrey Banks (who co-wrote the social choice theory book we used) and Richard McKelvey (of the chaos theorem). I'm not in the field, though, so I may be wrong.
 } 
-This chapter on social choice and the following chapter on formal models of politics both stick closely to the presentation of material in that course. Much of the social choice material and notation is taken from \textit{Positive Political Theory I} by David Austen-Smith and Jeffrey Banks \cite{austensmith1999positive}.
+This chapter on social choice and the following chapter on formal models of politics both stick closely to the presentation of material in that course. 
+The social choice material and notation is almost entirely taken from \textit{Positive Political Theory I} by David Austen-Smith and Jeffrey Banks \cite{austensmith1999positive}, so much credit goes to them.
 
 The outline of the material is as follows. 
 First, we discuss individual preferences and what it means for an individual to be rational, much like how one would in classical economics.
@@ -903,6 +904,8 @@ We thus have the following corollary to Muller-Satterthwaite:
 
 This says that if you want to make a single collective choice from at least three options using some ordinal voting rule (where everyone gives their ranked preferences), and if you don't want any one person to have exclusive say, then the rule will always be \textit{manipulable}, in the sense that there will be some scenario where somebody can get a more preferred outcome by lying about their preferences.
 
+\textbf{does this counteract the argument for ranked-choice voting}
+
 \subsection{May's Theorem}\label{subsection:mays-theorem}
 
 Arrow's Theorem (and the related Gibbard-Satterthwaite) outline the problem with social choice when there are at least three alternatives. 
@@ -949,9 +952,21 @@ Positive responsiveness with neutrality yields the weakly Paretian condition (\t
 
 \section{Generalizing and Extending Arrow's Theorem}
 
-\textbf{OUTLINE}
+Arrow's Theorem (Theorem~\ref{theorem:arrow}) says that, when $|X|\geq 3$, 
+for any nondictatorial, weakly Paretian, and IIA preference aggregation rule $f$, there exists some transitive preference profile $\rho\in \mathcal{T}^n$ such that $f(\rho)$ is not transitive.
+This is an unfortunate fact because each of these conditions seems very reasonable and desirable.
 
-\subsection{Quasi-transitivity and Acyclicity}
+However, it seems premature to declare defeat without understanding exactly how bad the problem is.
+For example, we know that transitivity is a stronger condition than necessary (Theorem~\ref{theorem:rationality-acyclicity}); what if we only require $f(\rho)$ to be quasi-transitive or acyclic?
+Alternatively, might it be the case that the guilty preference profile $\rho$ is in some sense anomalous? Perhaps if we restrict to a subset of $\mathcal{T}^n$ that might be more ``realistic'', we can guarantee that $f(\rho)$ is acyclic.
+
+In this section, we tackle these possibilities in turn.
+In sub-section \ref{subsection:quasitransitivity-acyclicity}, we show that weakening to quasi-transitivity and acyclicity leads to correspondingly weaker versions of dictatorships.
+In sub-section \ref{subsection:nakamura}, we show that we can guarantee rational collective preferences if $|X|$ is sufficiently small, depending on the preference aggregation rule.
+Finally, in sub-sections \ref{subsection:single-peaked-preferences} and \ref{subsection:order-restricted-preferences}, we introduce two restrictions to $\mathcal{T}^n$ that can guarantee rational collective preferences. 
+These restrictions --- single-peaked and order-restricted preferences --- are common modeling assumptions in formal political theory because they provide helpful structure to a population's preferences.
+
+\subsection{Quasi-transitivity and Acyclicity}\label{subsection:quasitransitivity-acyclicity}
 
 Arrow's Theorem relies heavily on the restriction to preference aggregation rules that are transitive.
 However, we have already established that transitivity is stronger than what's needed for rationality, namely acyclicity (Theorem~\ref{theorem:rationality-acyclicity}).
@@ -1094,7 +1109,7 @@ You can convince yourself that for a simple preference aggregation rule, a nonem
 
 Simple rules are always neutral (Definition~\ref{definition:neutral-preference-aggregation-rule}) in that they treat the choices equally because strict preference solely depends on the vote support.
 
-\subsection{Nakamura's Theorem}
+\subsection{Nakamura's Theorem}\label{subsection:nakamura}
 
 Arrow's Impossibility Theorem (Theorem~\ref{theorem:arrow}), Gibbard's Oligarchy Theorem (Theorem~\ref{theorem:gibbards-oligarchy-theorem}), and Theorem~\ref{theorem:acyclic-rules-nonempty-collegium} on acyclicity all include caveats on a minimum number of choices that have to be present.
 For Arrow's and Gibbard's, things start breaking at three choices, which is a fairly restrictive condition.
@@ -1212,13 +1227,92 @@ This is how we reconcile Arrow's Theorem with Nakamura's Theorem.
 If we have $xPy$, $yPz$, and $xIz$, we violate both transitivity and quasi-transitivity, but acyclicity is not violated.
 More indifference therefore allows us to stay rational even under transitivity violations.
 
-\subsection{Single-peaked Preferences}
+\subsection{Single-peaked Preferences}\label{subsection:single-peaked-preferences}
+
+In the introduction to this section, we asked whether by looking at a subset of $\mathcal{T}^n$, we might be able to avoid the pathological cases where $f(\rho)$ is irrational.
+Here, we introduce the first of two such subsets. 
+
+\begin{definition}
+    Let $|X|=r\geq 2$. 
+    A preference profile $\rho=(R_1,\cdots,R_n)\in \mathcal{T}^n$ is \textbf{single-peaked} if there exists a fixed ordering $x_1,x_2,\cdots, x_r$
+    such that, for every person $i$, there exists an index $t\in \{1,\cdots,r\}$ such that 
+    \begin{equation*}
+        x_t P_i x_{t+1} P_i x_{t+2} P_i \cdots P_i x_r\quad \textrm{and}\quad x_t P_i x_{t-1} P_i x_{t-2} P_i \cdots P_i x_1
+    \end{equation*}
+    We call point $x_t$ voter $i$'s \textbf{ideal point}.
+    We denote the collection of single-peaked preferences by $\mathcal{S}$.
+\end{definition}
+
+For a single person $i$, we can sketch out what this looks like.
+Lining the choices $x_1,\cdots,x_r$ up on the $x$-axis, where the $y$-axis denotes (in an ordinal sense) preference, every person has a ``peak'' at $t$, and preferences decay outwards from that peak.
+
+\begin{figure}[ht]
+    \centering
+    \begin{tikzpicture}[x=1.1cm, y=0.55cm]
+        % axes
+        \draw[->] (0,0) -- (7.8,0) node[below right] {};
+        \draw[->] (0,0) -- (0,7.8) node[above] {};
+        % alternatives on the x-axis
+        \foreach \k in {1,...,7} {
+            \draw (\k,0.12) -- (\k,-0.12) node[below] {$x_{\k}$};
+        }
+        \draw[thick] (1,3) -- (2,5) -- (3,7) -- (4,6) -- (5,4) -- (6,2) -- (7,1);
+        \foreach \p in {(1,3),(2,5),(3,7),(4,6),(5,4),(6,2),(7,1)} {
+            \fill \p circle (2.2pt);
+        }
+        \draw[dashed] (3,0) -- (3,7);
+        \node[above] at (3,7) {ideal point $x_3$};
+    \end{tikzpicture}
+\end{figure}
+You can see that, for each person, single-peakedness imposes the restriction that indifference can only come in pairs.
+If $xIy$ for $x\neq y$, then we can be sure that $\neg xIz$ for any other $z$, and $x$ and $y$ have to lie on the opposite sides of the peak $t$.
+
+The bigger restriction, however, is that the ordering $x_1,\cdots,x_r$ must be \textit{shared} across all voters. 
+That is, voters can have different peaks, but they have to agree that their preferences decay out along a shared order. 
+
+How should we interpret single-peakedness? 
+The left-right political spectrum in American politics is a good archetype.
+For whatever reason, people generally agree on what issues lie to the left, middle, and right, even when they are not necessarily related.
+(For example, I bet most Americans, if asked, would list these three issues in the same order left-to-right: unrestricted gun rights, unrestricted access to abortion, and Congressional term limits.)
+Obviously, some issues might buck this trend, but as a modeling assumption, it seems reasonable.\footnote{I wonder \textit{why} some issues cohere less strongly to the left-right spectrum. I'd guess has to do with the issue's \textit{salience}, but there are many explanations that seem plausible. If this is the kind of question that interests you, read the next chapter on formal political theory for some the tools to study and model the question mathematically. If that doesn't work for you, become an empiricist.}
+Given this shared spectrum, people can generally pick out their approximate ideal points, and that tells us a lot about the kinds of issues they support (the ones close to their ideal point) and the ones they do not (the ones far away from their ideal point).
+
+The following proposition is not to be memorized, but the intuition is important.
+
+\begin{proposition}[Inclusion Properties of Single-Peaked Preferences]
+    Let $\rho\in \mathcal{S}$ be single-peaked and $x,y,z\in X$, listed in order under the fixed ordering corresponding to $\rho$. Then
+    \begin{enumerate}
+        \item $\{i: xP_i y\}\subseteq \{i: yP_i z\}$
+        \item $\{i: xP_i y\}\subseteq \{i: xP_i z\}$
+        \item $\{i: xP_i z\}\subseteq \{i: yP_i z\}$
+        \item $\{i: zP_i y\}\subseteq \{i: yP_i x\}$
+        \item $\{i: zP_i y\}\subseteq \{i: zP_i x\}$
+        \item $\{i: zP_i x\}\subseteq \{i: yP_i x\}$
+    \end{enumerate}
+    \begin{proof}
+        Statements 4--6 are mirror images of 1--3. By symmetry it suffices to prove 1--3.
+
+        For the first statement, suppose voter $i$ satisfies $xP_i y$.
+        Where can voter $i$'s ideal point be? 
+        It might be to the left of $x$ (inclusive) or between $x$ and $y$, but it cannot be on $y$ or to the right of $y$. 
+        Therefore, the voter has an ideal point to the left of $y$, and hence $yP_i z$.
+
+        The second statement follows by transitivity of individual preferences: since $xP_i y$ and $yP_i z$, we have $xP_i z$.
+
+        For the third statement, suppose voter $i$ satisfies $xP_i z$.
+        We've already demonstrated the argument to show that voter $i$'s ideal point lies strictly to the left of $z$.
+        To show $yP_i z$, it is easier to suppose that $zR_i y$ and arrive at a contradiction.
+        If $zR_i y$, then it's not possible for the ideal point to lie to the left of $y$ or on $y$.
+        So the only possibility is that the ideal point lies strictly between $y$ and $z$. 
+        But then $yP_i x$ since $x$ is to the left of $y$, so by transitivity with $xP_i z$ we have $yP_i z$.
+    \end{proof}
+\end{proposition}
 
 \begin{theorem}[Median Voter Theorem]
     
 \end{theorem}
 
-\subsection{Order-restricted Preferences}
+\subsection{Order-restricted Preferences}\label{subsection:order-restricted-preferences}
 
 \section{Spatial Models}
 
